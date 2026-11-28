@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PGA Dealer Portal</title>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-59F2KSF5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -264,6 +272,9 @@
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59F2KSF5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <div id="login">
   <div class="card">
@@ -1513,9 +1524,9 @@ function drawActivity(){
   const roleL = { admin:'Corporate', rsm:'RSM', dealer:'Dealer' };
   list.forEach(u => {
     rows.insertAdjacentHTML('beforeend',
-      '<tr><td style="font-weight:500;color:var(--ink)">' + u.name + '</td>' +
-      '<td class="mono">' + u.email + '</td>' +
-      '<td>' + u.dealer + '</td>' +
+      '<tr><td style="font-weight:500;color:var(--ink)">' + repEsc(u.name) + '</td>' +
+      '<td class="mono">' + repEsc(u.email) + '</td>' +
+      '<td>' + repEsc(u.dealer) + '</td>' +
       '<td>' + (roleL[u.role] || u.role) + '</td>' +
       '<td class="mono">' + fmtSeen(u.last_seen) + '</td>' +
       '<td><span class="pill ageband ' + u.st.cls + '">' + u.st.label + '</span></td></tr>');
@@ -1563,7 +1574,7 @@ async function renderAdmin() {
     const ed = '<button class="chipbtn sm" data-edit="' + u.id + '">Edit</button>';
     const rp = (u.id === me.uid) ? '' : '<button class="chipbtn sm" data-reset="' + u.id + '">Reset password</button>';
     rows.insertAdjacentHTML('beforeend',
-      '<tr id="aurow-' + u.id + '"><td style="font-weight:500;color:var(--ink)">' + name + '</td><td class="mono">' + (u.email || '\u2014') + '</td><td class="mono au-ph">' + (u.phone || '\u2014') + '</td><td class="au-ps">' + (u.position || '\u2014') + '</td><td class="mono">' + fmtSeen(u.last_seen) + '</td><td><span class="pill age">' + accL + '</span></td><td class="num au-act">' + ed + ' ' + rp + ' ' + rm + '</td></tr>');
+      '<tr id="aurow-' + u.id + '"><td style="font-weight:500;color:var(--ink)">' + repEsc(name) + '</td><td class="mono">' + repEsc(u.email || '\u2014') + '</td><td class="mono au-ph">' + repEsc(u.phone || '\u2014') + '</td><td class="au-ps">' + repEsc(u.position || '\u2014') + '</td><td class="mono">' + fmtSeen(u.last_seen) + '</td><td><span class="pill age">' + accL + '</span></td><td class="num au-act">' + ed + ' ' + rp + ' ' + rm + '</td></tr>');
   });
   rows.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => deleteUser(b.dataset.rm)));
   rows.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => editUserRow(b.dataset.edit)));
@@ -1573,7 +1584,7 @@ let auMap = {};
 function editUserRow(id){
   const u = auMap[id]; if(!u) return;
   const tr = document.getElementById('aurow-'+id); if(!tr) return;
-  const q = (v)=> (v||'').replace(/"/g,'&quot;');
+  const q = (v)=> (v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   tr.querySelector('.au-ph').innerHTML = '<input class="ei" id="eph-'+id+'" value="'+q(u.phone)+'" placeholder="Phone">';
   tr.querySelector('.au-ps').innerHTML = '<input class="ei" id="eps-'+id+'" value="'+q(u.position)+'" placeholder="Position / region">';
   tr.querySelector('.au-act').innerHTML = '<button class="chipbtn sm" data-save="'+id+'">Save</button> <button class="chipbtn sm" data-cancel="1">Cancel</button>';
