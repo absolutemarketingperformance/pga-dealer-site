@@ -792,6 +792,12 @@ async function start() {
       goTab('dash');
     }
     renderPromos();
+    if (!inviteFlow) {
+      _routeReady = true;
+      const _deep = _parseHash();
+      if (_deep && _deep.tab) _applyRoute(_deep);
+      else history.replaceState(_curState(), '', _stateHash(_curState()));
+    }
   } catch (e) { $('#asof').textContent = 'Could not load data: ' + e.message; }
 }
 
@@ -1004,6 +1010,7 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
   if (t.dataset.t === 'online') renderOnline();
   if (t.dataset.t === 'alloc') renderAllocation();
   if (t.dataset.t === 'dash') renderDash();
+  pushRoute();
 }));
 
 /* ---- Promotions (corporate uploads PDFs, dealers download) ---- */
@@ -1056,6 +1063,42 @@ function fmtSeen(ts){ if(!ts) return 'Never'; const d=new Date(ts); const days=M
 
 /* ---- Dashboard: network command center (corporate + RSM) ---- */
 function goTab(t){ const b=document.querySelector('.tab[data-t="'+t+'"]'); if(b) b.click(); }
+
+/* ---- In-app routing: Back button stays inside the portal; dealers are URL-addressable ---- */
+var _navLock = false, _routeReady = false;
+function _curState(){
+  const tb = document.querySelector('.tab[aria-selected="true"]');
+  const tab = (tb && tb.dataset.t) || (me.role === 'dealer' ? 'perf' : 'dash');
+  const dealer = (me.role !== 'dealer') ? (drilledStore || null) : null;
+  return { tab: tab, dealer: dealer };
+}
+function _stateHash(s){ return (me.role !== 'dealer' && s.dealer) ? ('#/d/' + s.dealer + '/' + s.tab) : ('#/' + s.tab); }
+function pushRoute(){
+  if (_navLock || !_routeReady) return;
+  const s = _curState(), h = _stateHash(s);
+  if (location.hash === h) history.replaceState(s, '', h); else history.pushState(s, '', h);
+}
+function _parseHash(){
+  let m = (location.hash || '').match(/^#\/d\/([^/]+)\/(\w+)/);
+  if (m) return { dealer: m[1], tab: m[2] };
+  m = (location.hash || '').match(/^#\/(\w+)/);
+  if (m) return { tab: m[1], dealer: null };
+  return null;
+}
+function _applyRoute(s){
+  _navLock = true;
+  try {
+    if (me.role !== 'dealer' && s.dealer && s.dealer !== drilledStore && dealersList.find(x => x.code === s.dealer)) {
+      pickDealer(s.dealer, s.tab);
+    } else {
+      goTab(s.tab || (me.role === 'dealer' ? 'perf' : 'dash'));
+    }
+  } finally { _navLock = false; }
+}
+window.addEventListener('popstate', function(e){
+  if (!_routeReady) return;
+  _applyRoute(e.state || _parseHash() || { tab: (me.role === 'dealer' ? 'perf' : 'dash'), dealer: null });
+});
 const BRANDCLR={'Aprilia':'#e2241a','Piaggio/Vespa':'#5fa89b','Moto Guzzi':'#262626'};
 function escAttr(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;'); }
 function repAttrs(rep){ if(!rep) return ''; if(rep.go) return ' data-go="'+rep.go+'"'; return ' data-rk="'+rep.k+'" data-rp="'+(rep.p||'')+'" data-rt="'+escAttr(rep.t)+'"'; }
