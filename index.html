@@ -333,6 +333,7 @@
     <nav class="tabs" role="tablist">
       <button class="tab hide" id="tab-dash" role="tab" aria-selected="false" data-t="dash">Overview</button>
       <button class="tab storetab" role="tab" aria-selected="true" data-t="perf">Performance</button>
+      <button class="tab storetab hide" id="tab-rank" role="tab" aria-selected="false" data-t="rank">Rankings</button>
       <button class="tab storetab" role="tab" aria-selected="false" data-t="inv">Inventory</button>
       <button class="tab storetab" role="tab" aria-selected="false" data-t="ord">Orders</button>
       <button class="tab storetab" role="tab" aria-selected="false" data-t="av">Available to order</button>
@@ -456,6 +457,12 @@
       <div class="panel">
         <div class="phead"><h3>Allocation <span id="al-month" style="color:var(--muted);font-weight:400;font-size:13px"></span></h3><span class="meta" id="al-meta"></span></div>
         <div id="al-body" style="padding:14px 16px"><div class="empty">Loading&hellip;</div></div>
+      </div>
+    </section>
+    <section data-p="rank" class="hide">
+      <div class="panel">
+        <div class="phead"><h3>Rankings <span style="color:var(--muted);font-weight:400;font-size:13px">where this store ranks by registrations, rolling 12 months</span></h3><span class="meta" id="rk-meta"></span></div>
+        <div id="rk-body" style="padding:14px 16px"><div class="empty">Loading&hellip;</div></div>
       </div>
     </section>
     <section data-p="allocrep" id="sec-allocrep" class="hide">
@@ -761,6 +768,7 @@ async function start() {
       if (active) { me.code = active.code; me.name = active.name; me.rsm = cleanRsm(active.rsm); }
       else { me.code = primary; me.name = primary; me.stores = primary ? [primary] : []; }
       $('#kpis').classList.remove('hide');
+      document.getElementById('tab-rank').classList.remove('hide');
       document.getElementById('tab-online').classList.remove('hide');
       document.getElementById('tab-alloc').classList.remove('hide');
       document.getElementById('tab-activity').classList.remove('hide');
@@ -810,7 +818,11 @@ function renderDealerList(filter) {
     ? items.map(d => '<div class="combo-item' + (d.code === me.code ? ' sel' : '') + '" data-code="' + d.code + '">' + (d.name||d.code) + ' <small>' + d.code + '</small></div>').join('')
     : '<div class="combo-item" style="cursor:default;color:var(--muted)">No matches</div>';
   dList.classList.add('on');
-  dList.querySelectorAll('[data-code]').forEach(el => el.addEventListener('mousedown', e => { e.preventDefault(); pickDealer(el.dataset.code); }));
+  dList.querySelectorAll('[data-code]').forEach(el => el.addEventListener('mousedown', e => {
+    e.preventDefault();
+    if (e.metaKey || e.ctrlKey || e.button === 1) { window.open(location.pathname + location.search + '#/d/' + el.dataset.code + '/perf', '_blank'); return; }
+    pickDealer(el.dataset.code);
+  }));
 }
 function pickDealer(code, tab) {
   const d = dealersList.find(x => x.code === code); if (!d) return;
@@ -1008,6 +1020,7 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
   if (t.dataset.t === 'admin') renderAdmin();
   if (t.dataset.t === 'activity') renderActivity();
   if (t.dataset.t === 'online') renderOnline();
+  if (t.dataset.t === 'rank') renderRankings();
   if (t.dataset.t === 'alloc') renderAllocation();
   if (t.dataset.t === 'dash') renderDash();
   pushRoute();
@@ -1218,6 +1231,36 @@ function allocReason(r){ r=(r||'').toLowerCase();
   if(r.includes('new model')) return "New 105th-Anniversary model, on predecessor history";
   if(r.includes('depth')) return "Balancing your depth to the network";
   return r || '\u2014'; }
+async function renderRankings(){
+  const body=$('#rk-body'); body.innerHTML='<div class="empty">Loading&hellip;</div>';
+  $('#rk-meta').textContent = me.name ? ('· '+me.name) : '';
+  if (!me.code) { body.innerHTML='<div class="empty">Pick a dealer to see rankings.</div>'; return; }
+  const { data, error } = await sb.rpc('dealer_rankings', { p_code: me.code });
+  if (error) { body.innerHTML='<div class="empty">Could not load rankings.</div>'; return; }
+  const rows = data || [];
+  if (!rows.length) { body.innerHTML='<div class="empty">No ranking data yet for this store.</div>'; return; }
+  const BR = {'All brands':'var(--navy)','Aprilia':'#e2241a','Piaggio/Vespa':'#5fa89b','Moto Guzzi':'#262626'};
+  const cell=(rank,total)=>{
+    if(!total) return '<td class="num mono">—</td>';
+    const pct = Math.max(4, Math.round((1-(rank-1)/total)*100));
+    const clr = rank<=Math.ceil(total/3)?'var(--green)':(rank<=Math.ceil(total*2/3)?'var(--amber)':'var(--accent-d)');
+    return '<td><div style="display:flex;align-items:center;gap:8px">'
+      +'<span class="mono" style="font-weight:700;min-width:70px">#'+rank+' <span style="color:var(--muted);font-weight:400">of '+total+'</span></span>'
+      +'<div style="flex:1;height:7px;border-radius:4px;background:#e6e8ec;min-width:50px"><div style="width:'+pct+'%;height:100%;border-radius:4px;background:'+clr+'"></div></div>'
+      +'</div></td>';
+  };
+  let h='<table><thead><tr><th>Brand</th><th class="num">Regs (12 mo)</th><th>Your region</th><th>National</th></tr></thead><tbody>';
+  rows.forEach(r=>{
+    h+='<tr><td style="font-weight:600"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+(BR[r.brand]||'var(--navy)')+';margin-right:7px"></span>'+repEsc(r.brand)+'</td>'
+      +'<td class="num mono">'+r.count+'</td>'
+      +cell(r.region_rank,r.region_total)
+      +cell(r.national_rank,r.national_total)
+      +'</tr>';
+  });
+  h+='</tbody></table>';
+  h+='<div class="dnote" style="margin-top:12px">Anonymous: you see where this store ranks, never other dealers’ names or volumes. Region is your RSM’s dealers. Ranked by warranty registrations over the last 12 months. State-level ranking is coming once the updated dealer list is in.</div>';
+  body.innerHTML=h;
+}
 async function renderAllocation(){
   const body=$('#al-body'); body.innerHTML='<div class="empty">Loading&hellip;</div>';
   $('#al-month').textContent = me.name?('\u00b7 '+me.name):'';
