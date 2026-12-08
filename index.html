@@ -656,7 +656,7 @@ function fmtPrice(p){ return p ? ('$'+p.toLocaleString()) : '\u2014'; }
 
 /* ---- bike photo match ---- */
 const BIKE_FILES=["aprilia-sr-50.jpg", "vespa-sprint.jpg", "vespa-elettrica.jpg", "piaggio-1.jpg", "piaggio-typhoon-50.jpg", "aprilia-rs-457-arsenic-yellow.jpg", "aprilia-rs-457-coral-snake-blue.jpg", "aprilia-rs-457-replica.jpg", "aprilia-rs-660-blue-marlin.jpg", "aprilia-rs-660-factory-shakedown-yellow.jpg", "aprilia-rs-660-trofeo-us-my26.jpg", "aprilia-rs-660-venom-yellow.jpg", "aprilia-rsv4-factory-shakedown-indigo.jpg", "aprilia-rsv4-poison-yellow.jpg", "aprilia-rsv4-stingray-blue.jpg", "aprilia-sr-gt-400-boulder-grey.jpg", "aprilia-sr-gt-400-dusty-grey.jpg", "aprilia-sr-gt-400-rally-replica.jpg", "aprilia-sr-gt-400-rugged-black.jpg", "aprilia-tuareg-hailstorm-white.jpg", "aprilia-tuareg-rally.jpg", "aprilia-tuareg-tornado-green.jpg", "aprilia-tuono-457-mantis-purple.jpg", "aprilia-tuono-660-factory-shakedown-yellow.jpg", "aprilia-tuono-factory-shakedown-indigo.jpg", "aprilia-tuono-v4-1100-factory-shakedown-indigo.jpg", "aprilia-v4-1100-factory-scorpion-yellow.jpg", "aprilia-v4-1100-factory-shark-grey.jpg", "guzzi-stelvio-grey-climbing-us-my27.jpg", "guzzi-stelvio-pff-grey-climbing-us-my27.jpg", "guzzi-v7-special-black-smeraldo-us-my27.jpg", "guzzi-v7-sport-grey-lario-us-my27.jpg", "guzzi-v7-stone-black-ruvido-us-my27.jpg", "guzzi-v7-stone-blue-profondo-us-my27.jpg", "mg-v7-sport-rosso-monza.jpg", "mg-v7-stone-sabbia-camo.jpg", "moto-guzzi-stelvio-verde-hiking.jpg", "moto-guzzi-v100-mandello-blu-oceano.jpg", "moto-guzzi-v100-mandello-grigio-titanio.jpg", "moto-guzzi-v100-mandello-nero-ossidiana.jpg", "moto-guzzi-v100-mandello-rosso-lava.jpg", "moto-guzzi-v100-mandello-verde-ghiaccio.jpg", "moto-guzzi-v100-mandello-wind-tunnel.jpg", "moto-guzzi-v85-travel-blu-zefiro.jpg", "moto-guzzi-v85-tt-giallo-wadi.jpg", "moto-guzzi-v85-tt-grigio-yanar-dag.jpg", "piaggio-beverly-400-special-edition.jpg", "piaggio-beverly-s-310-new-blu.jpg", "piaggio-beverly-s-400-blu-zaffiro.jpg", "piaggio-beverly-s-400-grigio-mercurio.jpg", "piaggio-beverly-s-400-nero-meteora.jpg", "piaggio-beverly-s-400-verde-jungle.jpg", "piaggio-liberty-150-black-us-my26.jpg", "piaggio-liberty-50-black-us-my26.jpg", "piaggio-liberty-50-sport-blue-us-my26.jpg", "piaggio-liberty-50-white-us-my26.jpg", "piaggio-mp3-530-exclusive-blu-oxygen.jpg", "piaggio-mp3-530-exclusive-blue-us-my27.jpg", "piaggio-mp3-530-exclusive-grey-us-my27.jpg", "piaggio-mp3-530-exclusive-grigio-cloud.jpg", "piaggio-mp3-530-exclusive-nero-meteora.jpg", "primavera-150-bianco-innocente.jpg", "primavera-50-blue-energico.jpg", "primavera-50-verde-amabile.jpg", "primavera-base-125-blu-energico.jpg", "primavera-base-150-beige-avvolgente.jpg", "primavera-base-150-blu-energico.jpg", "primavera-base-150-verde-amabile.jpg", "primavera-tech-150-blu-energico.jpg", "primavera-tech-50-grigio-ottimista-opaco.jpg", "v9-bobber-special-edition.jpg", "vespa-946-150-snake-us-my25.jpg", "vespa-gts-125-classic-beige.jpg", "vespa-gts-310-beige-avvolgente.jpg", "vespa-gts-310-blu-us-my27.jpg", "vespa-gts-310-nero-convinto.jpg", "vespa-gts-310-supersport-verde-us-my27.jpg", "vespa-gts-310-verde-amabile.jpg", "vespa-gts-super-310-bianco-innocente.jpg", "vespa-gts-super-310-nero-convinto.jpg", "vespa-gts-super-310-rosso-coraggioso.jpg", "vespa-gts-supersport-310-bianco-innocente.jpg", "vespa-gts-supersport-310-blu-eclettico.jpg", "vespa-gts-supersport-310-grigio-travolgente.jpg", "vespa-gts-supersport-310-nero-convinto.jpg", "vespa-gts-supersport-310-verde-ambizioso.jpg", "vespa-gts-supertech-bianco-innocente-310.jpg", "vespa-gts-supertech-blu-energico-310.jpg", "vespa-gts-supertech-grigio-ottimista-310.jpg", "vespa-gtv-310-beige-avvolgente-us-my27.jpg", "vespa-primavera-150-80th-us-my27.jpg", "vespa-primavera-150-beige-av-us-my27.jpg", "vespa-primavera-150-officina8.jpg", "vespa-primavera-150-red.jpg", "vespa-primavera-150-tech-grigio-ottimista.jpg", "vespa-primavera-50-tech-blu-energico.jpg", "vespa-primavera-s-150-bianco.jpg", "vespa-primavera-s-150-giallo.jpg", "vespa-primavera-s-50-bianco.jpg", "vespa-primavera-s-50-giallo.jpg"];
-const BDROP=new Set(["COPY","OF","LATDX","LAT","DX","SIDE","SIDEDX","NEW","SPECIAL","EDITION","CLASSIC","OPACO","WIND","TUNNEL","PIAGGIO","VESPA","APRILIA","MOTO","GUZZI","MG","BASE","HPE","IGET","E5","ABS","US","USA","S","FACTORY","FCTY","FCT","JPG","JPEG","PNG","METEORA"]);
+const BDROP=new Set(["COPY","OF","LATDX","LAT","DX","SIDE","SIDEDX","NEW","SPECIAL","EDITION","CLASSIC","OPACO","PIAGGIO","VESPA","APRILIA","MOTO","GUZZI","MG","BASE","HPE","IGET","E5","ABS","US","USA","S","FACTORY","FCTY","FCT","JPG","JPEG","PNG","METEORA"]);
 const BCMAP={BLUE:"BLU",BLACK:"NERO",WHITE:"BIANCO",RED:"ROSSO",GREEN:"VERDE",GREY:"GRIGIO",GRAY:"GRIGIO",YELLOW:"GIALLO",BV:"BEVERLY",SABBLE:"SABBIA"};
 const BBMAP={'Piaggio/Vespa':null,'Piaggio':'PG','Vespa':'VE','Aprilia':'AP','Moto Guzzi':'MG'};
 function btoks(s){ s=(s||'').replace(/\(.*?\)/g,'').replace(/_\d{4,}/g,'').toUpperCase().replace(/-/g,' ').replace(/_/g,' ').replace(/\u00b0/g,' ').replace(/\bMY\d{2}\b/g,'').replace(/SUPER TECH/g,'SUPERTECH').replace(/SUPER SPORT/g,'SUPERSPORT').replace(/\bFCTY\b/g,'FACTORY').replace(/\bFCT\b/g,'FACTORY').replace(/OFFICINA8/g,'OFFICINA');
@@ -666,15 +666,36 @@ function fbrand(s){ const d=(s||'').toUpperCase();
   if (d.includes('GUZZI')||/\b(V7|V85|V100|V9|STELVIO|MANDELLO|GRISO)\b/.test(d)) return 'MG';
   if (d.includes('VESPA')||/\b(GTS|GTV|PRIMAVERA|SPRINT|946)\b/.test(d)) return 'VE';
   return 'PG'; }
-function bikeEntry(f){ return { f:f, b:fbrand(f), t:btoks(f) }; }
+function fileYear(f){ const m=(f||'').match(/my(\d{2})/i); return m?2000+ +m[1]:null; }
+function normYear(y){ if(y==null||y==='') return null; const m=String(y).match(/(\d{2})(?!.*\d)/); return m?2000+ +m[1]:null; }
+function descYear(s){ const m=(s||'').match(/\bMY\s?(\d{2})\b/i)||(s||'').match(/\b20(\d{2})\b/); return m?2000+ +m[1]:null; }
+function bikeEntry(f){ return { f:f, b:fbrand(f), t:btoks(f), my:fileYear(f) }; }
 let BIKES = (typeof BIKE_FILES !== 'undefined' ? BIKE_FILES : []).map(bikeEntry);
-function bikePhoto(desc,brandLabelv){ if(/\bjustin\b/i.test(desc||'')) return 'img/vespa-sprint.jpg'; const sb2=splitBrand(brandLabelv, desc); let br=BBMAP[sb2]; if(!br){ br=({'Piaggio':'PG','Vespa':'VE'})[splitBrand('',desc)]||'PG'; }
-  const d=btoks(desc); let best=null,bs=0;
+const MODEL_TOKENS=new Set(["RS","RSV4","TUONO","TUAREG","SR","GT","GTS","GTV","PRIMAVERA","SPRINT","ELETTRICA","LIBERTY","BV","BEVERLY","MP3","TYPHOON","V7","V9","V85","V100","STELVIO","MANDELLO","946","1"]);
+const SPECIAL=new Set(["OFFICINA","DRAGON","SNAKE","HORSE","BUNNY","REPLICA","TRIBUTE","GUCCI","LUCKY","BATIK","CORSA","TROFEO","EXTREMA","CENTENARIO","AVIAZIONE","XTRENTA","SBK","DAKAR","PODIUM","OTTANTESIMO","SHAKEDOWN"]);
+BIKES.forEach(e=>{ e.id=e.t.filter(t=>MODEL_TOKENS.has(t)||/^\d{2,4}$/.test(t)); });
+function tmatch(it,dt){ return it===dt||(it.length>=3&&dt.length>=3&&(it.startsWith(dt)||dt.startsWith(it))); }
+function yd(e,ty){ return ty==null?0:(e.my==null?2:Math.abs(e.my-ty)); }
+function hasSpecial(e,d){ return e.t.some(t=>SPECIAL.has(t)&&!d.some(dt=>tmatch(t,dt))); }
+function bikePhoto(desc,brandLabelv,year){ if(/\bjustin\b/i.test(desc||'')) return 'img/vespa-sprint.jpg';
+  const sb2=splitBrand(brandLabelv, desc); let br=BBMAP[sb2]; if(!br){ br=({'Piaggio':'PG','Vespa':'VE'})[splitBrand('',desc)]||'PG'; }
+  const d=btoks(desc); const ty=normYear(year)||descYear(desc);
+  /* pass 1: exact colorway (every file token present); tie-break on closest model year */
+  let best=null,bs=0,by=99;
   for(const e of BIKES){ if(e.b!==br) continue; let ok=true,sc=0;
-    for(const it of e.t){ let m=false; for(const dt of d){ if(it===dt||(it.length>=3&&dt.length>=3&&(it.startsWith(dt)||dt.startsWith(it)))){m=true;break;} } if(!m){ok=false;break;} sc++; }
-    if(ok&&sc>bs){bs=sc;best=e;} }
-  return best ? ('img/'+best.f) : null; }
-function thumb(desc,b){ const cls=brandCls(b,desc); const p=bikePhoto(desc,b);
+    for(const it of e.t){ let m=false; for(const dt of d){ if(tmatch(it,dt)){m=true;break;} } if(!m){ok=false;break;} sc++; }
+    if(ok){ const y=yd(e,ty); if(sc>bs||(sc===bs&&y<by)){bs=sc;by=y;best=e;} } }
+  if(best) return 'img/'+best.f;
+  /* pass 2: same model, closest color + year; avoid special editions */
+  let fb=null,fsp=9,fbs=-1,fby=99;
+  for(const e of BIKES){ if(e.b!==br||!e.id.length) continue;
+    let idok=true; for(const it of e.id){ let m=false; for(const dt of d){ if(tmatch(it,dt)){m=true;break;} } if(!m){idok=false;break;} }
+    if(!idok) continue;
+    const sp=hasSpecial(e,d)?1:0; let sc=0; for(const it of e.t){ for(const dt of d){ if(tmatch(it,dt)){sc++;break;} } }
+    const y=yd(e,ty);
+    if(sp<fsp||(sp===fsp&&(sc>fbs||(sc===fbs&&y<fby)))){ fsp=sp;fbs=sc;fby=y;fb=e; } }
+  return fb ? 'img/'+fb.f : null; }
+function thumb(desc,b,year){ const cls=brandCls(b,desc); const p=bikePhoto(desc,b,year);
   if(p) return '<img class="thumb" src="'+p+'" alt="" onerror="bikeFail(this,\'' + cls + '\')">';
   return '<span class="thumb chip '+cls+'"></span>'; }
 
@@ -931,7 +952,7 @@ function render() {
     const myTag = u.my ? '<div class="mono">MY' + String(u.my).slice(-2) + '</div>' : '';
     ir.insertAdjacentHTML('beforeend',
       '<tr><td>' + chipImg(u.brand, text) + brandLabel(u.brand, text) + '</td>' +
-      '<td><div class="avcell">' + thumb(text + ' ' + (u.color || ''), u.brand) + '<div><div style="font-weight:500">' + (u.model || '') + '</div>' + myTag + '</div></div></td>' +
+      '<td><div class="avcell">' + thumb(text + ' ' + (u.color || ''), u.brand, u.my) + '<div><div style="font-weight:500">' + (u.model || '') + '</div>' + myTag + '</div></div></td>' +
       '<td>' + colorText(u.color) + '</td>' +
       '<td class="num price' + (pr ? '' : ' none') + '">' + fmtPrice(pr) + '</td>' +
       '<td class="mono">' + (u.serial || '\u2014') + '</td>' +
