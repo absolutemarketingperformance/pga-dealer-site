@@ -668,7 +668,7 @@ function fbrand(s){ const d=(s||'').toUpperCase();
   return 'PG'; }
 function bikeEntry(f){ return { f:f, b:fbrand(f), t:btoks(f) }; }
 let BIKES = (typeof BIKE_FILES !== 'undefined' ? BIKE_FILES : []).map(bikeEntry);
-function bikePhoto(desc,brandLabelv){ const sb2=splitBrand(brandLabelv, desc); let br=BBMAP[sb2]; if(!br){ br=({'Piaggio':'PG','Vespa':'VE'})[splitBrand('',desc)]||'PG'; }
+function bikePhoto(desc,brandLabelv){ if(/\bjustin\b/i.test(desc||'')) return 'img/vespa-sprint.jpg'; const sb2=splitBrand(brandLabelv, desc); let br=BBMAP[sb2]; if(!br){ br=({'Piaggio':'PG','Vespa':'VE'})[splitBrand('',desc)]||'PG'; }
   const d=btoks(desc); let best=null,bs=0;
   for(const e of BIKES){ if(e.b!==br) continue; let ok=true,sc=0;
     for(const it of e.t){ let m=false; for(const dt of d){ if(it===dt||(it.length>=3&&dt.length>=3&&(it.startsWith(dt)||dt.startsWith(it)))){m=true;break;} } if(!m){ok=false;break;} sc++; }
@@ -931,7 +931,7 @@ function render() {
     const myTag = u.my ? '<div class="mono">MY' + String(u.my).slice(-2) + '</div>' : '';
     ir.insertAdjacentHTML('beforeend',
       '<tr><td>' + chipImg(u.brand, text) + brandLabel(u.brand, text) + '</td>' +
-      '<td><div class="avcell">' + thumb(text, u.brand) + '<div><div style="font-weight:500">' + (u.model || '') + '</div>' + myTag + '</div></div></td>' +
+      '<td><div class="avcell">' + thumb(text + ' ' + (u.color || ''), u.brand) + '<div><div style="font-weight:500">' + (u.model || '') + '</div>' + myTag + '</div></div></td>' +
       '<td>' + colorText(u.color) + '</td>' +
       '<td class="num price' + (pr ? '' : ' none') + '">' + fmtPrice(pr) + '</td>' +
       '<td class="mono">' + (u.serial || '\u2014') + '</td>' +
