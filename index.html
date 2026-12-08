@@ -338,6 +338,7 @@
       <button class="tab storetab" role="tab" aria-selected="false" data-t="ord">Orders</button>
       <button class="tab storetab" role="tab" aria-selected="false" data-t="av">Available to order</button>
       <button class="tab storetab" role="tab" aria-selected="false" data-t="promo">Promotions</button>
+      <button class="tab" id="tab-assets" role="tab" aria-selected="false" data-t="assets">Marketing Assets</button>
       <button class="tab storetab hide" id="tab-online" role="tab" aria-selected="false" data-t="online">Online</button>
       <button class="tab storetab hide" id="tab-alloc" role="tab" aria-selected="false" data-t="alloc">Allocation</button>
       <button class="tab hide" id="tab-activity" role="tab" aria-selected="false" data-t="activity">Activity</button>
@@ -389,6 +390,13 @@
           <span class="meta" id="promo-up-status"></span>
         </div>
         <div id="promo-list" class="reqlist"></div>
+      </div>
+    </section>
+    <section data-p="assets" class="hide">
+      <div class="panel">
+        <div class="phead"><h3>Marketing Assets</h3><span class="meta" id="assets-meta"></span></div>
+        <div style="padding:12px 18px;border-bottom:1px solid var(--line2);color:var(--muted);font-size:13px">Brand-approved price lists, images and dealer programs. Click any file to view or download.</div>
+        <div id="assets-list" class="reqlist"></div>
       </div>
     </section>
     <section data-p="activity" class="hide">
@@ -1016,6 +1024,7 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
     document.getElementById('dealer-name').classList.toggle('hide', !showName);
   }
   if (t.dataset.t === 'promo') renderPromos();
+  if (t.dataset.t === 'assets') renderAssets();
   if (t.dataset.t === 'dash') drilledStore = null;
   if (t.dataset.t === 'admin') renderAdmin();
   if (t.dataset.t === 'activity') renderActivity();
@@ -1070,6 +1079,63 @@ async function deletePromo(name) {
   toast('Promotion removed'); renderPromos();
 }
 document.getElementById('promo-up-btn').addEventListener('click', uploadPromo);
+
+/* ---- Marketing Assets (brand price lists, images, programs; synced from the assets bucket) ---- */
+function assetKind(name){
+  const e = (name.split('.').pop() || '').toLowerCase();
+  if (['jpg','jpeg','png','gif','webp','svg','bmp'].indexOf(e) >= 0) return 'image';
+  if (['mp4','mov','webm','m4v','avi'].indexOf(e) >= 0) return 'video';
+  if (e === 'pdf') return 'pdf';
+  return 'file';
+}
+function assetBadge(kind){
+  const map = { image:'Image', video:'Video', pdf:'PDF', file:'File' };
+  return map[kind] || 'File';
+}
+function fmtBytes(n){
+  if (!n && n !== 0) return '';
+  if (n < 1024) return n + ' B';
+  if (n < 1048576) return (n/1024).toFixed(0) + ' KB';
+  return (n/1048576).toFixed(1) + ' MB';
+}
+async function renderAssets(){
+  const list = $('#assets-list'); list.innerHTML = '<div class="empty">Loading&hellip;</div>';
+  const root = await sb.storage.from('assets').list('', { limit: 200, sortBy: { column: 'name', order: 'asc' } });
+  if (root.error) { list.innerHTML = '<div class="empty">Marketing assets storage not set up yet.</div>'; return; }
+  const skip = n => !n || n === '.emptyFolderPlaceholder';
+  const folders = (root.data || []).filter(e => e.id == null && !skip(e.name));
+  const rootFiles = (root.data || []).filter(e => e.id != null && !skip(e.name));
+  const cats = [];
+  if (rootFiles.length) cats.push({ name: 'General', files: rootFiles.map(e => ({ key: e.name, name: e.name, meta: e })) });
+  for (const f of folders) {
+    const sub = await sb.storage.from('assets').list(f.name, { limit: 200, sortBy: { column: 'name', order: 'asc' } });
+    const files = (sub.data || []).filter(e => e.id != null && !skip(e.name)).map(e => ({ key: f.name + '/' + e.name, name: e.name, meta: e }));
+    if (files.length) cats.push({ name: f.name, files });
+  }
+  const total = cats.reduce((a, c) => a + c.files.length, 0);
+  $('#assets-meta').textContent = total + ' file' + (total === 1 ? '' : 's');
+  if (!total) { list.innerHTML = '<div class="empty">No marketing assets posted yet.</div>'; return; }
+  list.innerHTML = '';
+  cats.forEach(c => {
+    list.insertAdjacentHTML('beforeend', '<div style="padding:12px 18px 6px;font-family:Supermolot,\'Space Grotesk\';font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">' + repEsc(c.name) + '</div>');
+    c.files.forEach(f => {
+      const kind = assetKind(f.name);
+      const title = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+      const size = fmtBytes(f.meta && f.meta.metadata && f.meta.metadata.size);
+      list.insertAdjacentHTML('beforeend',
+        '<div class="reqitem"><span class="chip ' + brandCls('', title) + '"></span>' +
+        '<div style="flex:1"><div style="font-weight:600;color:var(--ink)">' + repEsc(title) + '</div>' +
+        '<div class="mono">' + assetBadge(kind) + (size ? ' · ' + size : '') + '</div></div>' +
+        '<div class="oact"><button class="btn-ghost" data-aopen="' + encodeURIComponent(f.key) + '">View / Download</button></div></div>');
+    });
+  });
+  list.querySelectorAll('[data-aopen]').forEach(b => b.addEventListener('click', () => openAsset(decodeURIComponent(b.dataset.aopen))));
+}
+async function openAsset(key){
+  const { data, error } = await sb.storage.from('assets').createSignedUrl(key, 3600);
+  if (error || !data) { toast('Could not open file'); return; }
+  window.open(data.signedUrl, '_blank');
+}
 
 /* ---- Admin: per-store user list + add (staff only) ---- */
 function fmtSeen(ts){ if(!ts) return 'Never'; const d=new Date(ts); const days=Math.floor((Date.now()-d.getTime())/864e5); if(days<=0) return 'Today'; if(days===1) return 'Yesterday'; if(days<30) return days+'d ago'; return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }
