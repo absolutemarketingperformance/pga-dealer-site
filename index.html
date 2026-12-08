@@ -173,6 +173,9 @@
   nav.tabs{display:flex;gap:4px;margin:20px 0 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
   .tab{appearance:none;background:none;border:0;font-family:"Supermolot","Supermolot","Space Grotesk";font-weight:600;font-size:14px;color:var(--muted);padding:10px 14px 12px;cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px}
   .tab[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+  .subnav{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 14px}
+  .subtab{appearance:none;background:var(--line2);border:1px solid var(--line);color:var(--muted);font-family:Inter,sans-serif;font-weight:600;font-size:12.5px;padding:6px 15px;border-radius:999px;cursor:pointer}
+  .subtab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}
   .phead{padding:15px 18px 13px;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
   .phead h3{margin:0;font-size:15.5px;color:var(--ink)}
@@ -334,16 +337,15 @@
       <button class="tab hide" id="tab-dash" role="tab" aria-selected="false" data-t="dash">Overview</button>
       <button class="tab storetab" role="tab" aria-selected="true" data-t="perf">Performance</button>
       <button class="tab storetab hide" id="tab-rank" role="tab" aria-selected="false" data-t="rank">Rankings</button>
-      <button class="tab storetab" role="tab" aria-selected="false" data-t="inv">Inventory</button>
+      <button class="tab storetab" id="tab-invgroup" role="tab" aria-selected="false" data-t="invgroup">Inventory</button>
       <button class="tab storetab" role="tab" aria-selected="false" data-t="ord">Orders</button>
-      <button class="tab storetab" role="tab" aria-selected="false" data-t="av">Available to order</button>
-      <button class="tab storetab" role="tab" aria-selected="false" data-t="promo">Promotions</button>
-      <button class="tab" id="tab-assets" role="tab" aria-selected="false" data-t="assets">Marketing Assets</button>
+      <button class="tab" id="tab-marketing" role="tab" aria-selected="false" data-t="marketing">Marketing</button>
       <button class="tab storetab hide" id="tab-online" role="tab" aria-selected="false" data-t="online">Online</button>
       <button class="tab storetab hide" id="tab-alloc" role="tab" aria-selected="false" data-t="alloc">Allocation</button>
       <button class="tab hide" id="tab-activity" role="tab" aria-selected="false" data-t="activity">Activity</button>
       <button class="tab hide" id="tab-admin" role="tab" aria-selected="false" data-t="admin">Admin</button>
     </nav>
+    <div id="subnav" class="subnav hide" role="tablist"></div>
     <section data-p="dash" class="hide">
       <div id="dash-root"><div class="empty">Loading dashboard&hellip;</div></div>
     </section>
@@ -797,7 +799,6 @@ async function start() {
       $('#dealer-combo').classList.remove('hide');
       document.getElementById('tab-admin').classList.remove('hide');
       document.getElementById('tab-activity').classList.remove('hide');
-      document.getElementById('tab-dash').classList.remove('hide');
       document.querySelectorAll('.storetab').forEach(b => b.classList.add('hide'));
       document.getElementById('home-btn').classList.remove('hide');
       $('#lock-label').textContent = me.role === 'admin' ? 'Corporate view \u00b7 all dealers' : ('RSM view \u00b7 ' + (me.rsm_name || 'your region'));
@@ -1013,18 +1014,38 @@ function renderReqs() {
   requests.slice().reverse().forEach(r => { el.insertAdjacentHTML('beforeend', '<div class="reqitem"><span class="check">&#10003;</span><div style="flex:1"><div style="font-weight:500">' + r.qty + ' &times; ' + r.description + '</div><div class="mono">' + r.dealer + ' &middot; sent to ' + r.rsm + ' &middot; ' + r.time + '</div></div><span class="pill" style="background:var(--green-bg);color:var(--green)">Submitted</span></div>'); });
 }
 
+/* ---- Grouped tabs: one tab, a sub-switcher over two existing sections ---- */
+var GROUPS = {
+  invgroup:  { children: [['inv','In stock'], ['av','Available to order']] },
+  marketing: { children: [['promo','Promotions'], ['assets','Price Lists & Assets']] }
+};
+function activateChild(groupKey, childKey){
+  var grp = GROUPS[groupKey]; if (!grp) return;
+  grp.children.forEach(function(c){ var s = document.querySelector('section[data-p="' + c[0] + '"]'); if (s) s.classList.toggle('hide', c[0] !== childKey); });
+  document.querySelectorAll('#subnav .subtab').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.c === childKey ? 'true' : 'false'); });
+  if (childKey === 'promo') renderPromos();
+  if (childKey === 'assets') renderAssets();
+}
+function openGroup(groupKey){
+  var grp = GROUPS[groupKey], sub = document.getElementById('subnav');
+  sub.innerHTML = grp.children.map(function(c){ return '<button class="subtab" role="tab" data-c="' + c[0] + '" aria-selected="false">' + c[1] + '</button>'; }).join('');
+  sub.classList.remove('hide');
+  sub.querySelectorAll('.subtab').forEach(function(b){ b.addEventListener('click', function(){ activateChild(groupKey, b.dataset.c); }); });
+  activateChild(groupKey, grp.children[0][0]);
+}
+
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', 'false'));
   t.setAttribute('aria-selected', 'true');
   document.querySelectorAll('section[data-p]').forEach(s => s.classList.toggle('hide', s.dataset.p !== t.dataset.t));
   if (me.role !== 'dealer') {
-    const storeT = ['perf','inv','ord','av','promo','online','alloc'].indexOf(t.dataset.t) >= 0;
+    const storeT = ['perf','invgroup','ord','online','alloc'].indexOf(t.dataset.t) >= 0;
     const showName = !!me.code && t.dataset.t !== 'dash';
     $('#kpis').classList.toggle('hide', !(storeT && me.code));
     document.getElementById('dealer-name').classList.toggle('hide', !showName);
   }
-  if (t.dataset.t === 'promo') renderPromos();
-  if (t.dataset.t === 'assets') renderAssets();
+  if (GROUPS[t.dataset.t]) openGroup(t.dataset.t);
+  else document.getElementById('subnav').classList.add('hide');
   if (t.dataset.t === 'dash') drilledStore = null;
   if (t.dataset.t === 'admin') renderAdmin();
   if (t.dataset.t === 'activity') renderActivity();
