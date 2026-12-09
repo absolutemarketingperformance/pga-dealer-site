@@ -86,29 +86,33 @@
   footer.site .sep{color:var(--line)}
   .dkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
   @media(max-width:820px){.dkpis{grid-template-columns:repeat(2,1fr)}}
-  .dkpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;position:relative}
-  .dkpi .l{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-  .dkpi .big{font-family:"Supermolot","Space Grotesk";font-size:29px;font-weight:700;color:var(--ink);line-height:1.05;margin:5px 0 3px}
-  .dkpi.r .big{color:var(--accent-d)} .dkpi.g .big{color:var(--green)}
-  .dkpi.clk{cursor:pointer;transition:box-shadow .12s,transform .12s} .dkpi.clk:hover{box-shadow:0 6px 18px rgba(14,42,71,.1);transform:translateY(-1px)}
+  .dkpi{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:14px 16px 15px;position:relative}
+  .dkpi .l{font-size:12px;font-weight:600;color:var(--muted)}
+  .dkpi .big{font-family:"Supermolot","Space Grotesk";font-size:31px;font-weight:700;color:var(--ink);line-height:1.02;letter-spacing:-.015em;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+  .dkpi.r{border-left-color:var(--accent-d)} .dkpi.r .big{color:var(--accent-d)}
+  .dkpi.g{border-left-color:var(--green)} .dkpi.g .big{color:var(--green)}
+  .dkpi.clk{cursor:pointer;transition:border-color .12s,background .12s} .dkpi.clk:hover{border-color:var(--accent);background:#fbfdff}
   .dcard .dh .go{cursor:pointer}
-  .dkpi .sub{font-size:12px;color:var(--ink2)}
-  .dkpi .go,.dcard .dh .go{color:var(--accent);cursor:pointer;font-size:11px;text-decoration:none}
-  .dkpi .go{position:absolute;top:14px;right:14px}
+  .dkpi .sub{font-size:12px;color:var(--ink2);line-height:1.38;font-variant-numeric:tabular-nums}
+  .dkpi .go,.dcard .dh .go{color:var(--accent);cursor:pointer;font-size:12px;font-weight:600;text-decoration:none}
+  .dkpi .go{opacity:0;transition:opacity .12s} .dkpi:hover .go,.dkpi.clk:focus-within .go{opacity:1}
+  .dkpi .go{position:absolute;top:13px;right:14px}
   .dkpi .go:hover,.dcard .dh .go:hover{text-decoration:underline}
-  .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
   @media(max-width:820px){.dgrid{grid-template-columns:1fr}}
-  .dcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .dcard .dh{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--line2)}
-  .dcard .dh h4{margin:0;font-size:13.5px;font-family:"Supermolot","Space Grotesk";color:var(--ink)}
-  .dcard .db{padding:13px 16px}
-  .brow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:12.5px}
-  .brow .blabel{width:120px;color:var(--ink2);flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .brow .btrack{flex:1;background:#f0eee8;border-radius:6px;height:15px;overflow:hidden}
-  .brow .bfill{height:100%;border-radius:6px;background:var(--navy)}
-  .brow .bval{width:135px;text-align:right;color:var(--muted);flex-shrink:0;font-size:11.5px}
+  .dgrid .span2{grid-column:1 / -1}
+  .dcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .dcard.feat{border-color:#cfe0ec;box-shadow:0 1px 0 #e7eef5 inset}
+  .dcard .dh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line2)}
+  .dcard .dh h4{margin:0;font-size:13.5px;font-weight:700;font-family:"Supermolot","Space Grotesk";color:var(--ink);letter-spacing:.01em}
+  .dcard .db{padding:14px 16px}
+  .brow{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:12.5px}
+  .brow .blabel{width:116px;color:var(--ink2);flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brow .btrack{flex:1;background:var(--paper);border-radius:3px;height:10px;overflow:hidden}
+  .brow .bfill{height:100%;border-radius:3px;background:var(--accent);transition:width .55s cubic-bezier(.2,.7,.2,1)}
+  .brow .bval{width:150px;text-align:right;color:var(--muted);flex-shrink:0;font-size:11.5px;font-variant-numeric:tabular-nums}
   .lbcols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .lbcol h5{margin:0 0 4px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .lbcol h5{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--ink2)}
   .lbrow{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--line2)}
   .lbrow .nm{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .lbrow .v{font-weight:600;color:var(--ink);flex-shrink:0}
@@ -117,11 +121,11 @@
   .trend .tbar{width:62%;background:var(--navy);border-radius:5px 5px 0 0;min-height:2px}
   .trend .tn{font-size:10.5px;color:var(--ink2);font-weight:600} .trend .tm{font-size:10px;color:var(--muted)}
   .dnote{font-size:11px;color:var(--muted);margin-top:8px}
-  .trend2{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:6px}
-  .tcol2{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
-  .tnum{font-size:11px;color:var(--ink2);font-weight:600}
-  .tstack{width:70%;display:flex;flex-direction:column;border-radius:5px 5px 0 0;overflow:hidden;min-height:3px}
-  .tmon{font-size:11px;color:var(--muted)}
+  .trend2{display:flex;align-items:flex-end;gap:14px;height:184px;padding-top:8px;border-bottom:1px solid var(--line2)}
+  .tcol2{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+  .tnum{font-size:12px;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+  .tstack{width:60%;max-width:48px;display:flex;flex-direction:column;border-radius:4px 4px 0 0;overflow:hidden;min-height:3px;box-shadow:0 0 0 1px rgba(13,34,49,.04)}
+  .tmon{font-size:11px;color:var(--muted);padding-top:2px}
   .tlegend{display:flex;gap:16px;justify-content:center;margin-top:12px;font-size:11.5px;color:var(--ink2);flex-wrap:wrap}
   .tlegend span{display:inline-flex;align-items:center;gap:6px}
   .tlegend i{width:11px;height:11px;border-radius:3px;display:inline-block}
@@ -1223,8 +1227,8 @@ window.addEventListener('popstate', function(e){
 const BRANDCLR={'Aprilia':'#e2241a','Piaggio/Vespa':'#5fa89b','Moto Guzzi':'#262626'};
 function escAttr(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;'); }
 function repAttrs(rep){ if(!rep) return ''; if(rep.go) return ' data-go="'+rep.go+'"'; return ' data-rk="'+rep.k+'" data-rp="'+(rep.p||'')+'" data-rt="'+escAttr(rep.t)+'"'; }
-function dkpi(l,big,sub,rep,cls){ return '<div class="dkpi'+(cls?(' '+cls):'')+(rep?' clk':'')+'"'+repAttrs(rep)+'>'+(rep?'<span class="go">View &rarr;</span>':'')+'<div class="l">'+l+'</div><div class="big">'+big+'</div><div class="sub">'+sub+'</div></div>'; }
-function dcard(title,body,rep){ return '<div class="dcard"><div class="dh"><h4>'+title+'</h4>'+(rep?'<a class="go"'+repAttrs(rep)+'>View &rarr;</a>':'')+'</div><div class="db">'+body+'</div></div>'; }
+function dkpi(l,big,sub,rep,cls){ return '<div class="dkpi'+(cls?(' '+cls):'')+(rep?' clk':'')+'"'+repAttrs(rep)+'>'+(rep?'<span class="go">View</span>':'')+'<div class="l">'+l+'</div><div class="big">'+big+'</div><div class="sub">'+sub+'</div></div>'; }
+function dcard(title,body,rep,cls){ return '<div class="dcard'+(cls?(' '+cls):'')+'"><div class="dh"><h4>'+title+'</h4>'+(rep?'<a class="go"'+repAttrs(rep)+'>View</a>':'')+'</div><div class="db">'+body+'</div></div>'; }
 function dbar(label,pct,val,color){ return '<div class="brow"><div class="blabel">'+label+'</div><div class="btrack"><div class="bfill" style="width:'+Math.max(2,Math.round(pct))+'%;background:'+(color||'var(--navy)')+'"></div></div><div class="bval">'+val+'</div></div>'; }
 async function renderDash(){
   const root=$('#dash-root'); root.innerHTML='<div class="empty">Loading dashboard&hellip;</div>';
@@ -1269,21 +1273,21 @@ async function renderDash(){
   h+=dkpi('Orders pending',N(or.pending_approval),N(or.backorder)+' units in backorder',{k:'orders',p:'pending',t:'Orders pending approval'});
   h+=dkpi('Never logged in',N(ad.never),N(ad.users)+' users &middot; '+N(ad.active30)+' active in 30d',{go:'activity'},(ad.never>0?'r':'g'));
   h+='</div><div class="dgrid">';
-  (function(){ const mx=Math.max(1,...st.by_brand.map(b=>b.units)); let b=''; st.by_brand.forEach(x=>{ b+=dbar(x.brand,x.units/mx*100,N(x.units)+' &middot; avg '+x.avg_age+'d &middot; '+N(x.red)+' aged',BRANDCLR[x.brand]); }); h+=dcard('Inventory by brand',b,{k:'stock',t:'Inventory (all units)'}); })();
-  (function(){ const mx=Math.max(1,...su.map(s=>s.months||0)); let b=''; su.forEach(x=>{ b+=dbar(x.brand,(x.months||0)/mx*100,(x.months!=null?x.months+' mo':'\u2014')+' &middot; '+N(x.stock)+' units',BRANDCLR[x.brand]); }); h+=dcard('Months of supply',b+'<div class="dnote">Units in stock divided by the last 90 days of sales.</div>'); })();
-  (function(){ const bs=or.by_status||[]; const mx=Math.max(1,...bs.map(s=>s.n)); const clr=s=>/Backorder/i.test(s)?'#c2410c':(s==='Pending approval'?'#b45309':(s==='Invoiced'?'#2f8a4e':'var(--navy)')); let b=''; bs.forEach(x=>{ b+=dbar(x.status,x.n/mx*100,N(x.n),clr(x.status)); }); h+=dcard('Order pipeline ('+N(or.total)+')',b,{k:'orders',t:'Order pipeline'}); })();
   (function(){ const tr=sl.trend||[]; const tot=t=>(t.ap||0)+(t.pv||0)+(t.mg||0); const mx=Math.max(1,...tr.map(tot));
     const mn=ym=>{const p=ym.split('-');return new Date(+p[0],+p[1]-1,1).toLocaleString('en-US',{month:'short'});};
     const seg=(v,tt,clr)=> v>0?('<div class="seg" style="height:'+(v/(tt||1)*100)+'%;background:'+clr+'"></div>'):'';
     let c='<div class="trend2">';
-    tr.forEach(t=>{ const tt=tot(t); c+='<div class="tcol2"><div class="tnum">'+N(tt)+'</div><div class="tstack" style="height:'+Math.max(3,Math.round(tt/mx*120))+'px">'+seg(t.ap,tt,'#e2241a')+seg(t.pv,tt,'#5fa89b')+seg(t.mg,tt,'#262626')+'</div><div class="tmon">'+mn(t.month)+'</div></div>'; });
+    tr.forEach(t=>{ const tt=tot(t); c+='<div class="tcol2"><div class="tnum">'+N(tt)+'</div><div class="tstack" style="height:'+Math.max(3,Math.round(tt/mx*150))+'px">'+seg(t.ap,tt,'#e2241a')+seg(t.pv,tt,'#5fa89b')+seg(t.mg,tt,'#262626')+'</div><div class="tmon">'+mn(t.month)+'</div></div>'; });
     c+='</div><div class="tlegend"><span><i style="background:#e2241a"></i>Aprilia</span><span><i style="background:#5fa89b"></i>Piaggio/Vespa</span><span><i style="background:#262626"></i>Moto Guzzi</span></div>';
-    h+=dcard('Registrations by brand &middot; last 6 months',c,{k:'sales',p:'last6',t:'Registrations (last 6 months)'}); })();
-  (function(){ const top=lb.top||[],bot=lb.bottom||[]; const col=a=>a.map(d=>'<div class="lbrow"><span class="nm">'+d.name+'</span><span class="v">'+N(d.n)+'</span></div>').join('')||'<div class="lbrow"><span class="nm">\u2014</span></div>'; h+=dcard('Dealer leaderboard &middot; last 90 days','<div class="lbcols"><div class="lbcol"><h5>Top sellers</h5>'+col(top)+'</div><div class="lbcol"><h5>Lowest with sales</h5>'+col(bot)+'</div></div>',{k:'sales',p:'last90',t:'Registrations (last 90 days)'}); })();
+    h+=dcard('Registrations by brand, last 6 months',c,{k:'sales',p:'last6',t:'Registrations (last 6 months)'},'span2 feat'); })();
+  (function(){ const mx=Math.max(1,...st.by_brand.map(b=>b.units)); let b=''; st.by_brand.forEach(x=>{ b+=dbar(x.brand,x.units/mx*100,N(x.units)+' &middot; avg '+x.avg_age+'d &middot; '+N(x.red)+' aged',BRANDCLR[x.brand]); }); h+=dcard('Inventory by brand',b,{k:'stock',t:'Inventory (all units)'}); })();
+  (function(){ const mx=Math.max(1,...su.map(s=>s.months||0)); let b=''; su.forEach(x=>{ b+=dbar(x.brand,(x.months||0)/mx*100,(x.months!=null?x.months+' mo':'\u2014')+' &middot; '+N(x.stock)+' units',BRANDCLR[x.brand]); }); h+=dcard('Months of supply',b+'<div class="dnote">Units in stock divided by the last 90 days of sales.</div>'); })();
+  (function(){ const bs=or.by_status||[]; const mx=Math.max(1,...bs.map(s=>s.n)); const clr=s=>/Backorder/i.test(s)?'#c2410c':(s==='Pending approval'?'#b45309':(s==='Invoiced'?'#2f8a4e':'var(--navy)')); let b=''; bs.forEach(x=>{ b+=dbar(x.status,x.n/mx*100,N(x.n),clr(x.status)); }); h+=dcard('Order pipeline ('+N(or.total)+')',b,{k:'orders',t:'Order pipeline'}); })();
+  (function(){ const top=lb.top||[],bot=lb.bottom||[]; const col=a=>a.map(d=>'<div class="lbrow"><span class="nm">'+d.name+'</span><span class="v">'+N(d.n)+'</span></div>').join('')||'<div class="lbrow"><span class="nm">\u2014</span></div>'; h+=dcard('Dealer leaderboard, last 90 days','<div class="lbcols"><div class="lbcol"><h5>Top sellers</h5>'+col(top)+'</div><div class="lbcol"><h5>Lowest with sales</h5>'+col(bot)+'</div></div>',{k:'sales',p:'last90',t:'Registrations (last 90 days)'}); })();
   (function(){ const mx=Math.max(1,...av.map(a=>a.free)); let b=''; av.forEach(x=>{ b+=dbar(x.brand,x.free/mx*100,N(x.free)+' free',BRANDCLR[x.brand]); }); h+=dcard('Available to order by brand',b,{k:'availability',t:'Available to order'}); })();
   (function(){ const pct=en.dealers_total?Math.round((en.dealers_total-en.dormant_90)/en.dealers_total*100):0; h+=dcard('Network engagement','<div class="brow"><div class="blabel">Dealers selling</div><div class="btrack"><div class="bfill" style="width:'+pct+'%;background:var(--green)"></div></div><div class="bval">'+pct+'% of '+N(en.dealers_total)+'</div></div><div class="dnote">'+N(en.dormant_90)+' dealers had no registrations in the last 90 days. '+N(ad.active7)+' of '+N(ad.users)+' portal users were active this week.</div>',{k:'sales',p:'last90',t:'Registrations (last 90 days)'}); })();
-  h+='<div class="dcard"><div class="dh"><h4>Online scoreboard</h4><a class="go" data-sb="1">View &rarr;</a></div><div class="db"><div class="dnote">Every dealer ranked by online merchandising: coverage, units not listed, pricing. Worst first. Built from the saved MotoHunt feeds.</div></div></div>';
-  h+='<div class="dcard"><div class="dh"><h4>Allocation</h4><a class="go" data-ar="1">View &rarr;</a></div><div class="db"><div class="dnote">This month\'s unit allocation: brand rollup, every dealer\'s targets and gaps, supply vs need, and what\'s left over to order.</div></div></div>';
+  h+='<div class="dcard"><div class="dh"><h4>Online scoreboard</h4><a class="go" data-sb="1">View</a></div><div class="db"><div class="dnote">Every dealer ranked by online merchandising: coverage, units not listed, pricing. Worst first. Built from the saved MotoHunt feeds.</div></div></div>';
+  h+='<div class="dcard"><div class="dh"><h4>Allocation</h4><a class="go" data-ar="1">View</a></div><div class="db"><div class="dnote">This month\'s unit allocation: brand rollup, every dealer\'s targets and gaps, supply vs need, and what\'s left over to order.</div></div></div>';
   h+='</div>';
   root.innerHTML=h;
   root.querySelectorAll('[data-rk]').forEach(a=>a.addEventListener('click',()=>openReport(a.dataset.rk,a.dataset.rp||null,a.dataset.rt)));
@@ -1313,10 +1317,10 @@ async function renderMerchPanel(root){
   if (noFeed!=null) meta += ' \u00b7 '+noFeed+' dealers no feed';
   let m = '<div class="panel" style="margin-top:16px"><div class="phead"><h3>Online merchandising</h3><span class="meta">'+meta+'</span></div>';
   m += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;padding:14px 16px">';
-  m += '<div class="dcard"><div class="dh"><h4>Doing it best</h4><a class="go" data-sb="1">Scoreboard &rarr;</a></div><div class="pbody" style="padding:0"><table><thead><tr><th>Dealer</th><th class="num">Coverage</th><th class="num">Online</th><th class="num">&lt;3 photos</th></tr></thead><tbody>';
+  m += '<div class="dcard"><div class="dh"><h4>Doing it best</h4><a class="go" data-sb="1">Scoreboard</a></div><div class="pbody" style="padding:0"><table><thead><tr><th>Dealer</th><th class="num">Coverage</th><th class="num">Online</th><th class="num">&lt;3 photos</th></tr></thead><tbody>';
   m += best.length ? best.map(s=>'<tr><td>'+repEsc(s.dealer_name)+'</td><td class="num mono"><span style="color:var(--green)">'+s.coverage_pct+'%</span></td><td class="num mono">'+s.matched_count+' / '+s.stock_count+'</td><td class="num mono">'+red(s.low_photo||0)+'</td></tr>').join('') : '<tr><td colspan="4" class="empty">No dealers with 5+ units scored yet.</td></tr>';
   m += '</tbody></table></div></div>';
-  m += '<div class="dcard"><div class="dh"><h4>Biggest opportunity</h4><a class="go" data-sb="1">Scoreboard &rarr;</a></div><div class="pbody" style="padding:0"><table><thead><tr><th>Dealer</th><th class="num">Not online</th><th class="num">Below MAP</th><th class="num">No price</th></tr></thead><tbody>';
+  m += '<div class="dcard"><div class="dh"><h4>Biggest opportunity</h4><a class="go" data-sb="1">Scoreboard</a></div><div class="pbody" style="padding:0"><table><thead><tr><th>Dealer</th><th class="num">Not online</th><th class="num">Below MAP</th><th class="num">No price</th></tr></thead><tbody>';
   m += worst.length ? worst.map(s=>'<tr><td>'+repEsc(s.dealer_name)+'</td><td class="num mono"><span style="color:var(--accent-d)">'+s.not_online+'</span></td><td class="num mono">'+red(s.map_viol||0)+'</td><td class="num mono">'+red(s.no_price||0)+'</td></tr>').join('') : '<tr><td colspan="4" class="empty">Everyone with a feed is fully listed.</td></tr>';
   m += '</tbody></table></div></div>';
   m += '</div>';
