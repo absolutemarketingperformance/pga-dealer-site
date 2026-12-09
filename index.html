@@ -849,7 +849,7 @@ function renderDealerList(filter) {
   const f = (filter || '').toLowerCase().trim();
   const items = dealersList.filter(d => !f || (d.code + ' ' + (d.name||'')).toLowerCase().indexOf(f) >= 0);
   dList.innerHTML = items.length
-    ? items.map(d => '<div class="combo-item' + (d.code === me.code ? ' sel' : '') + '" data-code="' + d.code + '">' + (d.name||d.code) + ' <small>' + d.code + '</small></div>').join('')
+    ? items.map(d => '<div class="combo-item' + (d.code === me.code ? ' sel' : '') + '" data-code="' + repEsc(d.code) + '">' + repEsc(d.name||d.code) + ' <small>' + repEsc(d.code) + '</small></div>').join('')
     : '<div class="combo-item" style="cursor:default;color:var(--muted)">No matches</div>';
   dList.classList.add('on');
   dList.querySelectorAll('[data-code]').forEach(el => el.addEventListener('mousedown', e => {
@@ -943,7 +943,7 @@ function render() {
   const rr = $('#recent-rows'); rr.innerHTML = '';
   const recent = sales.slice().sort((a, b) => b.d - a.d).slice(0, 8);
   if (!recent.length) rr.innerHTML = '<tr><td colspan="4" class="empty">No recent registrations.</td></tr>';
-  recent.forEach(r => { const dt = r.d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); rr.insertAdjacentHTML('beforeend', '<tr><td class="mono">' + dt + '</td><td>' + chipImg(r.brand, r.model) + brandLabel(r.brand, r.model) + '</td><td>' + (r.model || '') + '</td><td class="mono">\u2026' + (r.serial || '') + '</td></tr>'); });
+  recent.forEach(r => { const dt = r.d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); rr.insertAdjacentHTML('beforeend', '<tr><td class="mono">' + dt + '</td><td>' + chipImg(r.brand, r.model) + brandLabel(r.brand, r.model) + '</td><td>' + repEsc(r.model || '') + '</td><td class="mono">\u2026' + repEsc(r.serial || '') + '</td></tr>'); });
 
   $('#inv-meta').innerHTML = store.stock.length + ' active units &middot; ' + (aged > 0 ? '<b style="color:var(--red)">' + aged + ' over 365 days</b>' : 'none over 365 days');
   const ir = $('#inv-rows'); ir.innerHTML = '';
@@ -953,13 +953,13 @@ function render() {
     const text = u.description || u.model || '';
     const pr = priceLookup(text, u.brand);
     const d = u.age_days;
-    const myTag = u.my ? '<div class="mono">MY' + String(u.my).slice(-2) + '</div>' : '';
+    const myTag = u.my ? '<div class="mono">MY' + repEsc(String(u.my).slice(-2)) + '</div>' : '';
     ir.insertAdjacentHTML('beforeend',
       '<tr><td>' + chipImg(u.brand, text) + brandLabel(u.brand, text) + '</td>' +
-      '<td><div class="avcell">' + thumb(text + ' ' + (u.color || ''), u.brand, u.my) + '<div><div style="font-weight:500">' + (u.model || '') + '</div>' + myTag + '</div></div></td>' +
-      '<td>' + colorText(u.color) + '</td>' +
+      '<td><div class="avcell">' + thumb(text + ' ' + (u.color || ''), u.brand, u.my) + '<div><div style="font-weight:500">' + repEsc(u.model || '') + '</div>' + myTag + '</div></div></td>' +
+      '<td>' + repEsc(colorText(u.color)) + '</td>' +
       '<td class="num price' + (pr ? '' : ' none') + '">' + fmtPrice(pr) + '</td>' +
-      '<td class="mono">' + (u.serial || '\u2014') + '</td>' +
+      '<td class="mono">' + repEsc(u.serial || '\u2014') + '</td>' +
       '<td class="num"><span class="pill ageband ' + ageCls(d) + '">' + (d != null ? d + 'd' : '\u2014') + '</span></td></tr>');
   });
 
@@ -969,19 +969,19 @@ function render() {
   const orr = $('#ord-rows'); orr.innerHTML = '';
   if (!reqs.length && !store.orders.length) orr.innerHTML = '<tr><td colspan="5" class="empty">No open orders.</td></tr>';
   reqs.forEach(r => {
-    const desc = (r.qty > 1 ? r.qty + '\u00d7 ' : '') + (r.description || '');
+    const desc = repEsc((r.qty > 1 ? r.qty + '\u00d7 ' : '') + (r.description || ''));
     let act = '';
     if (staff) {
-      act = '<div class="oact"><select data-act="status" data-id="' + r.id + '">' +
+      act = '<div class="oact"><select data-act="status" data-id="' + repEsc(r.id) + '">' +
         ['Requested','Processing','Delivered'].map(s => '<option ' + (r.status === s ? 'selected' : '') + '>' + s + '</option>').join('') +
-        '</select><button class="x" data-act="del" data-id="' + r.id + '">Delete</button></div>';
+        '</select><button class="x" data-act="del" data-id="' + repEsc(r.id) + '">Delete</button></div>';
     } else if (r.status !== 'Delivered') {
-      act = '<div class="oact"><button class="x" data-act="del" data-id="' + r.id + '">Cancel</button></div>';
+      act = '<div class="oact"><button class="x" data-act="del" data-id="' + repEsc(r.id) + '">Cancel</button></div>';
     }
-    orr.insertAdjacentHTML('beforeend', '<tr><td>' + chipImg('', r.description) + brandLabel('', r.description) + '</td><td><div class="avcell">' + thumb(r.description, '') + '<div style="font-weight:500">' + desc + '</div></div></td><td class="mono">\u2014</td><td><span class="st ' + stCls(r.status) + '"><span class="d"></span>' + r.status + '</span></td><td>' + act + '</td></tr>');
+    orr.insertAdjacentHTML('beforeend', '<tr><td>' + chipImg('', r.description) + brandLabel('', r.description) + '</td><td><div class="avcell">' + thumb(r.description, '') + '<div style="font-weight:500">' + desc + '</div></div></td><td class="mono">\u2014</td><td><span class="st ' + stCls(r.status) + '"><span class="d"></span>' + repEsc(r.status) + '</span></td><td>' + act + '</td></tr>');
   });
   store.orders.forEach(o => {
-    orr.insertAdjacentHTML('beforeend', '<tr><td>' + chipImg(o.brand, o.description) + brandLabel(o.brand, o.description) + '</td><td><div class="avcell">' + thumb(o.description, o.brand) + '<div style="font-weight:500">' + (o.description || '') + '</div></div></td><td class="mono">' + (o.sales_doc || '') + '</td><td><span class="st ' + stCls(o.status) + '"><span class="d"></span>' + o.status + '</span></td><td></td></tr>');
+    orr.insertAdjacentHTML('beforeend', '<tr><td>' + chipImg(o.brand, o.description) + brandLabel(o.brand, o.description) + '</td><td><div class="avcell">' + thumb(o.description, o.brand) + '<div style="font-weight:500">' + repEsc(o.description || '') + '</div></div></td><td class="mono">' + repEsc(o.sales_doc || '') + '</td><td><span class="st ' + stCls(o.status) + '"><span class="d"></span>' + repEsc(o.status) + '</span></td><td></td></tr>');
   });
   orr.querySelectorAll('[data-act="status"]').forEach(sel => sel.addEventListener('change', () => updateReqStatus(sel.dataset.id, sel.value)));
   orr.querySelectorAll('[data-act="del"]').forEach(b => b.addEventListener('click', () => deleteReq(b.dataset.id)));
@@ -1017,12 +1017,12 @@ function renderAvail() {
   rows.forEach((a, i) => {
     const can = a.color !== 'red';
     const pr = priceLookup(a.description || a.model, a.brand);
-    const cell1 = '<td><div class="avcell">' + thumb(a.description || a.model, a.brand) + '<span class="avswatch ' + a.color + '"></span><div><div style="font-weight:500">' + (a.description || a.model || '') + '</div><div class="mono">' + brandLabel(a.brand, a.description || a.model) + '</div></div></div></td>';
+    const cell1 = '<td><div class="avcell">' + thumb(a.description || a.model, a.brand) + '<span class="avswatch ' + a.color + '"></span><div><div style="font-weight:500">' + repEsc(a.description || a.model || '') + '</div><div class="mono">' + repEsc(brandLabel(a.brand, a.description || a.model)) + '</div></div></div></td>';
     const cellP = '<td class="num price' + (pr ? '' : ' none') + '">' + fmtPrice(pr) + '</td>';
     const cellBtn = '<td class="num"><button class="reqbtn" data-i="' + i + '" ' + (can ? '' : 'disabled') + '>' + (can ? 'Request' : 'Backorder') + '</button></td>';
     let mid;
     if (isStaff) {
-      mid = '<td class="num">' + (a.dallas || 0) + '</td><td class="num" style="font-weight:600;color:' + ((a.free || 0) > 0 ? 'var(--green)' : 'var(--muted)') + '">' + (a.free || 0) + '</td>' + (showArr ? ('<td class="num">' + (a.june || '\u2014') + '</td>') : '');
+      mid = '<td class="num">' + (a.dallas || 0) + '</td><td class="num" style="font-weight:600;color:' + ((a.free || 0) > 0 ? 'var(--green)' : 'var(--muted)') + '">' + (a.free || 0) + '</td>' + (showArr ? ('<td class="num">' + repEsc(a.june || '\u2014') + '</td>') : '');
     } else {
       mid = '<td>' + availBand(a.free) + '</td>';
     }
@@ -1036,7 +1036,7 @@ function renderReqs() {
   const el = $('#req-list');
   if (!requests.length) { el.innerHTML = '<div class="empty">No requests yet. Hit Request on any available model above.</div>'; return; }
   el.innerHTML = '';
-  requests.slice().reverse().forEach(r => { el.insertAdjacentHTML('beforeend', '<div class="reqitem"><span class="check">&#10003;</span><div style="flex:1"><div style="font-weight:500">' + r.qty + ' &times; ' + r.description + '</div><div class="mono">' + r.dealer + ' &middot; sent to ' + r.rsm + ' &middot; ' + r.time + '</div></div><span class="pill" style="background:var(--green-bg);color:var(--green)">Submitted</span></div>'); });
+  requests.slice().reverse().forEach(r => { el.insertAdjacentHTML('beforeend', '<div class="reqitem"><span class="check">&#10003;</span><div style="flex:1"><div style="font-weight:500">' + repEsc(r.qty) + ' &times; ' + repEsc(r.description) + '</div><div class="mono">' + repEsc(r.dealer) + ' &middot; sent to ' + repEsc(r.rsm) + ' &middot; ' + repEsc(r.time) + '</div></div><span class="pill" style="background:var(--green-bg);color:var(--green)">Submitted</span></div>'); });
 }
 
 /* ---- Grouped tabs: one tab, a sub-switcher over two existing sections ---- */
@@ -1098,7 +1098,7 @@ async function renderPromos() {
     const del = staff ? '<button class="x" data-del="' + encodeURIComponent(f.name) + '">Delete</button>' : '';
     list.insertAdjacentHTML('beforeend',
       '<div class="reqitem"><span class="chip ' + brandCls('', title) + '"></span>' +
-      '<div style="flex:1"><div style="font-weight:600;color:var(--ink)">' + title + '</div><div class="mono">Posted ' + dt + '</div></div>' +
+      '<div style="flex:1"><div style="font-weight:600;color:var(--ink)">' + repEsc(title) + '</div><div class="mono">Posted ' + dt + '</div></div>' +
       '<div class="oact"><button class="btn-ghost" data-open="' + encodeURIComponent(f.name) + '">View / Download</button>' + del + '</div></div>');
   });
   list.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openPromo(decodeURIComponent(b.dataset.open))));
@@ -1229,7 +1229,7 @@ function escAttr(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&q
 function repAttrs(rep){ if(!rep) return ''; if(rep.go) return ' data-go="'+rep.go+'"'; return ' data-rk="'+rep.k+'" data-rp="'+(rep.p||'')+'" data-rt="'+escAttr(rep.t)+'"'; }
 function dkpi(l,big,sub,rep,cls){ return '<div class="dkpi'+(cls?(' '+cls):'')+(rep?' clk':'')+'"'+repAttrs(rep)+'>'+(rep?'<span class="go">View</span>':'')+'<div class="l">'+l+'</div><div class="big">'+big+'</div><div class="sub">'+sub+'</div></div>'; }
 function dcard(title,body,rep,cls){ return '<div class="dcard'+(cls?(' '+cls):'')+'"><div class="dh"><h4>'+title+'</h4>'+(rep?'<a class="go"'+repAttrs(rep)+'>View</a>':'')+'</div><div class="db">'+body+'</div></div>'; }
-function dbar(label,pct,val,color){ return '<div class="brow"><div class="blabel">'+label+'</div><div class="btrack"><div class="bfill" style="width:'+Math.max(2,Math.round(pct))+'%;background:'+(color||'var(--navy)')+'"></div></div><div class="bval">'+val+'</div></div>'; }
+function dbar(label,pct,val,color){ return '<div class="brow"><div class="blabel">'+repEsc(label)+'</div><div class="btrack"><div class="bfill" style="width:'+Math.max(2,Math.round(pct))+'%;background:'+(color||'var(--navy)')+'"></div></div><div class="bval">'+val+'</div></div>'; }
 async function renderDash(){
   const root=$('#dash-root'); root.innerHTML='<div class="empty">Loading dashboard&hellip;</div>';
   const { data:m, error } = await sb.rpc('dashboard_metrics');
@@ -1283,7 +1283,7 @@ async function renderDash(){
   (function(){ const mx=Math.max(1,...st.by_brand.map(b=>b.units)); let b=''; st.by_brand.forEach(x=>{ b+=dbar(x.brand,x.units/mx*100,N(x.units)+' &middot; avg '+x.avg_age+'d &middot; '+N(x.red)+' aged',BRANDCLR[x.brand]); }); h+=dcard('Inventory by brand',b,{k:'stock',t:'Inventory (all units)'}); })();
   (function(){ const mx=Math.max(1,...su.map(s=>s.months||0)); let b=''; su.forEach(x=>{ b+=dbar(x.brand,(x.months||0)/mx*100,(x.months!=null?x.months+' mo':'\u2014')+' &middot; '+N(x.stock)+' units',BRANDCLR[x.brand]); }); h+=dcard('Months of supply',b+'<div class="dnote">Units in stock divided by the last 90 days of sales.</div>'); })();
   (function(){ const bs=or.by_status||[]; const mx=Math.max(1,...bs.map(s=>s.n)); const clr=s=>/Backorder/i.test(s)?'#c2410c':(s==='Pending approval'?'#b45309':(s==='Invoiced'?'#2f8a4e':'var(--navy)')); let b=''; bs.forEach(x=>{ b+=dbar(x.status,x.n/mx*100,N(x.n),clr(x.status)); }); h+=dcard('Order pipeline ('+N(or.total)+')',b,{k:'orders',t:'Order pipeline'}); })();
-  (function(){ const top=lb.top||[],bot=lb.bottom||[]; const col=a=>a.map(d=>'<div class="lbrow"><span class="nm">'+d.name+'</span><span class="v">'+N(d.n)+'</span></div>').join('')||'<div class="lbrow"><span class="nm">\u2014</span></div>'; h+=dcard('Dealer leaderboard, last 90 days','<div class="lbcols"><div class="lbcol"><h5>Top sellers</h5>'+col(top)+'</div><div class="lbcol"><h5>Lowest with sales</h5>'+col(bot)+'</div></div>',{k:'sales',p:'last90',t:'Registrations (last 90 days)'}); })();
+  (function(){ const top=lb.top||[],bot=lb.bottom||[]; const col=a=>a.map(d=>'<div class="lbrow"><span class="nm">'+repEsc(d.name)+'</span><span class="v">'+N(d.n)+'</span></div>').join('')||'<div class="lbrow"><span class="nm">\u2014</span></div>'; h+=dcard('Dealer leaderboard, last 90 days','<div class="lbcols"><div class="lbcol"><h5>Top sellers</h5>'+col(top)+'</div><div class="lbcol"><h5>Lowest with sales</h5>'+col(bot)+'</div></div>',{k:'sales',p:'last90',t:'Registrations (last 90 days)'}); })();
   (function(){ const mx=Math.max(1,...av.map(a=>a.free)); let b=''; av.forEach(x=>{ b+=dbar(x.brand,x.free/mx*100,N(x.free)+' free',BRANDCLR[x.brand]); }); h+=dcard('Available to order by brand',b,{k:'availability',t:'Available to order'}); })();
   (function(){ const pct=en.dealers_total?Math.round((en.dealers_total-en.dormant_90)/en.dealers_total*100):0; h+=dcard('Network engagement','<div class="brow"><div class="blabel">Dealers selling</div><div class="btrack"><div class="bfill" style="width:'+pct+'%;background:var(--green)"></div></div><div class="bval">'+pct+'% of '+N(en.dealers_total)+'</div></div><div class="dnote">'+N(en.dormant_90)+' dealers had no registrations in the last 90 days. '+N(ad.active7)+' of '+N(ad.users)+' portal users were active this week.</div>',{k:'sales',p:'last90',t:'Registrations (last 90 days)'}); })();
   h+='<div class="dcard"><div class="dh"><h4>Online scoreboard</h4><a class="go" data-sb="1">View</a></div><div class="db"><div class="dnote">Every dealer ranked by online merchandising: coverage, units not listed, pricing. Worst first. Built from the saved MotoHunt feeds.</div></div></div>';
@@ -1394,7 +1394,7 @@ async function renderAllocation(){
   h+='</div>';
   const ds=dt.slice().sort((a,b)=> (a.brand||'').localeCompare(b.brand||'') || (b.allocated-a.allocated) || (a.model||'').localeCompare(b.model||''));
   h+='<div class="dcard"><div class="dh"><h4>Your allocation ('+totalUnits+' units)</h4></div><div class="onwrap"><table class="ontbl"><thead><tr><th>Brand</th><th>Model</th><th class="num">Qty</th><th class="num">After</th><th>Why</th></tr></thead><tbody>';
-  h+= ds.length ? ds.map(r=>'<tr><td>'+(ALLOC_BRAND[r.brand]||r.brand)+'</td><td style="font-weight:500">'+r.model+'</td><td class="num mono" style="font-weight:700">'+r.allocated+'</td><td class="num mono">'+(r.after_alloc!=null?r.after_alloc:'')+'</td><td style="color:var(--ink2)">'+allocReason(r.reason)+'</td></tr>').join('') : '<tr><td colspan="5" class="empty">No units allocated this month.</td></tr>';
+  h+= ds.length ? ds.map(r=>'<tr><td>'+repEsc(ALLOC_BRAND[r.brand]||r.brand)+'</td><td style="font-weight:500">'+repEsc(r.model)+'</td><td class="num mono" style="font-weight:700">'+repEsc(r.allocated)+'</td><td class="num mono">'+(r.after_alloc!=null?r.after_alloc:'')+'</td><td style="color:var(--ink2)">'+allocReason(r.reason)+'</td></tr>').join('') : '<tr><td colspan="5" class="empty">No units allocated this month.</td></tr>';
   h+='</tbody></table></div></div>';
   body.innerHTML=h;
 }
@@ -1414,18 +1414,18 @@ async function openAllocRep(){
   $('#ar-month').textContent = meta?('\u00b7 '+meta.label):'';
   const B=brand||[], D=dealer||[], SU=supply||[], LO=leftover||[];
   let h='<div class="dkpis" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:4px 0 14px">';
-  B.forEach(b=>{ h+='<div class="dkpi"><div class="l">'+b.brand+'</div><div class="big">'+b.allocated+'</div><div class="sub">allocated \u00b7 '+b.leftover+' left \u00b7 '+b.units_available+' avail</div></div>'; });
+  B.forEach(b=>{ h+='<div class="dkpi"><div class="l">'+repEsc(b.brand)+'</div><div class="big">'+b.allocated+'</div><div class="sub">allocated \u00b7 '+b.leftover+' left \u00b7 '+b.units_available+' avail</div></div>'; });
   h+='</div>';
   const dsort=D.slice().sort((a,b)=>(b.month_target||0)-(a.month_target||0));
   h+='<div class="dcard" style="margin-bottom:14px"><div class="dh"><h4>By dealer ('+D.length+')</h4></div><div class="onwrap"><table class="ontbl"><thead><tr><th>Dealer</th><th>Brand</th><th class="num">Allocated</th><th class="num">Target</th><th class="num">Floor</th><th class="num">Gap</th><th class="num">12-mo retail</th></tr></thead><tbody>';
-  h+= dsort.map(r=>{const nm=(dealersList.find(x=>x.code===r.dealer_code)||{}).name||r.dealer_code; const gc=r.stock_gap<0?' style="color:var(--accent-d)"':''; return '<tr class="rowlink" data-dc="'+r.dealer_code+'"><td>'+repEsc(nm)+'</td><td>'+(ALLOC_BRAND[r.brand]||r.brand)+'</td><td class="num mono" style="font-weight:700">'+r.month_target+'</td><td class="num mono">'+r.target_stock+'</td><td class="num mono">'+r.units_on_floor+'</td><td class="num mono"'+gc+'>'+r.stock_gap+'</td><td class="num mono">'+r.retail_12mo+'</td></tr>';}).join('');
+  h+= dsort.map(r=>{const nm=(dealersList.find(x=>x.code===r.dealer_code)||{}).name||r.dealer_code; const gc=r.stock_gap<0?' style="color:var(--accent-d)"':''; return '<tr class="rowlink" data-dc="'+repEsc(r.dealer_code)+'"><td>'+repEsc(nm)+'</td><td>'+repEsc(ALLOC_BRAND[r.brand]||r.brand)+'</td><td class="num mono" style="font-weight:700">'+r.month_target+'</td><td class="num mono">'+r.target_stock+'</td><td class="num mono">'+r.units_on_floor+'</td><td class="num mono"'+gc+'>'+r.stock_gap+'</td><td class="num mono">'+r.retail_12mo+'</td></tr>';}).join('');
   h+='</tbody></table></div></div>';
   h+='<div class="dcard" style="margin-bottom:14px"><div class="dh"><h4>Supply vs need</h4></div><div class="onwrap"><table class="ontbl"><thead><tr><th>Brand</th><th>Model</th><th class="num">Avail</th><th class="num">Placed</th><th class="num">Left</th><th class="num">Mo cover</th><th>Assessment</th></tr></thead><tbody>';
-  h+= SU.slice().sort((a,b)=>(b.left_over||0)-(a.left_over||0)).map(r=>{const warn=/oversupply|do not push|oversupplied/i.test(r.assessment||''); return '<tr><td>'+(ALLOC_BRAND[r.brand]||r.brand)+'</td><td>'+r.model+'</td><td class="num mono">'+r.units_available+'</td><td class="num mono">'+r.allocated+'</td><td class="num mono">'+r.left_over+'</td><td class="num mono">'+(r.cover_if_placed!=null?r.cover_if_placed:'')+'</td><td style="'+(warn?'color:var(--accent-d);font-weight:600':'color:var(--ink2)')+'">'+(r.assessment||'')+'</td></tr>';}).join('');
+  h+= SU.slice().sort((a,b)=>(b.left_over||0)-(a.left_over||0)).map(r=>{const warn=/oversupply|do not push|oversupplied/i.test(r.assessment||''); return '<tr><td>'+repEsc(ALLOC_BRAND[r.brand]||r.brand)+'</td><td>'+repEsc(r.model)+'</td><td class="num mono">'+r.units_available+'</td><td class="num mono">'+r.allocated+'</td><td class="num mono">'+r.left_over+'</td><td class="num mono">'+(r.cover_if_placed!=null?r.cover_if_placed:'')+'</td><td style="'+(warn?'color:var(--accent-d);font-weight:600':'color:var(--ink2)')+'">'+repEsc(r.assessment||'')+'</td></tr>';}).join('');
   h+='</tbody></table></div></div>';
   const loTot=LO.reduce((s,x)=>s+(x.units_left||0),0);
   h+='<div class="dcard"><div class="dh"><h4>Left over / still available ('+loTot+' units)</h4></div><div class="onwrap"><table class="ontbl"><thead><tr><th>Brand</th><th>Model</th><th class="num">Units left</th><th class="num">Mo cover</th><th>Why not placed</th></tr></thead><tbody>';
-  h+= LO.slice().sort((a,b)=>(b.units_left||0)-(a.units_left||0)).map(r=>'<tr><td>'+(ALLOC_BRAND[r.brand]||r.brand)+'</td><td>'+r.model+'</td><td class="num mono" style="font-weight:700">'+r.units_left+'</td><td class="num mono">'+(r.cover_if_placed!=null?r.cover_if_placed:'')+'</td><td style="color:var(--ink2)">'+(r.why||'')+'</td></tr>').join('');
+  h+= LO.slice().sort((a,b)=>(b.units_left||0)-(a.units_left||0)).map(r=>'<tr><td>'+repEsc(ALLOC_BRAND[r.brand]||r.brand)+'</td><td>'+repEsc(r.model)+'</td><td class="num mono" style="font-weight:700">'+r.units_left+'</td><td class="num mono">'+(r.cover_if_placed!=null?r.cover_if_placed:'')+'</td><td style="color:var(--ink2)">'+repEsc(r.why||'')+'</td></tr>').join('');
   h+='</tbody></table></div></div>';
   body.innerHTML=h;
   body.querySelectorAll('tr[data-dc]').forEach(tr=>tr.addEventListener('click',()=>pickDealer(tr.dataset.dc,'alloc')));
@@ -1463,8 +1463,8 @@ async function renderOnline(){
   }
   const { data, error } = await sb.functions.invoke('merchandising', { body: { dealer_code: dealer } });
   if (myReq !== onReq || dealer !== me.code) return;
-  if (error) { body.innerHTML = '<div class="empty">Could not load: ' + error.message + '</div>'; return; }
-  if (data && data.error) { body.innerHTML = '<div class="empty">' + data.error + '</div>'; return; }
+  if (error) { body.innerHTML = '<div class="empty">Could not load: ' + repEsc(error.message) + '</div>'; return; }
+  if (data && data.error) { body.innerHTML = '<div class="empty">' + repEsc(data.error) + '</div>'; return; }
   if (!data || !data.has_feed) { body.innerHTML = dealerView ? '<div class="empty">Your store isn\'t connected to an online inventory feed yet. Ask your Piaggio rep to set it up.</div>' : '<div class="empty">No feed set.</div>'; return; }
   drawOnline(data);
 }
@@ -1489,11 +1489,11 @@ function drawOnline(d){
   h += '<div class="dcard" style="margin-bottom:14px"><div class="dh"><h4>Listed online (' + d.matched_count + ')</h4></div><div class="onwrap"><table class="ontbl"><thead id="on-head"></thead><tbody id="on-rows"></tbody></table></div></div>';
   // 2. In stock but not online (the gap)
   h += '<div class="dcard" style="margin-bottom:14px"><div class="dh"><h4>In stock but not online (' + d.gaps.length + ')</h4></div><div class="onwrap"><table class="ontbl"><thead><tr><th>Description</th><th>MY</th><th class="num">MSRP</th><th class="num">Invoice Age</th><th>VIN</th></tr></thead><tbody>';
-  h += d.gaps.length ? d.gaps.map(g => '<tr><td>' + (g.description||'\u2014') + '</td><td>' + (g.my||'\u2014') + '</td><td class="num mono">' + money(g.msrp) + '</td><td class="num mono">' + (g.age_days!=null?g.age_days+'d':'\u2014') + '</td><td class="mono">' + g.vin + '</td></tr>').join('') : '<tr><td colspan="5" class="empty">Every unit in stock is listed online.</td></tr>';
+  h += d.gaps.length ? d.gaps.map(g => '<tr><td>' + repEsc(g.description||'\u2014') + '</td><td>' + repEsc(g.my||'\u2014') + '</td><td class="num mono">' + money(g.msrp) + '</td><td class="num mono">' + (g.age_days!=null?g.age_days+'d':'\u2014') + '</td><td class="mono">' + repEsc(g.vin||'') + '</td></tr>').join('') : '<tr><td colspan="5" class="empty">Every unit in stock is listed online.</td></tr>';
   h += '</tbody></table></div></div>';
   // 3. Online only (on the feed, no match in the stock file)
   h += '<div class="dcard"><div class="dh"><h4>Online only (' + onlineOnly.length + ')</h4></div><div class="dnote" style="padding:8px 16px 0">On the website feed but not in the latest stock file. Usually future model years, recently sold units, or stock not on the PGA upload.</div><div class="onwrap"><table class="ontbl"><thead><tr><th>Vehicle</th><th class="num">Online price</th><th class="num">Photos</th><th class="num">Online Age</th><th></th></tr></thead><tbody>';
-  h += onlineOnly.length ? onlineOnly.map(o => '<tr><td style="font-weight:500">' + (o.title||o.model||'') + '</td><td class="num mono">' + (o.price==null?'\u2014':'$'+Number(o.price).toLocaleString()) + '</td><td class="num mono">' + o.photos + '</td><td class="num mono">' + (o.days!=null?o.days+'d':'\u2014') + '</td><td class="num">' + (o.url?('<a class="go" href="'+o.url+'" target="_blank" rel="noopener">link</a>'):'') + '</td></tr>').join('') : '<tr><td colspan="5" class="empty">Everything online matches a stock unit.</td></tr>';
+  h += onlineOnly.length ? onlineOnly.map(o => '<tr><td style="font-weight:500">' + repEsc(o.title||o.model||'') + '</td><td class="num mono">' + (o.price==null?'\u2014':'$'+Number(o.price).toLocaleString()) + '</td><td class="num mono">' + repEsc(o.photos==null?'':o.photos) + '</td><td class="num mono">' + (o.days!=null?o.days+'d':'\u2014') + '</td><td class="num">' + (safeUrl(o.url)?('<a class="go" href="'+safeUrl(o.url)+'" target="_blank" rel="noopener">link</a>'):'') + '</td></tr>').join('') : '<tr><td colspan="5" class="empty">Everything online matches a stock unit.</td></tr>';
   h += '</tbody></table></div></div>';
   $('#on-body').innerHTML = h;
   drawOnlineTable();
@@ -1512,13 +1512,13 @@ function drawOnlineTable(){
   $('#on-head').querySelectorAll('th[data-c]').forEach(th => th.addEventListener('click', () => { const i=+th.dataset.c; const num=(ONCOLS[i][2]!=='t'); if (onSort.col===i) onSort.dir=-onSort.dir; else { onSort.col=i; onSort.dir=num?-1:1; } drawOnlineTable(); }));
   $('#on-rows').innerHTML = list.length ? list.map(o => {
     const pr = o.price==null ? '<span style="color:var(--accent-d)">No price</span>' : ('$'+Number(o.price).toLocaleString()+(o.over_msrp?' <span style="color:#b7791f" title="above MSRP">&#9650;</span>':'')+(o.map_viol?' <span style="color:var(--accent-d)" title="below MAP (MY27)">&#9660;</span>':(o.under_msrp?' <span style="color:var(--green)" title="below MSRP">&#9660;</span>':'')));
-    return '<tr><td style="font-weight:500">' + (o.title||o.model||'') + '</td>' +
+    return '<tr><td style="font-weight:500">' + repEsc(o.title||o.model||'') + '</td>' +
       '<td class="num mono">' + pr + '</td>' +
       '<td class="num mono">' + money(o.msrp) + '</td>' +
-      '<td class="num mono">' + o.photos + '</td>' +
+      '<td class="num mono">' + repEsc(o.photos==null?'':o.photos) + '</td>' +
       '<td class="num mono">' + (o.days!=null?o.days+'d':'\u2014') + '</td>' +
       '<td class="num mono">' + (o.stock_days!=null?o.stock_days+'d':'\u2014') + '</td>' +
-      '<td class="num">' + (o.url?('<a class="go" href="'+o.url+'" target="_blank" rel="noopener">link</a>'):'') + '</td></tr>';
+      '<td class="num">' + (safeUrl(o.url)?('<a class="go" href="'+safeUrl(o.url)+'" target="_blank" rel="noopener">link</a>'):'') + '</td></tr>';
   }).join('') : '<tr><td colspan="7" class="empty">No PGA-brand new units in the online feed.</td></tr>';
 }
 async function saveFeed(){
@@ -1542,7 +1542,8 @@ const REPCOLS = {
   scoreboard: [['dealer_name','Dealer'],['dealer_code','Dealer #'],['coverage_pct','Coverage %','n'],['online_count','Online','n'],['stock_count','In stock','n'],['not_online','Not online','n'],['no_price','No price','n'],['map_viol','Below MAP','n'],['over_msrp','Over MSRP','n'],['low_photo','<3 photos','n'],['aged365','365+','n']]
 };
 let repKind='', repAll=[], repFiltered=[], repCols=[], repSearch='', repBrand='all', repSort={col:null,dir:1};
-function repEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function repEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function safeUrl(u){ u=String(u==null?'':u).trim(); return /^https?:\/\//i.test(u) ? repEsc(u) : ''; }
 function repCell(v,t){
   if(t==='$') return (v==null)?'\u2014':'$'+Number(v).toLocaleString();
   if(t==='d') return (v==null)?'\u2014':v+'d';
@@ -1829,8 +1830,8 @@ async function addUser() {
 function showCreds(el, email, pw, emailed){
   el.style.color = 'var(--ink)';
   el.innerHTML = '<div style=\"border:1px solid var(--line);background:#f6f8fb;border-radius:8px;padding:10px 12px;margin-top:4px\">'
-    + '<div style=\"font-weight:600;color:var(--green);margin-bottom:4px\">\u2713 Account ready for ' + email + '</div>'
-    + '<div style=\"font-size:13px;color:var(--ink2)\">Temporary password: <span style=\"font-family:monospace;font-weight:700;font-size:14px;color:var(--ink)\">' + pw + '</span> '
+    + '<div style=\"font-weight:600;color:var(--green);margin-bottom:4px\">\u2713 Account ready for ' + repEsc(email) + '</div>'
+    + '<div style=\"font-size:13px;color:var(--ink2)\">Temporary password: <span style=\"font-family:monospace;font-weight:700;font-size:14px;color:var(--ink)\">' + repEsc(pw) + '</span> '
     + '<button class=\"chipbtn sm\" id=\"cred-copy\" style=\"margin-left:6px\">Copy</button></div>'
     + '<div style=\"font-size:12px;color:var(--muted);margin-top:4px\">' + (emailed ? 'Emailed to them. ' : 'Share this with them. ') + 'They can change it under Account after signing in.</div></div>';
   const cb = document.getElementById('cred-copy');
@@ -1904,7 +1905,7 @@ function openModal(a) {
   const parts = [me.rsm || 'RSM'];
   if (rsm.email) parts.push(rsm.email);
   if (rsm.phone) parts.push(rsm.phone);
-  $('#m-route').innerHTML = '<b>' + (parts[0]) + '</b>' + (parts.length > 1 ? ' &middot; ' + parts.slice(1).join(' &middot; ') : '') + '<br>' + (me.name || '') + ' (' + (me.code || '') + ')';
+  $('#m-route').innerHTML = '<b>' + repEsc(parts[0]) + '</b>' + (parts.length > 1 ? ' &middot; ' + parts.slice(1).map(repEsc).join(' &middot; ') : '') + '<br>' + repEsc(me.name || '') + ' (' + repEsc(me.code || '') + ')';
   scrim.classList.add('on');
   setTimeout(() => $((me.first ? '#m-qty' : '#m-fn')).focus(), 50);
 }
