@@ -1952,8 +1952,8 @@ $('#m-send').addEventListener('click', async () => {
   const { data: ins, error } = await sb.from('order_requests').insert(rec).select('id').maybeSingle();
   btn.disabled = false; btn.textContent = 'Send request';
   if (error) { $('#m-err').textContent = 'Could not save: ' + error.message; return; }
-  let routedTo = '';
-  if (ins && ins.id) { try { const { data: nr } = await sb.functions.invoke('notify-rsm', { body: { request_id: ins.id } }); if (nr && nr.sent) routedTo = nr.rsm_name || 'your RSM'; } catch(e){} }
+  // The RSM email is sent by a database trigger on insert, so it goes out even if this page closes.
+  const routedTo = me.rsm || '';
   requests.push({ qty, description: desc, dealer: me.code, rsm: me.rsm || 'RSM', time: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) });
   closeModal();
   toast('Order request sent' + (routedTo ? (' to ' + routedTo) : ''));
