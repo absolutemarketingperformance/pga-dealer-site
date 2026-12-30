@@ -269,6 +269,8 @@
   .ffield input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
   .ffield input[readonly]{background:#f7f6f2;color:var(--muted)}
   .frow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ffield select,#docs-codes,#boost-list select,#boost-list input{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-family:Inter;font-size:13.5px;color:var(--ink);background:#fff}
+  @media (max-width:700px){#chat-inbox{width:130px!important}}
   .fsel{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-family:Inter;font-size:13.5px;color:var(--ink);background:#fff;cursor:pointer}
   .qrow{display:flex;align-items:center;justify-content:space-between;margin:14px 0}
   .stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -346,6 +348,8 @@
       <button class="tab storetab" id="tab-invgroup" role="tab" aria-selected="false" data-t="invgroup">Inventory</button>
       <button class="tab storetab" role="tab" aria-selected="false" data-t="ord">Orders</button>
       <button class="tab" id="tab-marketing" role="tab" aria-selected="false" data-t="marketing">Marketing</button>
+      <button class="tab" id="tab-docs" role="tab" aria-selected="false" data-t="docs">Documents</button>
+      <button class="tab" id="tab-help" role="tab" aria-selected="false" data-t="help">Help</button>
       <button class="tab storetab hide" id="tab-online" role="tab" aria-selected="false" data-t="online">Online</button>
       <button class="tab storetab hide" id="tab-alloc" role="tab" aria-selected="false" data-t="alloc">Allocation</button>
       <button class="tab hide" id="tab-activity" role="tab" aria-selected="false" data-t="activity">Activity</button>
@@ -366,7 +370,7 @@
       <div class="panel"><div class="phead"><h3>Recent registrations</h3><span class="meta">Most recent sell-out activity</span></div><div class="pbody"><table><thead><tr><th>Date</th><th>Brand</th><th>Model</th><th>Serial</th></tr></thead><tbody id="recent-rows"></tbody></table></div></div>
     </section>
     <section data-p="inv" class="hide">
-      <div class="panel"><div class="phead"><h3>Units in stock</h3><span class="meta" id="inv-meta"></span></div><div class="pbody"><table><thead><tr><th>Brand</th><th>Model</th><th>Color</th><th class="num">MSRP</th><th>Serial</th><th class="num">Days in stock</th></tr></thead><tbody id="inv-rows"></tbody></table></div></div>
+      <div class="panel"><div class="phead"><h3>Units in stock</h3><span class="meta" id="inv-meta"></span></div><div class="pbody"><table><thead><tr><th>Brand</th><th>Model</th><th>Color</th><th class="num">MSRP</th><th>Serial</th><th class="num">Days in stock</th><th></th></tr></thead><tbody id="inv-rows"></tbody></table></div></div>
     </section>
     <section data-p="ord" class="hide">
       <div class="panel"><div class="phead"><h3>Open orders &amp; status</h3><span class="meta" id="ord-meta"></span></div><div class="pbody"><table><thead><tr><th>Brand</th><th>Model / description</th><th>Order #</th><th>Status</th><th></th></tr></thead><tbody id="ord-rows"></tbody></table></div></div>
@@ -411,6 +415,54 @@
         <div class="phead"><h3>Marketing Assets</h3><span class="meta" id="assets-meta"></span></div>
         <div style="padding:12px 18px;border-bottom:1px solid var(--line2);color:var(--muted);font-size:13px">Brand-approved price lists, images and dealer programs. Click any file to view or download.</div>
         <div id="assets-list" class="reqlist"></div>
+      </div>
+    </section>
+    <section data-p="boost" class="hide">
+      <div class="panel">
+        <div class="phead"><h3>Boost requests</h3><span class="meta" id="boost-meta"></span></div>
+        <div style="padding:12px 18px;border-bottom:1px solid var(--line2);color:var(--muted);font-size:13px">Boost puts a unit in a local MotoHunt campaign with its photos. With co-op, PGA covers half the spend. Hit Boost on any unit under Inventory, In stock.</div>
+        <div id="boost-list" class="pbody"></div>
+      </div>
+    </section>
+    <section data-p="docs" class="hide">
+      <div class="panel">
+        <div class="phead"><h3>Documents</h3><span class="meta" id="docs-meta"></span></div>
+        <div id="docs-upload" class="hide" style="padding:14px 18px;border-bottom:1px solid var(--line2);display:grid;gap:10px">
+          <div class="frow2"><div class="ffield"><label>Title</label><input id="docs-title" placeholder="2027 Commercial policy and targets"></div><div class="ffield"><label>Sign by (optional)</label><input id="docs-due" type="date"></div></div>
+          <div class="ffield"><label>Note to dealers (optional)</label><input id="docs-desc" placeholder="Review your targets by brand and sign to confirm receipt."></div>
+          <div class="frow2"><div class="ffield"><label>Who signs</label><select id="docs-aud"><option value="all">Every dealer, one shared PDF</option><option value="per">One PDF per dealer (file names start with the code, like US0191.pdf)</option><option value="pick">Only these dealers, one shared PDF</option></select></div>
+          <div class="ffield"><label>PDF</label><input type="file" id="docs-file" accept="application/pdf" style="font-family:Inter;font-size:13px"></div></div>
+          <textarea id="docs-codes" class="hide" rows="2" placeholder="Dealer codes, like US0191, US0405"></textarea>
+          <div style="display:flex;gap:10px;align-items:center"><button class="btn-primary" id="docs-up-btn">Post for signature</button><span class="meta" id="docs-up-status"></span></div>
+        </div>
+        <div id="docs-list" class="reqlist"></div>
+      </div>
+    </section>
+    <section data-p="help" class="hide">
+      <div class="panel" id="help-frame-wrap">
+        <div class="phead"><h3>How-to guides and training</h3><a class="meta" id="help-open" target="_blank" rel="noopener">Open full screen</a></div>
+        <iframe id="help-frame" title="Piaggio training and support" style="width:100%;height:72vh;border:0;display:block" allow="fullscreen"></iframe>
+      </div>
+      <div class="panel" id="help-fallback">
+        <div class="phead"><h3>Help</h3></div>
+        <div style="padding:16px 18px;font-size:13.5px;line-height:1.65;color:var(--ink2)">
+          <p style="margin-top:0"><b>How-to guides, product training and the support directory are coming to this tab.</b></p>
+          <p><b>Order a unit:</b> Inventory, Available to order, then Request. Your RSM gets it by email.<br><b>Promote a unit:</b> Inventory, In stock, then Boost.<br><b>Sign a document:</b> open Documents and hit Review and sign.<br><b>Price lists and assets:</b> Marketing, Price Lists and Assets.</p>
+          <p style="margin-bottom:0">Questions? Email <a href="mailto:support@us.piaggio.com">support@us.piaggio.com</a> or contact your RSM.</p>
+        </div>
+      </div>
+      <div class="panel hide" id="chat-panel">
+        <div class="phead"><h3>Support chat</h3><span class="meta" id="chat-head"></span></div>
+        <div style="display:flex;min-height:380px">
+          <div id="chat-inbox" class="hide" style="width:260px;flex-shrink:0;border-right:1px solid var(--line2);max-height:520px;overflow:auto"></div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+            <div id="chat-msgs" style="flex:1;overflow:auto;padding:12px 18px;max-height:440px"></div>
+            <div id="chat-form" class="hide" style="border-top:1px solid var(--line2);padding:10px 18px;display:flex;gap:8px;align-items:flex-end">
+              <textarea id="chat-text" rows="2" placeholder="Type a message" style="flex:1;resize:vertical;font-family:Inter;font-size:13.5px;padding:8px 10px;border:1px solid var(--line);border-radius:8px"></textarea>
+              <button class="btn-ghost hide" id="chat-close">Mark closed</button><button class="btn-primary" id="chat-send">Send</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
     <section data-p="activity" class="hide">
@@ -588,6 +640,40 @@
       <p>We may update this policy and will revise the date above. Questions? Email support@us.piaggio.com.</p>
     </div>
     <div class="mfoot"><button class="btn-primary" id="privacy-close">Close</button></div>
+  </div>
+</div>
+<div class="scrim" id="boost-scrim" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="mhead"><div class="k">Boost with MotoHunt</div><h3 id="bo-title">Unit</h3></div>
+    <div class="mbody">
+      <div style="color:var(--muted);font-size:12.5px" id="bo-unit"></div>
+      <div class="frow2">
+        <div class="ffield"><label>Budget</label><select id="bo-budget"><option value="25">$25</option><option value="50">$50</option><option value="100">$100</option><option value="250">$250</option><option value="500">$500</option></select></div>
+        <div class="ffield"><label>Run for</label><select id="bo-days"><option value="14">14 days</option><option value="30">30 days</option></select></div>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="bo-coop" checked> Use co-op (PGA pays half)</label>
+      <div class="route"><div class="lab">Cost</div><div id="bo-split"></div></div>
+      <div class="ffield"><label>Note (optional)</label><input id="bo-note" placeholder="Price, a special, anything to feature"></div>
+      <div style="color:var(--muted);font-size:12px">MotoHunt builds a local campaign with the unit's photos and confirms before anything runs. Your store needs a MotoHunt listing feed.</div>
+      <div class="err" id="bo-err"></div>
+    </div>
+    <div class="mfoot"><button class="btn-ghost" id="bo-cancel">Cancel</button><button class="btn-primary" id="bo-send">Send boost request</button></div>
+  </div>
+</div>
+<div class="scrim" id="sign-scrim" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:820px">
+    <div class="mhead"><div class="k" id="sg-store">Store</div><h3 id="sg-title">Document</h3></div>
+    <div class="mbody">
+      <iframe id="sg-frame" title="Document" style="width:100%;height:52vh;border:1px solid var(--line2);border-radius:8px"></iframe>
+      <a id="sg-open" target="_blank" rel="noopener" style="font-size:12.5px">Open the PDF in a new tab</a>
+      <div id="sg-form">
+        <div class="frow2"><div class="ffield"><label>Your full name</label><input id="sg-name" autocomplete="name"></div><div class="ffield"><label>Title (optional)</label><input id="sg-titlein" placeholder="Owner, GM"></div></div>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5"><input type="checkbox" id="sg-consent" style="margin-top:3px"> I have read this document and sign it electronically for this dealership. Typing my name is my signature.</label>
+      </div>
+      <div id="sg-done" class="hide" style="font-size:13.5px;color:var(--green)"></div>
+      <div class="err" id="sg-err"></div>
+    </div>
+    <div class="mfoot"><button class="btn-ghost" id="sg-cancel">Close</button><button class="btn-primary" id="sg-send">Sign</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -964,10 +1050,11 @@ function render() {
   if (!recent.length) rr.innerHTML = '<tr><td colspan="4" class="empty">No recent registrations.</td></tr>';
   recent.forEach(r => { const dt = r.d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); rr.insertAdjacentHTML('beforeend', '<tr><td class="mono">' + dt + '</td><td>' + chipImg(r.brand, r.model) + brandLabel(r.brand, r.model) + '</td><td>' + repEsc(r.model || '') + '</td><td class="mono">\u2026' + repEsc(r.serial || '') + '</td></tr>'); });
 
-  $('#inv-meta').innerHTML = store.stock.length + ' active units &middot; ' + (aged > 0 ? '<b style="color:var(--red)">' + aged + ' over 365 days</b>' : 'none over 365 days');
+  $('#inv-meta').innerHTML = store.stock.length + ' units &middot; ' + (aged > 0 ? '<b style="color:var(--red)">' + aged + ' over 365 days</b>' : 'none over 365 days');
   const ir = $('#inv-rows'); ir.innerHTML = '';
   const ss = store.stock.slice().sort((a, b) => (b.age_days || 0) - (a.age_days || 0));
-  if (!ss.length) ir.innerHTML = '<tr><td colspan="6" class="empty">No units in stock.</td></tr>';
+  if (window.HUB) HUB.units = ss;
+  if (!ss.length) ir.innerHTML = '<tr><td colspan="7" class="empty">No units in stock.</td></tr>';
   ss.forEach(u => {
     const text = u.description || u.model || '';
     const pr = priceLookup(text, u.brand);
@@ -979,7 +1066,8 @@ function render() {
       '<td>' + repEsc(colorText(u.color)) + '</td>' +
       '<td class="num price' + (pr ? '' : ' none') + '">' + fmtPrice(pr) + '</td>' +
       '<td class="mono">' + repEsc(u.serial || '\u2014') + '</td>' +
-      '<td class="num"><span class="pill ageband ' + ageCls(d) + '">' + (d != null ? d + 'd' : '\u2014') + '</span></td></tr>');
+      '<td class="num"><span class="pill ageband ' + ageCls(d) + '">' + (d != null ? d + 'd' : '\u2014') + '</span></td>' +
+      '<td>' + (u.serial ? '<button class="btn-ghost" style="padding:4px 10px;font-size:12px" data-boost="' + repEsc(String(u.serial)) + '" title="Promote this unit with a local MotoHunt campaign">Boost</button>' : '') + '</td></tr>');
   });
 
   const staff = me.role !== 'dealer';
@@ -1989,6 +2077,264 @@ const zoom = document.createElement('img'); zoom.id = 'zoom'; document.body.appe
 document.addEventListener('mouseover', e => { const t = e.target; if (t.tagName === 'IMG' && t.classList.contains('thumb') && t.getAttribute('src')) { zoom.src = t.src; zoom.style.display = 'block'; } });
 document.addEventListener('mousemove', e => { if (zoom.style.display === 'block') { let x = e.clientX + 20, y = e.clientY + 20; if (x + 300 > innerWidth) x = e.clientX - 300; if (y + 240 > innerHeight) y = innerHeight - 250; zoom.style.left = x + 'px'; zoom.style.top = y + 'px'; } });
 document.addEventListener('mouseout', e => { if (e.target.tagName === 'IMG' && e.target.classList.contains('thumb')) zoom.style.display = 'none'; });
+</script>
+<script>
+/* ============================================================
+   Phase 3: Boost requests, Documents to sign, Help + support chat
+   ============================================================ */
+var HUB = { flags: {}, units: [], boostUnit: null, signDoc: null, chatCode: null, chatSub: null };
+GROUPS.marketing.children.push(['boost', 'Boost requests']);
+async function hubFlags(){ try { const { data } = await sb.rpc('portal_flags'); HUB.flags = data || {}; } catch(e){ HUB.flags = {}; } }
+function hubWhen(t){ try { return new Date(t).toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }); } catch(e){ return ''; } }
+function hubDay(t){ try { return new Date(t + (String(t).length === 10 ? 'T12:00:00' : '')).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }); } catch(e){ return ''; } }
+function hubStoreName(code){ const d = (dealersList || []).find(x => x.code === code); return d ? (d.name || code) : (code === me.code ? (me.name || code) : code); }
+var _hubActivate = activateChild;
+activateChild = function(g, c){ _hubActivate(g, c); if (c === 'boost') renderBoosts(); };
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  if (t.dataset.t === 'docs') renderDocs();
+  if (t.dataset.t === 'help') renderHelp();
+  if (t.dataset.t !== 'help') hubChatStop();
+}));
+
+/* ---------- Boost ---------- */
+const boostScrim = $('#boost-scrim');
+function hubBoostSplit(){
+  const b = +$('#bo-budget').value || 0, coop = $('#bo-coop').checked;
+  $('#bo-split').innerHTML = coop
+    ? 'PGA co-op covers <b>$' + (b/2).toFixed(2).replace(/\.00$/,'') + '</b>. Your store is billed <b>$' + (b/2).toFixed(2).replace(/\.00$/,'') + '</b>.'
+    : 'Your store is billed the full <b>$' + b + '</b>.';
+}
+function openBoost(serial){
+  const u = HUB.units.find(x => String(x.serial) === String(serial)); if (!u) return;
+  HUB.boostUnit = u;
+  $('#bo-title').textContent = (u.description || u.model || 'Unit');
+  $('#bo-unit').innerHTML = repEsc(u.brand || '') + ' &middot; VIN ' + repEsc(u.serial || '') + (u.age_days != null ? ' &middot; ' + u.age_days + ' days in stock' : '');
+  $('#bo-budget').value = '50'; $('#bo-days').value = '30'; $('#bo-coop').checked = true; $('#bo-note').value = ''; $('#bo-err').textContent = '';
+  hubBoostSplit(); boostScrim.classList.add('on');
+}
+['bo-budget','bo-coop'].forEach(id => $('#' + id).addEventListener('change', hubBoostSplit));
+$('#bo-cancel').addEventListener('click', () => boostScrim.classList.remove('on'));
+boostScrim.addEventListener('click', e => { if (e.target === boostScrim) boostScrim.classList.remove('on'); });
+$('#bo-send').addEventListener('click', async () => {
+  const u = HUB.boostUnit; if (!u || !me.code) return;
+  const btn = $('#bo-send'); btn.disabled = true; btn.textContent = 'Sending\u2026';
+  const { error } = await sb.from('boost_requests').insert({
+    dealer_code: me.code, serial: u.serial ? String(u.serial) : null, unit: (u.description || u.model || '').slice(0, 200),
+    brand: u.brand || null, age_days: u.age_days, budget: +$('#bo-budget').value, days: +$('#bo-days').value,
+    use_coop: $('#bo-coop').checked, note: $('#bo-note').value.trim().slice(0, 1000) || null, requester_email: me.email || null });
+  btn.disabled = false; btn.textContent = 'Send boost request';
+  if (error) { $('#bo-err').textContent = 'Could not send: ' + error.message; return; }
+  boostScrim.classList.remove('on'); toast('Boost request sent. MotoHunt will confirm.');
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-boost]'); if (b) { e.preventDefault(); openBoost(b.dataset.boost); } });
+
+const BOOST_ST = { requested:'Requested', approved:'Approved', live:'Live', done:'Done', declined:'Declined' };
+async function renderBoosts(){
+  const staff = me.role !== 'dealer', box = $('#boost-list');
+  box.innerHTML = '<div class="empty">Loading&hellip;</div>';
+  let q = sb.from('boost_requests').select('*').order('created_at', { ascending: false }).limit(300);
+  if (!staff || (me.code && drilledStore)) q = q.eq('dealer_code', me.code);
+  const { data, error } = await q;
+  if (error) { box.innerHTML = '<div class="empty">Could not load boost requests.</div>'; return; }
+  const rows = data || [];
+  $('#boost-meta').textContent = rows.length + ' request' + (rows.length === 1 ? '' : 's');
+  if (!rows.length) { box.innerHTML = '<div class="empty">No boost requests yet. Open Inventory, In stock, and hit Boost on any unit.</div>'; return; }
+  box.innerHTML = '<table><thead><tr><th>Date</th>' + (staff ? '<th>Dealer</th>' : '') + '<th>Unit</th><th class="num">Budget</th><th>Co-op</th><th>Status</th>' + (staff ? '<th>Staff note</th>' : '<th>Note from PGA</th>') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr data-bid="' + r.id + '"><td class="mono">' + hubDay(r.created_at.slice(0,10)) + '</td>' +
+      (staff ? '<td>' + repEsc(hubStoreName(r.dealer_code)) + '</td>' : '') +
+      '<td><div style="font-weight:500">' + repEsc(r.unit || '') + '</div><div class="mono" style="color:var(--muted)">' + repEsc(r.serial || '') + (r.age_days != null ? ' &middot; ' + r.age_days + 'd' : '') + '</div>' + (r.note ? '<div style="color:var(--muted);font-size:12px">' + repEsc(r.note) + '</div>' : '') + '</td>' +
+      '<td class="num">$' + r.budget + ' / ' + r.days + 'd</td><td>' + (r.use_coop ? '50/50' : 'No') + '</td>' +
+      (staff ? '<td><select class="bo-st">' + Object.keys(BOOST_ST).map(k => '<option value="' + k + '"' + (k === r.status ? ' selected' : '') + '>' + BOOST_ST[k] + '</option>').join('') + '</select></td>' +
+               '<td><input class="bo-sn" value="' + repEsc(r.staff_note || '') + '" placeholder="Add a note" style="width:100%;min-width:140px"></td>'
+             : '<td><span class="pill">' + BOOST_ST[r.status] + '</span></td><td>' + repEsc(r.staff_note || '') + '</td>') + '</tr>').join('') + '</tbody></table>';
+  if (staff) box.querySelectorAll('tr[data-bid]').forEach(tr => {
+    const save = async () => {
+      const { error } = await sb.from('boost_requests').update({ status: tr.querySelector('.bo-st').value, staff_note: tr.querySelector('.bo-sn').value.trim() || null, updated_at: new Date().toISOString() }).eq('id', +tr.dataset.bid);
+      toast(error ? 'Could not save: ' + error.message : 'Saved');
+    };
+    tr.querySelector('.bo-st').addEventListener('change', save);
+    tr.querySelector('.bo-sn').addEventListener('change', save);
+  });
+}
+
+/* ---------- Documents to sign ---------- */
+const signScrim = $('#sign-scrim');
+async function renderDocs(){
+  const admin = me.role === 'admin', staff = me.role !== 'dealer';
+  $('#docs-upload').classList.toggle('hide', !admin);
+  const box = $('#docs-list'); box.innerHTML = '<div class="empty">Loading&hellip;</div>';
+  const [d, s] = await Promise.all([
+    sb.from('sign_docs').select('*').order('created_at', { ascending: false }),
+    sb.from('sign_records').select('doc_id,dealer_code,signer_name,signer_title,signed_at')]);
+  if (d.error) { box.innerHTML = '<div class="empty">Could not load documents.</div>'; return; }
+  const docs = (d.data || []).filter(x => staff || x.active), sigs = s.data || [];
+  const myCodes = staff ? null : (me.stores && me.stores.length ? me.stores : [me.code]);
+  if (!docs.length) { box.innerHTML = '<div class="empty">' + (admin ? 'No documents yet. Upload one above.' : 'Nothing to sign right now.') + '</div>'; $('#docs-meta').textContent = ''; return; }
+  let todo = 0;
+  box.innerHTML = docs.map(doc => {
+    const audience = doc.audience && doc.audience.length ? doc.audience : null;
+    const due = doc.due_date ? ' &middot; due ' + hubDay(doc.due_date) : '';
+    const signed = sigs.filter(x => x.doc_id === doc.id);
+    if (staff) {
+      const total = audience ? audience.length : (dealersList || []).length;
+      const pending = (audience || (dealersList || []).map(x => x.code)).filter(c => !signed.find(x => x.dealer_code === c));
+      return '<div class="reqitem" style="display:block;padding:14px 18px;border-bottom:1px solid var(--line2)">' +
+        '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>' + repEsc(doc.title) + '</b>' + (doc.active ? '' : ' <span class="pill">Archived</span>') +
+        '<div class="meta" style="color:var(--muted);font-size:12.5px">' + (audience ? (audience.length === 1 ? repEsc(hubStoreName(audience[0])) : audience.length + ' dealers') : 'All dealers') + due + ' &middot; posted ' + hubDay(doc.created_at.slice(0,10)) + '</div></div>' +
+        '<div style="display:flex;gap:8px;align-items:center"><span class="pill">' + signed.length + ' of ' + total + ' signed</span><button class="btn-ghost" data-docview="' + doc.id + '">View</button>' +
+        (admin ? '<button class="btn-ghost" data-docarch="' + doc.id + '" data-on="' + (doc.active ? '0' : '1') + '">' + (doc.active ? 'Archive' : 'Restore') + '</button>' : '') + '</div></div>' +
+        '<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12.5px;color:var(--ink2)">Who signed (' + signed.length + ') and who has not (' + pending.length + ')</summary>' +
+        '<div style="font-size:12.5px;margin-top:6px">' + signed.map(x => '<div>\u2713 ' + repEsc(hubStoreName(x.dealer_code)) + ': ' + repEsc(x.signer_name) + (x.signer_title ? ', ' + repEsc(x.signer_title) : '') + ' on ' + hubWhen(x.signed_at) + '</div>').join('') +
+        (pending.length ? '<div style="color:var(--muted);margin-top:6px">Not signed: ' + pending.map(c => repEsc(hubStoreName(c))).join(', ') + '</div>' : '') + '</div></details></div>';
+    }
+    const codes = myCodes.filter(c => !audience || audience.indexOf(c) >= 0);
+    return codes.map(c => {
+      const sg = signed.find(x => x.dealer_code === c); if (!sg) todo++;
+      return '<div class="reqitem" style="display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line2)"><div><b>' + repEsc(doc.title) + '</b>' +
+        (codes.length > 1 || myCodes.length > 1 ? ' <span style="color:var(--muted)">(' + repEsc(hubStoreName(c)) + ')</span>' : '') +
+        '<div style="color:var(--muted);font-size:12.5px">' + (doc.description ? repEsc(doc.description) + ' &middot; ' : '') + (sg ? 'Signed by ' + repEsc(sg.signer_name) + ' on ' + hubWhen(sg.signed_at) : '<b style="color:var(--red)">Needs your signature</b>' + due) + '</div></div>' +
+        '<button class="' + (sg ? 'btn-ghost' : 'btn-primary') + '" data-docsign="' + doc.id + '" data-code="' + repEsc(c) + '">' + (sg ? 'View' : 'Review and sign') + '</button></div>';
+    }).join('');
+  }).join('');
+  $('#docs-meta').textContent = staff ? docs.length + ' document' + (docs.length === 1 ? '' : 's') : (todo ? todo + ' to sign' : 'All signed');
+  HUB.docs = docs; HUB.sigs = sigs;
+  hubDocsBadge(staff ? 0 : todo);
+}
+function hubDocsBadge(n){ const t = $('#tab-docs'); if (t) t.innerHTML = 'Documents' + (n ? ' <span class="pill" style="background:var(--red);color:#fff;padding:1px 7px;margin-left:4px">' + n + '</span>' : ''); }
+async function hubDocUrl(doc){ const { data, error } = await sb.storage.from('sign-docs').createSignedUrl(doc.file_path, 3600); return error ? null : data.signedUrl; }
+document.addEventListener('click', async e => {
+  const v = e.target.closest('[data-docview]'), s = e.target.closest('[data-docsign]'), a = e.target.closest('[data-docarch]');
+  if (v) { const doc = (HUB.docs || []).find(x => x.id === +v.dataset.docview); const u = doc && await hubDocUrl(doc); if (u) window.open(u, '_blank', 'noopener'); else toast('Could not open the file'); }
+  if (a) { const { error } = await sb.from('sign_docs').update({ active: a.dataset.on === '1' }).eq('id', +a.dataset.docarch); toast(error ? error.message : 'Updated'); renderDocs(); }
+  if (s) {
+    const doc = (HUB.docs || []).find(x => x.id === +s.dataset.docsign); if (!doc) return;
+    const code = s.dataset.code, sg = (HUB.sigs || []).find(x => x.doc_id === doc.id && x.dealer_code === code);
+    HUB.signDoc = { doc, code };
+    $('#sg-title').textContent = doc.title; $('#sg-store').textContent = hubStoreName(code) + ' (' + code + ')';
+    $('#sg-frame').src = 'about:blank'; const u = await hubDocUrl(doc); $('#sg-frame').src = u || 'about:blank'; $('#sg-open').href = u || '#';
+    $('#sg-form').classList.toggle('hide', !!sg); $('#sg-done').classList.toggle('hide', !sg); $('#sg-send').classList.toggle('hide', !!sg);
+    if (sg) $('#sg-done').innerHTML = '\u2713 Signed by <b>' + repEsc(sg.signer_name) + '</b>' + (sg.signer_title ? ', ' + repEsc(sg.signer_title) : '') + ' on ' + hubWhen(sg.signed_at) + '.';
+    $('#sg-name').value = [me.first, me.last].filter(Boolean).join(' '); $('#sg-titlein').value = ''; $('#sg-consent').checked = false; $('#sg-err').textContent = '';
+    signScrim.classList.add('on');
+  }
+});
+$('#sg-cancel').addEventListener('click', () => signScrim.classList.remove('on'));
+signScrim.addEventListener('click', e => { if (e.target === signScrim) signScrim.classList.remove('on'); });
+$('#sg-send').addEventListener('click', async () => {
+  const x = HUB.signDoc; if (!x) return;
+  const name = $('#sg-name').value.trim(), err = $('#sg-err');
+  if (name.length < 3 || name.indexOf(' ') < 0) { err.textContent = 'Type your full first and last name.'; return; }
+  if (!$('#sg-consent').checked) { err.textContent = 'Tick the box to confirm.'; return; }
+  const btn = $('#sg-send'); btn.disabled = true; btn.textContent = 'Signing\u2026';
+  const { error } = await sb.from('sign_records').insert({ doc_id: x.doc.id, dealer_code: x.code, signer_name: name, signer_title: $('#sg-titlein').value.trim() || null,
+    signer_email: me.email || null, consent: true, user_agent: navigator.userAgent.slice(0, 300) });
+  btn.disabled = false; btn.textContent = 'Sign';
+  if (error) { err.textContent = /duplicate/i.test(error.message) ? 'This store has already signed.' : 'Could not sign: ' + error.message; return; }
+  signScrim.classList.remove('on'); toast('Signed. Thank you.'); renderDocs();
+});
+$('#docs-up-btn').addEventListener('click', async () => {
+  const st = $('#docs-up-status'), files = Array.from($('#docs-file').files || []), title = $('#docs-title').value.trim();
+  const mode = $('#docs-aud').value, due = $('#docs-due').value || null, desc = $('#docs-desc').value.trim() || null;
+  if (title.length < 3) { st.textContent = 'Add a title.'; return; }
+  if (!files.length) { st.textContent = 'Pick a PDF.'; return; }
+  const codes = new Set((dealersList || []).map(d => d.code));
+  const jobs = [];
+  if (mode === 'per') {
+    for (const f of files) { const m = f.name.toUpperCase().match(/US\d{3,5}/); if (!m || !codes.has(m[0])) { st.textContent = 'No dealer code found in ' + f.name + '. Name each file with the code, like US0191.pdf.'; return; } jobs.push({ f, aud: [m[0]] }); }
+  } else if (mode === 'pick') {
+    const pick = $('#docs-codes').value.toUpperCase().match(/US\d{3,5}/g) || [];
+    const bad = pick.filter(c => !codes.has(c)); if (!pick.length || bad.length) { st.textContent = bad.length ? 'Unknown dealer codes: ' + bad.join(', ') : 'List the dealer codes.'; return; }
+    jobs.push({ f: files[0], aud: pick });
+  } else jobs.push({ f: files[0], aud: null });
+  const btn = $('#docs-up-btn'); btn.disabled = true; let n = 0;
+  for (const j of jobs) {
+    st.textContent = 'Uploading ' + (++n) + ' of ' + jobs.length + '\u2026';
+    const path = Date.now() + '-' + j.f.name.replace(/[^\w.\-]+/g, '_');
+    const up = await sb.storage.from('sign-docs').upload(path, j.f, { contentType: 'application/pdf' });
+    if (up.error) { st.textContent = 'Upload failed: ' + up.error.message; btn.disabled = false; return; }
+    const ins = await sb.from('sign_docs').insert({ title, description: desc, file_path: path, due_date: due, audience: j.aud });
+    if (ins.error) { st.textContent = 'Could not save: ' + ins.error.message; btn.disabled = false; return; }
+  }
+  btn.disabled = false; st.textContent = 'Posted ' + jobs.length + ' document' + (jobs.length === 1 ? '' : 's') + '.';
+  $('#docs-file').value = ''; $('#docs-title').value = ''; $('#docs-desc').value = ''; renderDocs();
+});
+$('#docs-aud').addEventListener('change', () => { $('#docs-codes').classList.toggle('hide', $('#docs-aud').value !== 'pick'); $('#docs-file').multiple = $('#docs-aud').value === 'per'; });
+
+/* ---------- Help + support chat ---------- */
+async function renderHelp(){
+  await hubFlags();
+  const url = HUB.flags.help_site_url, staff = me.role !== 'dealer';
+  $('#help-frame-wrap').classList.toggle('hide', !url);
+  $('#help-fallback').classList.toggle('hide', !!url);
+  if (url && $('#help-frame').getAttribute('src') !== url) { $('#help-frame').src = url; $('#help-open').href = url; }
+  const chatOn = staff || HUB.flags.chat_enabled_for_dealers;
+  $('#chat-panel').classList.toggle('hide', !chatOn);
+  if (!chatOn) return;
+  $('#chat-inbox').classList.toggle('hide', !staff);
+  if (staff) { await hubInbox(); if (HUB.chatCode) hubOpenThread(HUB.chatCode); else hubThreadEmpty(); }
+  else hubOpenThread(me.code);
+}
+function hubThreadEmpty(){ $('#chat-head').textContent = 'Pick a conversation'; $('#chat-msgs').innerHTML = '<div class="empty">Dealer messages show up on the left.</div>'; $('#chat-form').classList.add('hide'); }
+async function hubInbox(){
+  const { data } = await sb.from('chat_threads').select('*').order('last_msg_at', { ascending: false }).limit(200);
+  const rows = data || [];
+  $('#chat-inbox').innerHTML = rows.length ? rows.map(t => {
+    const unread = t.last_sender_role === 'dealer' && (!t.staff_read_at || t.staff_read_at < t.last_msg_at);
+    return '<div class="combo-item' + (t.dealer_code === HUB.chatCode ? ' sel' : '') + '" data-chat="' + repEsc(t.dealer_code) + '" style="display:flex;justify-content:space-between;gap:6px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (unread ? '<b>' : '') + repEsc(hubStoreName(t.dealer_code)) + (unread ? '</b>' : '') + '</span><small>' + (t.status === 'closed' ? 'Closed' : hubWhen(t.last_msg_at)) + '</small></div>';
+  }).join('') : '<div class="empty">No conversations yet.</div>';
+}
+document.addEventListener('click', e => { const c = e.target.closest('[data-chat]'); if (c) { HUB.chatCode = c.dataset.chat; hubOpenThread(HUB.chatCode); hubInbox(); } });
+async function hubOpenThread(code){
+  if (!code) return;
+  HUB.chatCode = code;
+  $('#chat-head').textContent = me.role === 'dealer' ? 'Message PGA support' : hubStoreName(code) + ' (' + code + ')';
+  $('#chat-form').classList.remove('hide');
+  $('#chat-close').classList.toggle('hide', me.role === 'dealer');
+  const { data: t } = await sb.from('chat_threads').select('*').eq('dealer_code', code).maybeSingle();
+  if (!t) { $('#chat-msgs').innerHTML = '<div class="empty">' + (me.role === 'dealer' ? 'Ask anything: orders, warranty, co-op, the portal. The PGA team replies here and by email.' : 'No messages with this store yet.') + '</div>'; hubChatStop(); return; }
+  $('#chat-close').textContent = t.status === 'closed' ? 'Reopen' : 'Mark closed';
+  const { data } = await sb.from('chat_messages').select('*').eq('thread_id', t.id).order('created_at').limit(500);
+  hubPaint(data || []);
+  sb.rpc('chat_mark_read', { p_dealer: code });
+  hubChatStop();
+  HUB.chatSub = sb.channel('chat-' + t.id).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages', filter: 'thread_id=eq.' + t.id },
+    p => { HUB.msgs.push(p.new); hubPaint(HUB.msgs); sb.rpc('chat_mark_read', { p_dealer: code }); }).subscribe();
+}
+function hubChatStop(){ if (HUB.chatSub) { try { sb.removeChannel(HUB.chatSub); } catch(e){} HUB.chatSub = null; } }
+function hubPaint(msgs){
+  HUB.msgs = msgs.slice();
+  const mine = r => (me.role === 'dealer') === (r.sender_role === 'dealer');
+  const box = $('#chat-msgs');
+  box.innerHTML = msgs.map(r => '<div style="display:flex;justify-content:' + (mine(r) ? 'flex-end' : 'flex-start') + ';margin:6px 0"><div style="max-width:78%;padding:9px 12px;border-radius:12px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;background:' + (mine(r) ? 'var(--ink);color:#fff' : 'var(--line2);color:var(--ink)') + '">' + repEsc(r.body) +
+    '<div style="font-size:11px;opacity:.7;margin-top:3px">' + repEsc(r.sender_name || (r.sender_role === 'dealer' ? 'Dealer' : 'PGA')) + ' &middot; ' + hubWhen(r.created_at) + '</div></div></div>').join('') || '<div class="empty">No messages yet.</div>';
+  box.scrollTop = box.scrollHeight;
+}
+$('#chat-send').addEventListener('click', async () => {
+  const ta = $('#chat-text'), body = ta.value.trim(); if (!body || !HUB.chatCode) return;
+  const btn = $('#chat-send'); btn.disabled = true;
+  const { error } = await sb.rpc('chat_send', { p_dealer: HUB.chatCode, p_body: body });
+  btn.disabled = false;
+  if (error) { toast('Could not send: ' + error.message); return; }
+  ta.value = ''; if (!HUB.chatSub) hubOpenThread(HUB.chatCode); if (me.role !== 'dealer') hubInbox();
+});
+$('#chat-text').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('#chat-send').click(); });
+$('#chat-close').addEventListener('click', async () => {
+  const closing = $('#chat-close').textContent !== 'Reopen';
+  const { error } = await sb.rpc('chat_set_status', { p_dealer: HUB.chatCode, p_status: closing ? 'closed' : 'open' });
+  toast(error ? error.message : (closing ? 'Closed' : 'Reopened')); hubOpenThread(HUB.chatCode); hubInbox();
+});
+
+/* badge dealers with documents waiting, once data is loaded */
+setTimeout(async function hubBoot(){
+  if (!me.role) { setTimeout(hubBoot, 1500); return; }
+  if (me.role !== 'dealer') return;
+  try {
+    const [d, s] = await Promise.all([sb.from('sign_docs').select('id,audience').eq('active', true), sb.from('sign_records').select('doc_id,dealer_code')]);
+    const codes = me.stores && me.stores.length ? me.stores : [me.code]; let n = 0;
+    (d.data || []).forEach(doc => codes.forEach(c => { if ((!doc.audience || doc.audience.indexOf(c) >= 0) && !(s.data || []).find(x => x.doc_id === doc.id && x.dealer_code === c)) n++; }));
+    hubDocsBadge(n);
+  } catch(e){}
+}, 2500);
 </script>
 </body>
 </html>
