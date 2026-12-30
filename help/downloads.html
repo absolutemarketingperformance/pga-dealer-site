@@ -61,7 +61,7 @@ function render(){
   const want = new URLSearchParams(location.search).get('g');
   const out = document.getElementById('out');
   if (!M) return;
-  const files = M.files.filter(f => !f.error && (!q || (f.name + ' ' + f.path.join(' ') + ' ' + f.group).toLowerCase().includes(q)));
+  const files = M.files.filter(f => (!q || (f.name + ' ' + f.path.join(' ') + ' ' + f.group).toLowerCase().includes(q)));
   const groups = M.groups.filter(g => !want || g.drive_id === want);
   out.innerHTML = groups.map(g => {
     const fs = files.filter(f => f.group === g.name);
@@ -72,7 +72,8 @@ function render(){
       (keys.length ? keys.map((k, i) => '<details' + (q || keys.length < 4 || i === 0 ? ' open' : '') + '><summary>' + esc(k) + ' <span class="meta">' + bySub[k].length + '</span></summary><div class="files">' +
         bySub[k].map(f => { const img = /^image\/(png|jpe?g|gif|webp|svg)/.test(f.type);
           const ext = (f.name.split('.').pop() || '').toUpperCase().slice(0, 4);
-          return '<a class="f" href="' + url(f.key) + '" target="_blank" rel="noopener" download><div class="th">' + (img ? '<img loading="lazy" src="' + url(f.key) + '" alt="">' : '<span>' + esc(ext) + '</span>') + '</div><div class="fi"><b>' + esc(f.name) + '</b><small>' + size(f.size) + '</small></div></a>'; }).join('') +
+          const href = f.error ? 'https://drive.google.com/file/d/' + encodeURIComponent(f.drive_id) + '/view' : url(f.key);
+          return '<a class="f" href="' + href + '" target="_blank" rel="noopener"' + (f.error ? '' : ' download') + '><div class="th">' + (img && !f.error ? '<img loading="lazy" src="' + url(f.key) + '" alt="">' : '<span>' + esc(ext) + '</span>') + '</div><div class="fi"><b>' + esc(f.name) + '</b><small>' + size(f.size) + (f.error ? ' · opens in Google Drive' : '') + '</small></div></a>'; }).join('') +
         '</div></details>').join('') : '<div class="empty">' + (q ? 'No files match.' : 'No files yet.') + '</div>') + '</section>';
   }).join('') || '<div class="panel"><div class="empty">No files yet.</div></div>';
 }
