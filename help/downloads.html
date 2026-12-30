@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Downloads · PGA Dealer Help Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Supermolot";src:url(../fonts/supermolot.otf) format("opentype");font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#eaeef3;color:#1c3350;font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Supermolot","Space Grotesk",Inter,sans-serif;letter-spacing:-.01em;margin:0;color:#0d2231}
+header{background:linear-gradient(118deg,#0b3c5e 0%,#15689a 62%,#2f87bd 100%);color:#eef2f8}
+header .wrap{padding:26px 22px 28px}
+header h1{color:#fff;font-size:34px}
+header p{margin:8px 0 16px;color:#cfe2f1;max-width:62ch}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+#q{width:100%;max-width:520px;min-height:46px;border:1px solid #dde5ec;border-radius:9px;padding:10px 14px;font:inherit}
+main .wrap{padding-top:18px;padding-bottom:40px}
+.panel{background:#fff;border:1px solid #dde5ec;border-radius:14px;box-shadow:0 1px 2px rgba(15,30,56,.06),0 8px 24px rgba(15,30,56,.06);margin-bottom:18px;overflow:hidden}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #eef2f6}
+.phead h2{font-size:20px}
+.meta{color:#6b7a8c;font-size:13px}
+details{border-top:1px solid #eef2f6}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;padding:11px 18px;font-weight:600;color:#1c3350;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:#15689a;font-weight:700}
+details[open]>summary::after{content:"\2212"}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:4px 18px 16px}
+.f{display:flex;flex-direction:column;border:1px solid #dde5ec;border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;background:#fff}
+.f:hover{border-color:#15689a;box-shadow:0 4px 14px rgba(21,104,154,.12)}
+.th{aspect-ratio:4/3;background:#f5f8fb;display:grid;place-items:center;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:contain}
+.th span{font:600 13px "Supermolot","Space Grotesk",sans-serif;color:#15689a;border:1.5px solid #15689a;border-radius:6px;padding:4px 8px}
+.fi{padding:8px 10px 10px}
+.fi b{display:block;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.fi small{color:#6b7a8c}
+.empty{padding:18px;color:#6b7a8c}
+.embed header .wrap{padding-top:18px}
+</style>
+<script>try{if(window.top!==window.self)document.documentElement.classList.add('embed')}catch(e){}</script>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Downloads</h1>
+  <p>Warranty documents, marketing images, videos and PDFs from PGA, saved in the portal. Click any file to open or download it.</p>
+  <label for="q" class="meta" style="color:#cfe2f1;display:block;margin-bottom:6px">Search files</label>
+  <input id="q" type="search" placeholder="Search by name or folder">
+</div></header>
+<main><div class="wrap" id="out"><div class="panel"><div class="empty">Loading&hellip;</div></div></div></main>
+<script>
+const BASE = 'https://kyouqfockmziwvilbivb.supabase.co/storage/v1/object/public/help-downloads/';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]);
+const size = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : n > 1e3 ? Math.round(n / 1e3) + ' KB' : (n || 0) + ' B';
+const url = k => BASE + k.split('/').map(encodeURIComponent).join('/');
+let M = null;
+function render(){
+  const q = (document.getElementById('q').value || '').toLowerCase().trim();
+  const want = new URLSearchParams(location.search).get('g');
+  const out = document.getElementById('out');
+  if (!M) return;
+  const files = M.files.filter(f => !f.error && (!q || (f.name + ' ' + f.path.join(' ') + ' ' + f.group).toLowerCase().includes(q)));
+  const groups = M.groups.filter(g => !want || g.drive_id === want);
+  out.innerHTML = groups.map(g => {
+    const fs = files.filter(f => f.group === g.name);
+    const bySub = {};
+    fs.forEach(f => { const k = f.path.join(' / ') || 'Main folder'; (bySub[k] = bySub[k] || []).push(f); });
+    const keys = Object.keys(bySub).sort();
+    return '<section class="panel" id="g-' + esc(g.drive_id) + '"><div class="phead"><h2>' + esc(g.name) + '</h2><span class="meta">' + fs.length + ' file' + (fs.length === 1 ? '' : 's') + '</span></div>' +
+      (keys.length ? keys.map((k, i) => '<details' + (q || keys.length < 4 || i === 0 ? ' open' : '') + '><summary>' + esc(k) + ' <span class="meta">' + bySub[k].length + '</span></summary><div class="files">' +
+        bySub[k].map(f => { const img = /^image\/(png|jpe?g|gif|webp|svg)/.test(f.type);
+          const ext = (f.name.split('.').pop() || '').toUpperCase().slice(0, 4);
+          return '<a class="f" href="' + url(f.key) + '" target="_blank" rel="noopener" download><div class="th">' + (img ? '<img loading="lazy" src="' + url(f.key) + '" alt="">' : '<span>' + esc(ext) + '</span>') + '</div><div class="fi"><b>' + esc(f.name) + '</b><small>' + size(f.size) + '</small></div></a>'; }).join('') +
+        '</div></details>').join('') : '<div class="empty">' + (q ? 'No files match.' : 'No files yet.') + '</div>') + '</section>';
+  }).join('') || '<div class="panel"><div class="empty">No files yet.</div></div>';
+}
+fetch(BASE + 'manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(m => { M = m; render(); })
+  .catch(() => { document.getElementById('out').innerHTML = '<div class="panel"><div class="empty">Downloads are being saved. Check back shortly.</div></div>'; });
+document.getElementById('q').addEventListener('input', render);
+</script>
+</body>
+</html>

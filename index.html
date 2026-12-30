@@ -2100,8 +2100,8 @@ GROUPS.marketing.children.push(['programs', 'Marketing programs'], ['boost', 'Bo
 function fitFlyers(){ document.querySelectorAll('.flyer-frame').forEach(f => { const w = f.parentElement.clientWidth; if (w) f.style.transform = 'scale(' + (w / 816) + ')'; }); }
 window.addEventListener('resize', fitFlyers);
 document.addEventListener('click', e => { const b = e.target.closest('[data-flyerprint]'); if (!b) return; const w = window.open(b.dataset.flyerprint, '_blank'); if (w) w.addEventListener('load', () => setTimeout(() => w.print(), 600)); });
-GROUPS.help = { children: [['guides','How-to guides'], ['products','Product training'], ['directory','Support directory']] };
-var HELP_T = { guides:'How-to guides', products:'Product training', directory:'Support directory' };
+GROUPS.help = { children: [['guides','How-to guides'], ['products','Product training'], ['directory','Support directory'], ['downloads','Downloads']] };
+var HELP_T = { guides:'How-to guides', products:'Product training', directory:'Support directory', downloads:'Downloads' };
 async function hubFlags(){ try { const { data } = await sb.rpc('portal_flags'); HUB.flags = data || {}; } catch(e){ HUB.flags = {}; } }
 function hubWhen(t){ try { return new Date(t).toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }); } catch(e){ return ''; } }
 function hubDay(t){ try { return new Date(t + (String(t).length === 10 ? 'T12:00:00' : '')).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }); } catch(e){ return ''; } }
@@ -2111,7 +2111,7 @@ activateChild = function(g, c){
   _hubActivate(g, c);
   if (c === 'boost') renderBoosts();
   if (c === 'programs') setTimeout(fitFlyers, 0);
-  if (g === 'help') { const u = 'help/index.html#' + c; const f = $('#help-frame'); if (f.getAttribute('src') !== u) f.setAttribute('src', u); $('#help-open').href = u; $('#help-h').textContent = HELP_T[c]; }
+  if (g === 'help') { const u = c === 'downloads' ? 'help/downloads.html' : 'help/index.html#' + c; const f = $('#help-frame'); if (f.getAttribute('src') !== u) f.setAttribute('src', u); $('#help-open').href = u; $('#help-h').textContent = HELP_T[c]; }
 };
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
   if (t.dataset.t === 'docs') renderDocs();
