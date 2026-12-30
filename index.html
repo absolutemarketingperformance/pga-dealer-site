@@ -2326,7 +2326,7 @@ $('#chat-close').addEventListener('click', async () => {
 
 /* badge dealers with documents waiting, once data is loaded */
 setTimeout(async function hubBoot(){
-  if (!me.role) { setTimeout(hubBoot, 1500); return; }
+  if (!me.uid || !me.code) { setTimeout(hubBoot, 1500); return; }
   if (me.role !== 'dealer') return;
   try {
     const [d, s] = await Promise.all([sb.from('sign_docs').select('id,audience').eq('active', true), sb.from('sign_records').select('doc_id,dealer_code')]);
