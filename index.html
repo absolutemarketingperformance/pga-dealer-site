@@ -117,10 +117,11 @@
   .brow .btrack{flex:1;background:var(--paper);border-radius:3px;height:10px;overflow:hidden}
   .brow .bfill{height:100%;border-radius:3px;background:var(--accent);transition:width .55s cubic-bezier(.2,.7,.2,1)}
   .brow .bval{width:150px;text-align:right;color:var(--muted);flex-shrink:0;font-size:11.5px;font-variant-numeric:tabular-nums}
-  .lbcols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .lbcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+  .lbcol{min-width:0}
   .lbcol h5{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--ink2)}
   .lbrow{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--line2)}
-  .lbrow .nm{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lbrow .nm{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
   .lbrow .v{font-weight:600;color:var(--ink);flex-shrink:0}
   .trend{display:flex;align-items:flex-end;gap:8px;height:120px}
   .trend .tcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
@@ -1301,7 +1302,7 @@ async function renderDash(){
   (function(){ const mx=Math.max(1,...(st.by_brand||[]).map(b=>b.units)); let b=''; (st.by_brand||[]).forEach(x=>{ b+=dbar(x.brand,x.units/mx*100,N(x.units)+' &middot; avg '+x.avg_age+'d &middot; '+N(x.red)+' aged',BRANDCLR[x.brand]); }); h+=dcard('Inventory by brand',b,{k:'stock',t:'Inventory (all units)'}); })();
   (function(){ const mx=Math.max(1,...su.map(s=>s.months||0)); let b=''; su.forEach(x=>{ b+=dbar(x.brand,(x.months||0)/mx*100,(x.months!=null?x.months+' mo':'\u2014')+' &middot; '+N(x.stock)+' units',BRANDCLR[x.brand]); }); h+=dcard('Months of supply',b+'<div class="dnote">Units in stock divided by the last 90 days of sales.</div>'); })();
   (function(){ const bs=or.by_status||[]; const mx=Math.max(1,...bs.map(s=>s.n)); const clr=s=>/Backorder/i.test(s)?'#c2410c':(s==='Pending approval'?'#b45309':(s==='Invoiced'?'#2f8a4e':'var(--navy)')); let b=''; bs.forEach(x=>{ b+=dbar(x.status,x.n/mx*100,N(x.n),clr(x.status)); }); h+=dcard('Order pipeline ('+N(or.total)+')',b,{k:'orders',t:'Order pipeline'}); })();
-  (function(){ const top=lb.top||[],bot=lb.bottom||[]; const col=a=>a.map(d=>'<div class="lbrow"><span class="nm">'+repEsc(d.name)+'</span><span class="v">'+N(d.n)+'</span></div>').join('')||'<div class="lbrow"><span class="nm">\u2014</span></div>'; h+=dcard('Dealer leaderboard, last 90 days','<div class="lbcols"><div class="lbcol"><h5>Top sellers</h5>'+col(top)+'</div><div class="lbcol"><h5>Lowest with sales</h5>'+col(bot)+'</div></div>',{k:'sales',p:'last90',t:'Registrations (last 90 days)'}); })();
+  (function(){ const top=lb.top||[],bot=lb.bottom||[]; const col=a=>a.map(d=>'<div class="lbrow"><span class="nm" title="'+repEsc(d.name)+'">'+repEsc(d.name)+'</span><span class="v">'+N(d.n)+'</span></div>').join('')||'<div class="lbrow"><span class="nm">\u2014</span></div>'; h+=dcard('Dealer leaderboard, last 90 days','<div class="lbcols"><div class="lbcol"><h5>Top sellers</h5>'+col(top)+'</div><div class="lbcol"><h5>Lowest with sales</h5>'+col(bot)+'</div></div>',{k:'sales',p:'last90',t:'Registrations (last 90 days)'}); })();
   (function(){ const mx=Math.max(1,...av.map(a=>a.free)); let b=''; av.forEach(x=>{ b+=dbar(x.brand,x.free/mx*100,N(x.free)+' free',BRANDCLR[x.brand]); }); h+=dcard('Available to order by brand',b,{k:'availability',t:'Available to order'}); })();
   (function(){ const pct=en.dealers_total?Math.round((en.dealers_total-en.dormant_90)/en.dealers_total*100):0; h+=dcard('Network engagement','<div class="brow"><div class="blabel">Dealers selling</div><div class="btrack"><div class="bfill" style="width:'+pct+'%;background:var(--green)"></div></div><div class="bval">'+pct+'% of '+N(en.dealers_total)+'</div></div><div class="dnote">'+N(en.dormant_90)+' dealers had no registrations in the last 90 days. '+N(ad.active7)+' of '+N(ad.users)+' portal users were active this week.</div>',{k:'sales',p:'last90',t:'Registrations (last 90 days)'}); })();
   h+='<div class="dcard"><div class="dh"><h4>Online scoreboard</h4><a class="go" data-sb="1">View</a></div><div class="db"><div class="dnote">Every dealer ranked by online merchandising: coverage, units not listed, pricing. Worst first. Built from the saved MotoHunt feeds.</div></div></div>';
