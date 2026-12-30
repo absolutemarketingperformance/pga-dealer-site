@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piaggio Group Dealer Help Center</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a3d91">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" href="icon-192.png?v=2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PGA Help Center">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="claude:search" content="A dealer training and help center for Piaggio Group Americas dealers covering Aprilia, Moto Guzzi, Vespa and Piaggio. Dealers pick a topic from a dropdown, such as ECU unlocks, dealer transfers, MSO requests or DIT claims, and get step-by-step instructions, key notes, resource links and the right contacts. A second page is a searchable dealer support directory of corporate contacts by department, and a third is product training: a grid of every US model with photo, MSRP, versions and selling points.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--panel:light-dark(#f2f4f7,#161c25);--line:light-dark(#d9dee6,#2a3340);--ink:light-dark(#14181f,#e8ecf2);--mute:light-dark(#55606f,#9aa6b6);--blue:#0a3d91;--blue2:light-dark(#0a3d91,#7fa8ff);--red:#d9231d;--warn:light-dark(#fff4e5,#2a2012);--warnline:light-dark(#f0b45a,#8a6323)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0;text-transform:uppercase;letter-spacing:.01em}
+a{color:var(--blue2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.pdh .ph{position:relative}
+.pvb{position:absolute;top:12px;left:12px;z-index:2;display:flex;gap:8px}
+.s360{font-family:inherit;font-size:13px;font-weight:600;line-height:1;padding:8px 12px;border-radius:999px;border:1px solid #cfd6e4;background:#fff;color:#0b3a8f;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.s360[aria-pressed="true"],.sdash[aria-pressed="true"]{background:#0b3a8f;color:#fff;border-color:#0b3a8f}
+.sdash{font-family:inherit;font-size:13px;font-weight:600;line-height:1;padding:8px 12px;border-radius:999px;border:1px solid #cfd6e4;background:#fff;color:#0b3a8f;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sbar{position:absolute;left:0;right:0;bottom:10px;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;color:#4a5568}
+.sbar[hidden]{display:none}
+.sbar button{width:34px;height:34px;border-radius:50%;border:1px solid #cfd6e4;background:#fff;font-size:18px;line-height:1;cursor:pointer;color:#0b3a8f}
+.sbar .sdots{display:flex;gap:4px}.sbar .sdots i{width:6px;height:6px;border-radius:50%;background:#cfd6e4}.sbar .sdots i.on{background:#0b3a8f}
+.ph.spin{cursor:grab;touch-action:pan-y;user-select:none}.ph.spin:active{cursor:grabbing}
+.ph.spin img{-webkit-user-drag:none;pointer-events:none}
+.shint{background:rgba(255,255,255,.9);padding:3px 8px;border-radius:999px}
+.prb{margin-top:5px;background:#0b4a9e;color:#fff;border:0;border-radius:8px;padding:6px 10px;font:600 12px/1.1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}.prb:hover{background:#083a7c}
+.prf{display:grid;gap:12px;max-width:640px}.prt{width:100%;border-collapse:collapse;font-size:14px}.prt th,.prt td{text-align:left;padding:7px 8px;border-bottom:1px solid #e3e7ee;vertical-align:top}.prt th:last-child,.prt td:last-child{text-align:right;white-space:nowrap}.prt tfoot td{font-weight:700;border-bottom:0}
+.prf label{display:grid;gap:4px;font-weight:600;font-size:14px}.prf input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #c9d0db;border-radius:10px}.prf input.bad{border-color:#d42020;background:#fff5f5}
+.prerr{color:#c01818;font-weight:600;margin:0}.prbtns{display:flex;gap:10px;flex-wrap:wrap}.prsub{background:#0b4a9e;color:#fff;border:0;border-radius:10px;padding:11px 16px;font:600 15px inherit;font-family:inherit;cursor:pointer}.prback{background:#fff;border:1px solid #c9d0db;border-radius:10px;padding:11px 16px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.prnote{background:#eef6ee;border:1px solid #b9dcb9;border-radius:10px;padding:10px 12px;margin:0}.prnote button{background:none;border:0;padding:0;color:#0b4a9e;text-decoration:underline;font:inherit;cursor:pointer}
+</style>
+<style>
+.pdx2{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:10px}
+.pdx2 button{min-height:44px;padding:10px 18px;border-radius:10px;font-weight:600;font-size:15px;border:0;cursor:pointer;color:#fff;display:inline-flex;align-items:center;gap:8px}
+.pdx2 .acb{background:#111}
+.pdx2 .ssb{background:#1a7f37}
+.pdx2 .acb .n{background:#fff;color:#111;border-radius:99px;font-size:12px;padding:1px 7px}
+.tbi{position:absolute;right:10px;bottom:10px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);color:#14181f;border:1px solid #d9dee6;border-radius:12px;padding:5px 10px 5px 5px;font-size:12px;line-height:1.25;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);text-align:left}
+.tbi img{width:52px;height:52px;object-fit:contain;border-radius:8px;background:#fff}
+.tbi b{display:block;font-size:13px}
+.atray{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.95);border:1px solid #d9dee6;border-radius:12px;padding:5px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.atray img,.atray .ni{width:40px;height:40px;object-fit:contain;border-radius:6px;background:#fff}
+.atray .ni{display:grid;place-items:center;font-size:10px;color:#55606f;border:1px dashed #d9dee6}
+.atray .mo{font:700 13px "Inter Tight",sans-serif;color:#14181f;padding:0 6px}
+dialog#ad{border:0;border-radius:16px;padding:0;width:min(880px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--bg);color:var(--ink)}
+#adx{z-index:4}
+@media(max-width:600px){.tbi b{display:none}.tbi{padding:4px 8px 4px 4px;font-size:11px;right:8px;bottom:8px}.pdh .ph button.tbi img{width:36px!important;height:36px!important}.atray{left:8px;bottom:8px;padding:4px;gap:4px}.pdh .ph div.atray img,.atray .ni{width:30px!important;height:30px!important}.atray>:nth-child(n+4):not(.mo){display:none}}
+.pdh .ph .tbi img{position:static!important;inset:auto!important;width:52px!important;height:52px!important;max-width:none!important;object-fit:contain!important;transform:none!important;padding:0!important;margin:0!important}
+.pdh .ph .atray img{position:static!important;inset:auto!important;width:40px!important;height:40px!important;max-width:none!important;object-fit:contain!important;transform:none!important;padding:0!important;margin:0!important}
+.ph.spin .tbi,.ph.spin .atray{display:none}
+.atw{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;align-items:center;gap:10px}
+.atw .atray{position:static}
+.atot{display:flex;flex-direction:column;background:rgba(255,255,255,.95);border:1px solid #d9dee6;border-radius:12px;padding:6px 10px;color:#14181f;box-shadow:0 2px 8px rgba(0,0,0,.15);line-height:1.2}
+.atot small{font-size:11px;color:#55606f}
+.atot b{font:700 16px "Inter Tight",sans-serif;color:#b3261e}
+.ac .pr{font-size:13px}
+.ac .pr b{font-weight:700}
+.ph.spin .atw{display:none}
+.pdh .ph:has(.atw) .tbi{bottom:82px}
+@media(max-width:600px){.pdh .ph:has(.atw) .tbi{bottom:58px}}
+@media(max-width:600px){.atw{left:8px;bottom:8px;gap:6px}.atot{padding:4px 7px}.atot b{font-size:13px}.atot small{font-size:10px}}
+.tsec{border:2px solid #111;background:light-dark(#fffbea,#2a2410);border-radius:14px;padding:12px 14px 4px;margin-bottom:18px}
+.tsec h3{color:var(--ink)!important;margin-top:0!important}
+.tnote{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.tsec .tset{margin-bottom:10px}
+dialog#pd,dialog#ad{overflow:hidden}
+dialog#pd>.pdw,dialog#ad>.pdw{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+dialog#pd>.x,dialog#ad>.x{position:absolute;top:10px;right:10px;float:none;margin:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.adh h2{margin-right:52px}
+.cch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.cch button{min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
+.csel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.csel select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 42px 6px 12px;font-size:15px;background-color:var(--bg);color:var(--ink);-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2355606f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;cursor:pointer}
+.cdl{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:14px;color:var(--mute)}
+.ctw{overflow-x:auto}
+.ctb{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
+.ctb th,.ctb td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctb tbody th{color:var(--mute);font-weight:600;width:22%}
+.ctb thead th{font:700 15px "Inter Tight",sans-serif}
+.cim{border-radius:10px;height:84px;display:grid;place-items:center;margin-bottom:6px;overflow:hidden}
+.cim img{max-width:100%;max-height:84px;object-fit:contain}
+@media(max-width:600px){.csel{grid-template-columns:1fr}.ctb{min-width:0;font-size:12.5px}.ctb th,.ctb td{padding:7px 5px}.ctb thead th{font-size:13px}.cim{height:56px}.cim img{max-height:56px}}
+@media print{body.prs dialog#ad,body.prs dialog#ad>.pdw{overflow:visible;max-height:none}}
+dialog#ad::backdrop{background:rgba(5,15,35,.6)}
+.adh{position:sticky;top:0;z-index:3;background:var(--bg);padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.adh h2{margin:0 40px 4px 0;font:700 22px "Inter Tight",sans-serif}
+.adh p{margin:0;color:var(--mute);font-size:14px}
+.adh input{margin-top:10px;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.adb{padding:16px 20px 22px}
+.adb h3{font-size:15px;color:var(--mute);margin:6px 0 10px}
+.agr{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.ac{background:var(--panel);border:2px solid transparent;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.ac.on{border-color:#111}
+.ac .im{background:#fff;border-radius:8px;height:110px;display:grid;place-items:center;overflow:hidden}
+.ac .im img{max-width:100%;max-height:110px;object-fit:contain}
+.ac .im span{color:#55606f;font-size:12px}
+.ac code{font:700 13px ui-monospace,Menlo,monospace}
+.ac .ds{font-size:13px;line-height:1.35;flex:1}
+.ac button{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+.ac.on button{background:#111;color:#fff;border-color:#111}
+.tset{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:18px}
+.tset .ac .ro{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.anote{background:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.sst{width:100%;border-collapse:collapse;font-size:15px}
+.sst th,.sst td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.sst th{width:38%;color:var(--mute);font-weight:600}
+.ssa{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.ssa button{min-height:44px;padding:10px 18px;border-radius:10px;font-weight:600;font-size:15px;border:0;background:#1a7f37;color:#fff;cursor:pointer}
+.ob{display:flex;flex-direction:column;gap:8px}
+.ob details{background:var(--panel);border-radius:10px;padding:10px 14px}
+.ob summary{cursor:pointer;font-weight:600;min-height:28px}
+.ob details p{margin:8px 0 2px;line-height:1.45}
+@media print{body.prs>*:not(#ad){display:none!important}body.prs dialog#ad{position:static;width:auto;max-height:none;box-shadow:none}body.prs .adh input,body.prs .ssa,body.prs #adx{display:none}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand{font:700 18px "Inter Tight",sans-serif;letter-spacing:.01em}
+.brand span{color:#ffb3b0;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.12);padding:4px;border-radius:999px}
+nav a{color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:#fff;color:var(--blue)}
+.hero{padding:30px 20px 36px}
+.hero h1{font-size:clamp(30px,5vw,48px);max-width:18ch}
+.hero p{margin:10px 0 22px;max-width:60ch;color:#d6e2ff;font-size:17px}
+.pick{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pick label{font-weight:600;font-size:15px;width:100%}
+.pick select{flex:1 1 320px;max-width:620px;min-height:54px;font-size:17px;padding:10px 44px 10px 16px;border-radius:10px;border:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%230a3d91' stroke-width='2.2' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center;color:#14181f;appearance:none;font-weight:500}
+.brands{font-size:13px;color:#b9cbf5;margin-top:14px}
+</style>
+<header>
+  <div class="wrap bar">
+    <div class="brand">Piaggio Group Americas <span>· Dealer Help Center</span></div>
+    <nav aria-label="Pages">
+      <a href="#guides" id="navGuides">How-to guides</a>
+      <a href="#directory" id="navDir">Support directory</a>
+      <a href="#products" id="navProd">Product training</a>
+    </nav>
+  </div>
+  <div class="wrap hero" id="heroGuides">
+    <h1>What do you need help with today?</h1>
+    <p>Pick a topic and get the steps, the links and the right person to call. Built from the Piaggio Group Dealer FAQ.</p>
+    <div class="pick">
+      <label for="topic">Choose a topic</label>
+      <select id="topic"><option value="">Select a topic…</option></select>
+    </div>
+    <div class="brands">Aprilia · Moto Guzzi · Vespa · Piaggio</div>
+  </div>
+  <div class="wrap hero" id="heroDir" hidden>
+    <h1>Dealer support directory</h1>
+    <p>Every corporate contact by department. Search by name, role or what you need, like “warranty”, “MSO” or “hangtags”.</p>
+    <div class="pick">
+      <label for="q">Search the directory</label>
+      <select id="dept" aria-label="Department" style="flex:0 1 260px"><option value="">All departments</option></select>
+      <input id="q" type="search" placeholder="Search name, role or task" style="flex:1 1 280px;max-width:520px;min-height:54px;font-size:17px;padding:10px 16px;border-radius:10px;border:0;color:#14181f;background:#fff">
+    </div>
+  </div>
+  <div class="wrap hero" id="heroProd" hidden>
+    <h1>Product training</h1>
+    <p>Every current US model across the four brands, with price, versions and the points that sell it. Tap a model for the full quick-facts sheet.</p>
+    <div class="pick">
+      <div class="chips" id="brandChips" role="group" aria-label="Brand"></div>
+      <input id="pq" type="search" placeholder="Search model, type or feature" style="flex:1 1 260px;max-width:420px;min-height:48px;font-size:16px;padding:10px 16px;border-radius:10px;border:0;color:#14181f;background:#fff">
+      
+    </div>
+  </div>
+</header>
+
+<style>
+main.wrap{padding-top:32px;padding-bottom:56px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.tile:hover{border-color:var(--blue2)}
+.tile b{font:600 17px "Inter Tight",sans-serif;text-transform:uppercase}
+.tile span{color:var(--mute);font-size:14px;line-height:1.4}
+.tile:focus-visible{outline:3px solid var(--red)}
+.intro h2{font-size:26px;margin-bottom:16px}
+.guide{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.guide{grid-template-columns:minmax(0,1fr)}}
+.guide h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+.lede{font-size:18px;color:var(--mute);margin:0 0 24px;max-width:62ch}
+.q{font-weight:600;font-size:17px;margin:28px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0;padding-top:0;margin-top:0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0 0 12px}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 48px;max-width:68ch}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font:700 15px/32px "Inter Tight",sans-serif;text-align:center}
+ul.pts{margin:0 0 12px;padding-left:20px;max-width:68ch}ul.pts li{margin-bottom:8px}
+.note{background:var(--warn);border:1px solid var(--warnline);border-radius:10px;padding:12px 16px;margin:12px 0;max-width:68ch}
+.note b{display:block;margin-bottom:2px}
+.side h3{font-size:15px;color:var(--mute);margin:0 0 10px;font-weight:600}
+.side section{margin-bottom:28px}
+.res{display:flex;flex-direction:column;gap:8px}
+.res a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;min-height:48px}
+.res a:hover{background:var(--red)}
+.res a::after{content:"↗";font-weight:400}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
+.card b{display:block;font-size:16px}
+.card .t{color:var(--mute);font-size:14px;margin-bottom:6px;line-height:1.35}
+.card a{display:block;font-size:15px;overflow-wrap:anywhere;padding:2px 0}
+.card .only{font-size:13px;color:var(--red);font-weight:600}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
+.rsm{background:var(--panel);border-radius:12px;padding:16px;font-size:15px}
+.rsm a{font-weight:600}
+.back{all:unset;cursor:pointer;color:var(--blue2);font-weight:600;font-size:15px;margin-bottom:16px;display:inline-block;min-height:44px;line-height:44px}
+</style>
+<main class="wrap">
+  <div id="pgGuides">
+    <div id="home" class="intro">
+      <h2>All topics</h2>
+      <div class="tiles" id="tiles"></div>
+    </div>
+    <div id="detail" hidden></div>
+  </div>
+
+<style>
+.dgroup{margin-bottom:34px}
+.dgroup h2{font-size:24px;margin-bottom:14px;padding-bottom:8px;border-bottom:3px solid var(--blue2);display:inline-block}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.dgrid .card{margin:0;background:var(--panel)}
+.empty{color:var(--mute);font-size:17px}
+.inbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-bottom:36px}
+.inbox .card{border:2px solid var(--blue2)}
+</style>
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.chips button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+.pcount{color:var(--mute);font-size:15px;margin:0 0 16px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pb{padding:10px 12px 12px}.pb h3{font-size:17px}.pr{flex-direction:column;gap:2px}.pr b{font-size:17px}}
+.pc{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.pc:hover{border-color:var(--blue2)}
+.pc:focus-visible{outline:3px solid var(--red)}
+.ph{aspect-ratio:3/2;display:flex;align-items:center;justify-content:center}
+.ph img{width:100%;height:100%;object-fit:contain}
+.pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px}
+.br{font-size:13px;font-weight:700}
+.pb h3{font-size:22px;margin:2px 0}
+.pb .ct{color:var(--mute);font-size:14px}
+.pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:14px;color:var(--mute)}
+.pr b{font:700 20px "Inter Tight",sans-serif;color:var(--ink)}
+.b-Aprilia{color:#d4001a}.b-Moto{color:light-dark(#8a1c1c,#ff8a80)}.b-Vespa{color:light-dark(#1f7a8c,#7fd3e3)}.b-Piaggio{color:var(--blue2)}
+dialog#pd{border:0;border-radius:16px;padding:0;width:min(920px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--bg);color:var(--ink)}
+dialog#pd::backdrop{background:rgba(5,15,35,.6)}
+.pdh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+@media(max-width:720px){.pdh{grid-template-columns:minmax(0,1fr)}}
+.pdh .ph{aspect-ratio:auto;min-height:240px}
+.pdi{padding:22px 24px}
+.pdi h2{font-size:clamp(28px,4vw,38px);margin:4px 0 6px}
+.pdi .tg{font-style:italic;color:var(--mute);margin:0 0 12px}
+.from{font:700 28px "Inter Tight",sans-serif}
+.from small{font:500 14px Inter,sans-serif;color:var(--mute)}
+.pdb{padding:0 24px 24px}
+.pdb h3{font-size:15px;color:var(--mute);margin:20px 0 8px}
+.who{background:var(--panel);border-radius:10px;padding:12px 16px;margin:0}
+table.vt{width:100%;border-collapse:collapse;font-size:15px}
+.vt th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line);padding:6px 8px}
+.vt td{border-bottom:1px solid var(--line);padding:8px}
+.vt td:nth-child(2){white-space:nowrap;font-weight:600}
+.pda{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.pda a,.pda button{min-height:44px;padding:10px 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.pda a{background:var(--blue);color:#fff}
+.pda a.pl{background:var(--red)}
+.hpv{font:700 15px "Inter Tight",sans-serif;color:var(--ink);margin:2px 0}
+.disc.new{background:#0d7a4f}.disc{display:inline-block;align-self:flex-start;background:#5a6270;color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin:2px 0}
+.cd{display:flex;align-items:center;gap:4px;margin:6px 0 2px;flex-wrap:wrap}.cd i,.sx i,.cc i{display:inline-block;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}.cd i{width:12px;height:12px}.cd em{font-style:normal;font-size:12px;color:var(--mute);margin-left:2px}
+.swb{margin:12px 0 4px}.swn{margin:0 0 8px;font-size:14px;color:var(--mute)}.swn b{color:var(--ink,#111)}.sw{display:flex;gap:8px;flex-wrap:wrap}.sx{border:0;background:none;padding:3px;border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px transparent;transition:box-shadow .15s}.sx i{width:28px;height:28px;display:block}.sx:hover{box-shadow:0 0 0 1px #bbb}.sx.on{box-shadow:0 0 0 2px #111}
+.ccs{line-height:1.9}.cc{display:inline-flex;align-items:center;gap:6px;border:1px solid #e3e3e3;background:#fff;border-radius:99px;padding:2px 10px 2px 4px;margin:2px 4px 2px 0;font:inherit;font-size:13px;cursor:pointer}.cc i{width:14px;height:14px}.cc.on{border-color:#111;font-weight:600}.vt tr.has td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.pdh .ph{transition:box-shadow .2s}
+.vd{color:var(--red);font-weight:600;font-size:13px}
+.qf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0}.qf div{background:var(--panel);border-radius:10px;padding:10px 14px}.qf dt{font-size:13px;color:var(--mute)}.qf dd{margin:0;font:700 17px "Inter Tight",sans-serif}
+.hpm{font:700 22px "Inter Tight",sans-serif;margin:0 0 10px}
+.pda button{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.fine{font-size:13px;color:var(--mute);margin-top:14px}
+.x{position:sticky;top:0;float:right;margin:10px 10px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+</style>
+  <div id="pgProducts" hidden>
+    <p class="pcount" id="pcount"></p>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="fine">MSRP and colors follow the MY27 US lineup; some products may not appear here. Scooter top speeds are approximate. MSRP excludes options, tax, title, registration, freight, handling, dealer fees and tariffs; final price set by dealer. Some images may show European-spec models.</p>
+  </div>
+  <dialog id="pd" aria-labelledby="pdTitle"></dialog>
+  <dialog id="ad" aria-labelledby="adTitle"></dialog>
+
+  <div id="pgDirectory" hidden>
+    <h2 style="font-size:24px;margin-bottom:14px">Shared inboxes</h2>
+    <div class="inbox" id="inbox"></div>
+    <div id="dlist"></div>
+  </div>
+</main>
+
+<style>
+footer{background:var(--blue);color:#d6e2ff;padding:22px 0;font-size:14px}
+footer b{color:#fff}
+@media(max-width:640px){header nav,body nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:16px;width:100%;box-sizing:border-box}header nav a,body nav a{justify-content:center;text-align:center;padding:8px 6px;font-size:13px;line-height:1.15;border-radius:12px;min-height:44px}}
+.cc{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line,#e3e3e3);background:#fff;border-radius:99px;padding:4px 12px 4px 5px;margin:3px 6px 3px 0;font:inherit;font-size:13px;line-height:1.2;cursor:pointer;text-align:left;vertical-align:middle}
+.cc i{flex:none;width:18px!important;height:18px!important}
+.ccs{line-height:normal}
+.pdx2 .atw{position:static;margin:2px 0;flex-basis:100%;width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.pdx2 .atw .atray,.pdx2 .atw .atot{box-shadow:none}
+@media(max-width:600px){.cc{padding:0;width:32px;height:32px;justify-content:center;margin:3px 4px 3px 0}.cc .cn{display:none}.cc i{width:24px!important;height:24px!important}.cc.on{box-shadow:0 0 0 2px #111}
+.pdx2 .atw{flex-direction:column;align-items:stretch}.pdx2 .atw .atray{align-self:flex-start}.pdx2 .atw .atot{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 12px}.pdx2 .atw .atot small:first-child{grid-column:1}.pdx2 .atw .atot b{grid-column:1;font-size:18px}.pdx2 .atw .atot .prb{grid-column:2;grid-row:1/span 3;margin:0;padding:10px 14px;font-size:14px}}
+@media(max-width:370px){.pdx2 .atw .atot{grid-template-columns:1fr}.pdx2 .atw .atot .prb{grid-column:1;grid-row:auto;margin-top:8px;width:100%}}
+.a2hs{display:block;width:max-content;margin-top:28px;font-size:12px;color:#b9cbf5;opacity:.55;text-decoration:none}.a2hs:hover{opacity:1;text-decoration:underline}
+.a2s ol{margin:6px 0 14px;padding-left:20px;line-height:1.6}.a2s h3{margin:14px 0 4px}
+</style>
+<footer><div class="wrap"><b>Question not answered here?</b> Contact your Regional Sales Manager first.<a href="#" id="a2hs" class="a2hs">Add to home screen</a></div></footer>
+
+<script>const CIMG={"bv__25th Anniversary": "img/bv__25th_Anniversary.jpg", "bv__Grigio Mercurio": "img/bv__Grigio_Mercurio.jpg", "bv__Nero Meteora": "img/bv__Nero_Meteora.jpg", "bv__Verde Jungle": "img/bv__Verde_Jungle.jpg", "bv__Blu Zaffiro": "img/bv__Blu_Zaffiro.jpg", "gts__Beige Avvolgente": "img/gts__Beige_Avvolgente.jpg", "gts__Bianco Innocente": "img/gts__Bianco_Innocente.jpg", "gts__Blu Eclettico": "img/gts__Blu_Eclettico.jpg", "gts__Blu Energico": "img/gts__Blu_Energico.jpg", "gts__Blu Energico Matt": "img/gts__Blu_Energico_Matt.jpg", "gts__Edizione Ottantesimo": "img/gts__Edizione_Ottantesimo.jpg", "gts__Grigio Ottimista Matt": "img/gts__Grigio_Ottimista_Matt.jpg", "gts__Grigio Travolgente Matt": "img/gts__Grigio_Travolgente_Matt.jpg", "gts__Nero Convinto": "img/gts__Nero_Convinto.jpg", "gts__Nero Convinto Matt": "img/gts__Nero_Convinto_Matt.jpg", "gts__Rosso Coraggioso": "img/gts__Rosso_Coraggioso.jpg", "gts__Verde Amabile": "img/gts__Verde_Amabile.jpg", "gts__Verde Ribelle": "img/gts__Verde_Ribelle.jpg", "gts__Verde 80th": "img/gts__Verde_80th.jpg", "primavera__Verde 80th": "img/primavera__Verde_80th.jpg", "rs660pi__Phillip Island Tribute livery": "img/rs660pi.jpg?v=2", "gtv__Beige Avvolgente Matt": "img/gtv__Beige_Avvolgente_Matt.jpg", "gtv__Verde Ribelle Matt": "img/gtv__Verde_Ribelle_Matt.jpg", "gtv__Officina 8": "img/gtv__Officina_8.jpg", "liberty__Bianco Luna": "img/liberty__Bianco_Luna.jpg", "liberty__Blu Ardesia": "img/liberty__Blu_Ardesia.jpg", "liberty__Grigio Materia": "img/liberty__Grigio_Materia.jpg", "liberty__Nero Abisso": "img/liberty__Nero_Abisso.jpg", "liberty__Nero Meteora": "img/liberty__Nero_Meteora.jpg", "mp3__Blu Oxygen Matt": "img/mp3__Blu_Oxygen_Matt.jpg", "mp3__Grigio Titanio Matt": "img/mp3__Grigio_Titanio_Matt.jpg", "mp3__Nero Meteora": "img/mp3__Nero_Meteora.jpg", "primavera__(RED)": "img/primavera__RED.jpg", "primavera__Beige Avvolgente": "img/primavera__Beige_Avvolgente.jpg", "primavera__Bianco Innocente": "img/primavera__Bianco_Innocente.jpg", "primavera__Blu Energico Glossy": "img/primavera__Blu_Energico_Glossy.jpg", "primavera__Giallo Disinvolto": "img/primavera__Giallo_Disinvolto.jpg", "primavera__Nero Convinto": "img/primavera__Nero_Convinto.jpg", "primavera__Officina 8": "img/primavera__Officina_8.jpg", "primavera__Verde Amabile": "img/primavera__Verde_Amabile.jpg", "rs457__Arsenic Yellow": "img/rs457__Arsenic_Yellow.jpg", "rs457__Coral Snake Blue": "img/rs457__Coral_Snake_Blue.jpg", "rs457__Replica": "img/rs457__Replica.jpg", "rs660__Blue Marlin": "img/rs660__Blue_Marlin.jpg", "rs660__Venom Yellow": "img/rs660__Venom_Yellow.jpg", "rs660f__Shakedown Yellow": "img/rs660f__Shakedown_Yellow.jpg", "rsv4__Poison Yellow": "img/rsv4__Poison_Yellow.jpg", "rsv4__Stingray Blue": "img/rsv4__Stingray_Blue.jpg", "rsv4f__Shakedown Indigo": "img/rsv4f__Shakedown_Indigo.jpg", "sprint__Bianco Innocente": "img/sprint__Bianco_Innocente.jpg", "sprint__Blu Eclettico": "img/sprint__Blu_Eclettico.jpg", "sprint__Nero Convinto": "img/sprint__Nero_Convinto.jpg", "sprint__Rosso Coraggioso": "img/sprint__Rosso_Coraggioso.jpg", "sprint__Verde Ribelle": "img/sprint__Verde_Ribelle.jpg", "srgt__Dusty Grey": "img/srgt__Dusty_Grey.jpg", "srgt__Rally Replica": "img/srgt__Rally_Replica.jpg", "srgt__Rugged Black": "img/srgt__Rugged_Black.jpg", "stelvio__105th Anniversary": "img/stelvio__105th_Anniversary.jpg", "stelvio__Duecento Tributo": "img/stelvio__Duecento_Tributo.jpg", "stelvio__Grigio Climbing": "img/stelvio__Grigio_Climbing.jpg", "stelvio__Verde Hiking": "img/stelvio__Verde_Hiking.jpg", "trip__Black Metropolis": "img/trip__Black_Metropolis.jpg", "trip__Green Groove": "img/trip__Green_Groove.jpg", "trip__Red Beat": "img/trip__Red_Beat.jpg", "tuareg__Hailstorm White": "img/tuareg__Hailstorm_White.jpg", "tuareg__Rally": "img/tuareg__Rally.jpg", "tuareg__Tornado Green": "img/tuareg__Tornado_Green.jpg", "tuono457__Mantis Purple": "img/tuono457__Mantis_Purple.jpg", "tuono457__Piranha Red": "img/tuono457__Piranha_Red.jpg", "tuono457__Puma Grey": "img/tuono457__Puma_Grey.jpg", "tuono660__Shakedown Yellow": "img/tuono660__Shakedown_Yellow.jpg", "tuonov4__Scorpion Yellow": "img/tuonov4__Scorpion_Yellow.jpg", "tuonov4__Shark Grey": "img/tuonov4__Shark_Grey.jpg", "tuonov4f__Shakedown Indigo": "img/tuonov4f__Shakedown_Indigo.jpg", "v100__105th Anniversary": "img/v100__105th_Anniversary.jpg", "v100__Blu Oceano": "img/v100__Blu_Oceano.jpg", "v100__Grigio Titanio": "img/v100__Grigio_Titanio.jpg", "v100s__Rosso Lava": "img/v100s__Rosso_Lava.jpg", "v100s__Verde Ghiaccio": "img/v100s__Verde_Ghiaccio.jpg", "v7__105th Anniversary": "img/v7__105th_Anniversary.jpg", "v7__Bianco 1969": "img/v7__Bianco_1969.jpg", "v7__Blu Profondo": "img/v7__Blu_Profondo.jpg", "v7__Nero Ruvido": "img/v7__Nero_Ruvido.jpg", "v7__Nero Smeraldo": "img/v7__Nero_Smeraldo.jpg", "v7__Sabbia Camo": "img/v7__Sabbia_Camo.jpg", "v7sport__Grigio Lario": "img/v7sport__Grigio_Lario.jpg", "v7sport__Verde Legnano": "img/v7sport__Verde_Legnano.jpg?v=2", "v7sport__Rosso Manzo": "img/v7sport__Rosso_Manzo.jpg", "v85__105th Anniversary": "img/v85__105th_Anniversary.jpg", "v85__Verde Legnano": "img/v85__Verde_Legnano.jpg", "v85travel__Blu Zefiro": "img/v85travel__Blu_Zefiro.jpg", "v85tt__Giallo Wadi": "img/v85tt__Giallo_Wadi.jpg", "v85tt__Grigio Yanar Dag": "img/v85tt__Grigio_Yanar_Dag.jpg"};</script><script>const IMG={"v85tt": {"src": "img/v85tt__Grigio_Yanar_Dag.jpg", "bg": "#ffffff"}, "rs660f": {"src": "img/rs660f__Shakedown_Yellow.jpg", "bg": "#ffffff"}, "v85travel": {"src": "img/v85travel__Blu_Zefiro.jpg", "bg": "#ffffff"}, "rs660": {"src": "img/rs660__Blue_Marlin.jpg", "bg": "#ffffff"}, "tuareg": {"src": "img/tuareg__Hailstorm_White.jpg", "bg": "#ffffff"}, "v100s": {"src": "img/v100s__Verde_Ghiaccio.jpg", "bg": "#ffffff"}, "sprint": {"src": "img/sprint__Verde_Ribelle.jpg", "bg": "#ffffff"}, "rsv4": {"src": "img/rsv4__Stingray_Blue.jpg", "bg": "#ffffff"}, "primavera": {"src": "img/primavera__Giallo_Disinvolto.jpg", "bg": "#ffffff"}, "gtv": {"src": "img/gtv__Verde_Ribelle_Matt.jpg", "bg": "#ffffff"}, "mp3": {"src": "img/mp3__Blu_Oxygen_Matt.jpg", "bg": "#ffffff"}, "bv": {"src": "img/bv__Grigio_Mercurio.jpg", "bg": "#ffffff"}, "srgt": {"src": "img/srgt__Dusty_Grey.jpg", "bg": "#ffffff"}, "tuonov4f": {"src": "img/tuonov4f__Shakedown_Indigo.jpg", "bg": "#ffffff"}, "tuonov4": {"src": "img/tuonov4__Scorpion_Yellow.jpg", "bg": "#ffffff"}, "rs457": {"src": "img/rs457__Replica.jpg", "bg": "#ffffff"}, "stelvio": {"src": "img/stelvio__Grigio_Climbing.jpg", "bg": "#ffffff"}, "tuono660": {"src": "img/tuono660__Shakedown_Yellow.jpg", "bg": "#ffffff"}, "v7sport": {"src": "img/v7sport__Grigio_Lario.jpg", "bg": "#ffffff"}, "gts": {"src": "img/gts__Beige_Avvolgente.jpg", "bg": "#ffffff"}, "liberty": {"src": "img/liberty__Bianco_Luna.jpg", "bg": "#ffffff"}, "tuono457": {"src": "img/tuono457__Mantis_Purple.jpg", "bg": "#ffffff"}, "v85": {"src": "img/v85__Verde_Legnano.jpg", "bg": "#ffffff"}, "rsv4f": {"src": "img/rsv4f__Shakedown_Indigo.jpg", "bg": "#ffffff"}, "p1": {"src": "img/p1.jpg", "bg": "#ffffff"}, "v100": {"src": "img/v100__Blu_Oceano.jpg", "bg": "#ffffff"}, "v7": {"src": "img/v7__105th_Anniversary.jpg", "bg": "#ffffff"}, "trip": {"src": "img/trip__Red_Beat.jpg", "bg": "#ffffff"}, "rs660pi": {"src": "img/rs660pi.jpg?v=2", "bg": "#ffffff"}};
+const DASH={"stelvio": "img/dash/stelvio.jpg", "bv": "img/dash/bv.jpg", "liberty": "img/dash/liberty.jpg", "primavera": "img/dash/primavera.jpg", "rs457": "img/dash/rs457.jpg", "sprint": "img/dash/sprint.jpg", "srgt": "img/dash/srgt.jpg", "tuareg": "img/dash/tuareg.jpg", "tuono457": "img/dash/tuono457.jpg", "v100": "img/dash/v100.jpg", "v100s": "img/dash/v100s.jpg"};
+const ACC={"rs457":[["2S002298","RACING BRAKE PADS",1],["CM343001","PASSENGER SEAT COVER",1],["2S002193","BIDIRECTIONAL QUICK SHIFTER",1],["2S002180","ADJUSTABLE FRONT BRAKE LEVER",1],["2S002181","ADJUSTABLE CLUTCH LEVER",1],["2S002182","REAR BRAKE LEVER",1],["2S002183","GEAR LEVER",1],["2S001550","BRAKE LEVER PROTECTION",1],["2S002184","RIDER FOOTPEGS",1],["2S002321","SPORTY CHAIN DRIVE",1],["2S002320","ALUMINUM PLATE HOLDER",1],["2S002273","FRONT AXLE PROTECTOR",1],["2S002202","TPMS RS 457",1],["SKIT2S0021904","HIGH WINDSCREEN \u2013 DOT APPROVAL",1],["2S002185","THERMOFORMED SIDE CASES",1],["SKIT2S002186","SIDE CASES RACK",1],["2S002187","TANK BAG",1],["2S002360","TANK BAG BRACKET",1],["2S001555","TAIL BAG",1],["2S002198","LOWER RIDER COMFORT SEAT",1],["2S002199","STANDARD COMFORT SEAT",1],["SKIT2S002200","PASSENGER COMFORT HANDLE",1],["2S002196","OUTDOOR BIKE COVER",1],["2S002547","INDOOR BIKE COVER",1],["1D001770","ELECTRONIC ANTI-THEFT \u2013 DOT APPROVAL",1],["2S002527","ELECTRONIC ANTI-THEFT AINSTALLATION KIT",1],["2S002027","USB SOCKET",1],["CM335200A","MIA DEVICE (PMP3.0)",1],["2S002191","MIA DEVICE ASSEMBLY SYSTEM",1],["2S002204","WHEEL STICKERS",1],["2S002194","SIDE TANK PROTECTION STICKERS",1],["2S002203","CENTRAL TANK PROTECTION STICKERS",1]],"tuono457":[["2S002187","TANK BAG",1],["2S002360","TANK BAG BRACKET",1],["2S002185","THERMOFORMED SIDE CASES",1],["SKIT2S002186","SIDE CASES RACK",1],["2S001555","TAIL BAG",1],["2S002459","COMFORT SEAT - LOW",1],["SKIT2S002463","PASSENGER GRAB HANDLE",1],["2S002320","ALUMINIUM LICENSE PLATE HOLDER",1],["1D001770","ELECTRONIC ANTI-THEFT \u2013 DOT APPROVAL",1],["2S002527","ELECTRONIC ANTI-THEFT AINSTALLATION KIT",1],["CM335200A","MIA DEVICE (PMP3.0)",1],["2S002191","MIA DEVICE ASSEMBLY SYSTEM",1],["2S002202","TPMS",1],["2S002027","USB SOCKET",1],["2S002204","WHEEL STICKERS",1],["2S002461","SIDE TANK PROTECTIONS",1],["2S002534","CENTRAL TANK PROTECTION",1],["2S002531","TUONO 457 MIRRORS",1],["CM343001","PASSENGER SEAT COVER",1],["2S002180","ADJUSTABLE FRONT BRAKE LEVER CNC MACHINED",1],["2S002181","ADJUSTABLE CLUTCH LEVER CNC MACHINED",1],["2S002424","BRAKE PEDAL CNC MACHINED",1],["2S002183","GEAR PEDAL CNC MACHINED",1],["2S002184","FOOTPEG CNC MACHINED",1],["2S002321","SPORTY CHAIN DRIVE",1],["2S002193","UP/DOWN QUICKSHIFTER",1],["2S002273","FRONT AXLE PROTECTOR",1],["2S002298","RACING BRAKE PADS STREET LEGAL",1],["2S002548","INDOOR COVER",1],["2S002196","VEHICLE COVER INDOOR USE",1],["2S002492","BRAKE LEVER PROTECTION",1],["2S001844","BRAKE LEVER PROTECTION",1]],"rs660":[["2S001639","WHEEL RIMS STICKERS",1],["2S001638","FRONT TANK PROTECTION",1],["2S001632","SIDE TANK PROTECTIONS",1],["2S000077","BRAKE OIL TANK COVER KIT",1],["2S002468","ADJUSTABLE CLUTCH KIT",1],["2S002467","BRAKE LEVER (RIGHT SIDE) - ALUMINIUM - RACING USE",1],["2S001844","BRAKE LEVER PROTECTION",1],["2S002390","BRAKE PEDAL CNC MACHINED",1],["2S002391","GEAR PEDAL CNC MACHINED",1],["2S002425","FOOTPEG CNC MACHINED",1],["2S002475","MULTIMEDIA PLATFORM",1],["2S002476","INSTALLING KIT APRILIA MIA",1],["2S002389","GPS Sensor",1],["2S002388","GPS Sensor Installation Kit",1],["2S001630","USB SOCKET",1],["2S001684","CARBON FRONT MUDGUARD",1],["2S001552","LICENCE PLATE HOLDER - CARBON",1],["CM347501","PASSENGER SEAT COVER",1],["2S002256","CARBON BELLY PAN",1],["2S001840","RIDER SEAT FASTENER",1],["2S001579","REAR SHOCK ABSORBER OHLINS",1],["2S001555","REAR SADDLE BAG",1],["2S002187","TANK BAG",1],["2S002360","TANK BAG BRACKET",1],["2S002547","INDOOR COVER",1],["2S002196","VEHICLE COVER INDOOR USE",1],["897795","REAR STAND BOBBINS KIT",1],["1D001770","ELECTRONIC ANTITHEFT",1],["2S002527","INSTALLATION KIT FOR ELECTRONIC ANTITHEFT",1],["2S002185","SEMI-RIGID SIDE CASES KIT",1],["2S002490","BRACKET KIT FOR FAST CLICK SIDE CASES",1],["2S001841","WATERPROOF RAIN COVER FOR SIDE CASE RIGHT",1],["2S001842","WATERPROOF RAIN COVER FOR SIDE CASE LEFT",1],["2S001622","FLYSCREEN XL SIZE",1],["2S001643","RIDER COMFORT SADDLE",1]],"rs660f":[["2S001639","WHEEL RIMS STICKERS",1],["2S001638","FRONT TANK PROTECTION",1],["2S001632","SIDE TANK PROTECTIONS",1],["2S000077","BRAKE OIL TANK COVER KIT",1],["2S002468","ADJUSTABLE CLUTCH KIT",1],["2S002467","BRAKE LEVER (RIGHT SIDE) - ALUMINIUM - RACING USE",1],["2S001844","BRAKE LEVER PROTECTION",1],["2S002390","BRAKE PEDAL CNC MACHINED",1],["2S002391","GEAR PEDAL CNC MACHINED",1],["2S002425","FOOTPEG CNC MACHINED",1],["2S002475","MULTIMEDIA PLATFORM",1],["2S002476","INSTALLING KIT APRILIA MIA",1],["2S002389","GPS Sensor",1],["2S002388","GPS Sensor Installation Kit",1],["2S001630","USB SOCKET",1],["2S001684","CARBON FRONT MUDGUARD",1],["2S001552","LICENCE PLATE HOLDER - CARBON",1],["CM347501","PASSENGER SEAT COVER",1],["2S002256","CARBON BELLY PAN",1],["2S001840","RIDER SEAT FASTENER",1],["2S001579","REAR SHOCK ABSORBER OHLINS",1],["2S001555","REAR SADDLE BAG",1],["2S002187","TANK BAG",1],["2S002360","TANK BAG BRACKET",1],["2S002547","INDOOR COVER",1],["2S002196","VEHICLE COVER INDOOR USE",1],["897795","REAR STAND BOBBINS KIT",1],["1D001770","ELECTRONIC ANTITHEFT",1],["2S002527","INSTALLATION KIT FOR ELECTRONIC ANTITHEFT",1],["2S002185","SEMI-RIGID SIDE CASES KIT",1],["2S002490","BRACKET KIT FOR FAST CLICK SIDE CASES",1],["2S001841","WATERPROOF RAIN COVER FOR SIDE CASE RIGHT",1],["2S001842","WATERPROOF RAIN COVER FOR SIDE CASE LEFT",1],["2S001622","FLYSCREEN XL SIZE",1],["2S001643","RIDER COMFORT SADDLE",1]],"rs660pi":[["2S001639","WHEEL RIMS STICKERS",1],["2S001638","FRONT TANK PROTECTION",1],["2S001632","SIDE TANK PROTECTIONS",1],["2S000077","BRAKE OIL TANK COVER KIT",1],["2S002468","ADJUSTABLE CLUTCH KIT",1],["2S002467","BRAKE LEVER (RIGHT SIDE) - ALUMINIUM - RACING USE",1],["2S001844","BRAKE LEVER PROTECTION",1],["2S002390","BRAKE PEDAL CNC MACHINED",1],["2S002391","GEAR PEDAL CNC MACHINED",1],["2S002425","FOOTPEG CNC MACHINED",1],["2S002475","MULTIMEDIA PLATFORM",1],["2S002476","INSTALLING KIT APRILIA MIA",1],["2S002389","GPS Sensor",1],["2S002388","GPS Sensor Installation Kit",1],["2S001630","USB SOCKET",1],["2S001684","CARBON FRONT MUDGUARD",1],["2S001552","LICENCE PLATE HOLDER - CARBON",1],["CM347501","PASSENGER SEAT COVER",1],["2S002256","CARBON BELLY PAN",1],["2S001840","RIDER SEAT FASTENER",1],["2S001579","REAR SHOCK ABSORBER OHLINS",1],["2S001555","REAR SADDLE BAG",1],["2S002187","TANK BAG",1],["2S002360","TANK BAG BRACKET",1],["2S002547","INDOOR COVER",1],["2S002196","VEHICLE COVER INDOOR USE",1],["897795","REAR STAND BOBBINS KIT",1],["1D001770","ELECTRONIC ANTITHEFT",1],["2S002527","INSTALLATION KIT FOR ELECTRONIC ANTITHEFT",1],["2S002185","SEMI-RIGID SIDE CASES KIT",1],["2S002490","BRACKET KIT FOR FAST CLICK SIDE CASES",1],["2S001841","WATERPROOF RAIN COVER FOR SIDE CASE RIGHT",1],["2S001842","WATERPROOF RAIN COVER FOR SIDE CASE LEFT",1],["2S001622","FLYSCREEN XL SIZE",1],["2S001643","RIDER COMFORT SADDLE",1]],"tuono660":[["2S002475","MULTIMEDIA PLATFORM \u2013 MIA",1],["2S002476","INSTALLING KIT APRILIA MIA",1],["2S001789","USB SOCKET",1],["2S002387","TPMS",1],["2S001639","WHEEL RIMS STICKERS",1],["2S001638","FRONT TANK PROTECTION",1],["2S001632","SIDE TANK PROTECTIONS",1],["2S000077","BRAKE OIL TANK COVER KIT",1],["2S001684","CARBON FRONT MUDGUARD",1],["2S001552","CARBON LICENCE PLATE HOLDER",1],["CM347501","PASSENGER SEAT COVER",1],["2S002389","GPS Sensor",1],["2S002388","GPS Sensor Installation Kit",1],["2S002187","TANK BAG",1],["2S002360","TANK BAG BRACKET",1],["2S001555","REAR SADDLE BAG",1],["2S002185","SEMI-RIGID SIDE CASES KIT",1],["2S002490","PANNIERS RAILS",1],["2S001841","WATERPROOF RAIN COVER FOR SIDE CASE RIGHT",1],["2S001842","WATERPROOF RAIN COVER FOR SIDE CASE LEFT",1],["2S001785","FLYSCREEN XL SIZE",1],["2S002196","VEHICLE COVER INDOOR USE",1],["2S001840","RIDER SEAT FASTENER",1],["2S002548","INDOOR COVER",1],["897795","REAR STAND BOBBINS KIT",1],["2S001643","RIDER COMFORT SADDLE",1],["1D001770","ELECTRONIC ANTITHEFT",1],["2S002527","INSTALLATION KIT ELECTRONIC ANTITHEFT",1],["2S002468","ADJUSTABLE CLUTCH KIT",1],["2S002467","BRAKE LEVER (RIGHT SIDE) - ALUMINIUM - RACING USE",1],["2S002390","BRAKE PEDAL CNC MACHINED",1],["2S002391","GEAR PEDAL CNC MACHINED",1],["2S002425","FOOTPEG CNC MACHINED",1]],"tuonov4":[["2S002339","HANDLEBAR ENDS",1],["2S002340","BRAKE LEVER PROTECTION CNC MACHINED",1],["2S002467","ADJUSTABLE FRONT BRAKE LEVER CNC MACHINED",1],["2S002342","ADJUSTABLE CLUTCH LEVER CNC MACHINED",1],["2S001379","AIR INTAKE BRAKING SYSTEM",1],["895321","STAND BOBBINS",1],["895410","REAR ALUMINIUM BLACK FORGED WHEEL RIM",1],["895409","FRONT ALUMINIUM BLACK FORGED WHEEL RIM",1],["2S001684","CARBON FRONT MUDGUARD",1],["895318","CARBON HEEL GUARD KIT",1],["2S002475","MULTIMEDIA PLATFORM \u2013 APRILIA MIA",1],["2S002453","INSTALLING KIT APRILIA MIA",1],["2S001805","ADJUSTABLE REAR SETS CNC MACHINED",1],["2S001040","REVERSE GEAR KIT",1],["2S002343","LICENCE PLATE HOLE COVER",1],["2S002347","LICENCE PLATE HOLDER",1],["2S002348","ENGINE COVERS",1],["2S002349","CARBON REAR MUDGUARD",1],["2S002350","CENTRAL TANK PROTECTION",1],["2S002351","SIDE TANK PROTECTIONS",1],["2S002519","BELLY PAN",1],["2S002352","CARBON FIBER SIDE PANEL",1],["2S001846","TANK BAG",1],["2S002354","TPMS",1],["2S002389","GPS SENSOR",1],["2S002454","GPS SENSOR INSTALLATION KIT",1],["2S002337","COMFORT PASSENGER HANDLE",1],["2S002333","TUONO HIGH WINDSCREEN",1],["2S001802","RIDER COMFORT SEAT",1],["2S001789","USB SOCKET",1],["2S002548","VEHICLE COVER INDOOR USE",1],["2S002355","HANDLEBAR RISERS",1]],"tuonov4f":[["2S002339","HANDLEBAR ENDS",1],["2S002340","BRAKE LEVER PROTECTION CNC MACHINED",1],["2S002467","ADJUSTABLE FRONT BRAKE LEVER CNC MACHINED",1],["2S002342","ADJUSTABLE CLUTCH LEVER CNC MACHINED",1],["2S001379","AIR INTAKE BRAKING SYSTEM",1],["895321","STAND BOBBINS",1],["895410","REAR ALUMINIUM BLACK FORGED WHEEL RIM",1],["895409","FRONT ALUMINIUM BLACK FORGED WHEEL RIM",1],["2S001684","CARBON FRONT MUDGUARD",1],["895318","CARBON HEEL GUARD KIT",1],["2S002475","MULTIMEDIA PLATFORM \u2013 APRILIA MIA",1],["2S002453","INSTALLING KIT APRILIA MIA",1],["2S001805","ADJUSTABLE REAR SETS CNC MACHINED",1],["2S001040","REVERSE GEAR KIT",1],["2S002343","LICENCE PLATE HOLE COVER",1],["2S002347","LICENCE PLATE HOLDER",1],["2S002348","ENGINE COVERS",1],["2S002349","CARBON REAR MUDGUARD",1],["2S002350","CENTRAL TANK PROTECTION",1],["2S002351","SIDE TANK PROTECTIONS",1],["2S002519","BELLY PAN",1],["2S002352","CARBON FIBER SIDE PANEL",1],["2S001846","TANK BAG",1],["2S002354","TPMS",1],["2S002389","GPS SENSOR",1],["2S002454","GPS SENSOR INSTALLATION KIT",1],["2S002337","COMFORT PASSENGER HANDLE",1],["2S002333","TUONO HIGH WINDSCREEN",1],["2S001802","RIDER COMFORT SEAT",1],["2S001789","USB SOCKET",1],["2S002548","VEHICLE COVER INDOOR USE",1],["2S002355","HANDLEBAR RISERS",1]],"rsv4":[["2S002339","HANDLEBAR ENDS WEIGHT",1],["2S002340","BRAKE LEVER PROTECTION CNC MACHINED - RACING",1],["2S002467","ADJUSTABLE FRONT BRAKE LEVER CNC MACHINED - RACING",1],["2S002342","ADJUSTABLE CLUTCH LEVER CNC MACHINED - RACING",1],["2S001379","AIR INTAKE BRAKING SYSTEM",1],["895321","STAND BOBBINS",1],["895410","REAR ALUMINIUM BLACK FORGED WHEEL RIM",1],["895409","FRONT ALUMINIUM BLACK FORGED WHEEL RIM",1],["2S001684","CARBON FRONT MUDGUARD",1],["895318","CARBON HEEL GUARD KIT",1],["2S002475","MULTIMEDIA PLATFORM \u2013 APRILIA MIA",1],["2S002453","INSTALLING KIT APRILIA MIA",1],["2S001762","USB SOCKET",1],["2S001805","ADJUSTABLE REAR SETS CNC MACHINED",1],["2S001040","REVERSE GEAR KIT",1],["2S002343","LICENCE PLATE HOLE COVER",1],["2S002346","MIRROR HOLE CAPS",1],["2S002347","LICENCE PLATE HOLDER",1],["2S002348","ENGINE COVERS",1],["2S002349","CARBON REAR MUDGUARD",1],["2S002350","CENTRAL TANK PROTECTION",1],["2S002351","SIDE TANK PROTECTIONS",1],["2S002352","CARBON FIBER SIDE PANELS",1],["2S001846","LARGE TANK BAG",1],["2S002354","TPMS TYRE PRESSURE MONITORING SYSTEM",1],["2S002547","MOTORBIKE COVER INDOOR USE",1],["2S002389","GPS",1],["2S002454","GPS SENSOR INSTALLATION KIT",1]],"rsv4f":[["2S002339","HANDLEBAR ENDS WEIGHT",1],["2S002340","BRAKE LEVER PROTECTION CNC MACHINED - RACING",1],["2S002467","ADJUSTABLE FRONT BRAKE LEVER CNC MACHINED - RACING",1],["2S002342","ADJUSTABLE CLUTCH LEVER CNC MACHINED - RACING",1],["2S001379","AIR INTAKE BRAKING SYSTEM",1],["895321","STAND BOBBINS",1],["895410","REAR ALUMINIUM BLACK FORGED WHEEL RIM",1],["895409","FRONT ALUMINIUM BLACK FORGED WHEEL RIM",1],["2S001684","CARBON FRONT MUDGUARD",1],["895318","CARBON HEEL GUARD KIT",1],["2S002475","MULTIMEDIA PLATFORM \u2013 APRILIA MIA",1],["2S002453","INSTALLING KIT APRILIA MIA",1],["2S001762","USB SOCKET",1],["2S001805","ADJUSTABLE REAR SETS CNC MACHINED",1],["2S001040","REVERSE GEAR KIT",1],["2S002343","LICENCE PLATE HOLE COVER",1],["2S002346","MIRROR HOLE CAPS",1],["2S002347","LICENCE PLATE HOLDER",1],["2S002348","ENGINE COVERS",1],["2S002349","CARBON REAR MUDGUARD",1],["2S002350","CENTRAL TANK PROTECTION",1],["2S002351","SIDE TANK PROTECTIONS",1],["2S002352","CARBON FIBER SIDE PANELS",1],["2S001846","LARGE TANK BAG",1],["2S002354","TPMS TYRE PRESSURE MONITORING SYSTEM",1],["2S002547","MOTORBIKE COVER INDOOR USE",1],["2S002389","GPS",1],["2S002454","GPS SENSOR INSTALLATION KIT",1]],"srgt":[["1B012680","TOP BOX",1],["1B012926","TOP BOX RACK",1],["1B013666","Understeat Mat",1],["1B013122","SIDE CRASH BAR",1],["1B013106","SPORTY FOOTREST",1],["1B013422","HEATED HANDGRIPS KIT",1],["CM335200A","MIA Platform",1],["1D005299","Installation Kit",1]],"tuareg":[["2S002407","HEAVY DUTY SKID PLATE",1],["2S0025514","MULTIMEDIA PLATFORM 3.0 \u2013 MIA",1],["2S001871","INSTALLING KIT APRILIA MIA",1],["2S002408","INNER TUBE WHEELS",1],["2S001867","ENGINE GUARD KIT",1],["607113M","LED FOG LIGHTS KIT",1],["2S001862","INSTALLATION KIT FOR LED FOG LIGHTS",1],["2S001983","QUICKSHIFT GEAR DEVICE",1],["2S002410","TPMS",1],["2S002417","CHAIN GUIDE",1],["2S002412","HEATED HANDGRIPS KIT",1],["2S002510","HEATED HANDGRIPS KIT",1],["2S002414","SIDE CASES KIT - URBAN",1],["2S002286","TOP CASE - URBAN",1],["2S001948","REAR RACK FOR URBAN TOP BOX",1],["2S001855","ALUMINIUM SIDE CASES KIT",1],["607771M","ALLUMINUM SIDE BAGS INNER BAGS",1],["2S002418","BRACKET KIT FOR ALUMINIUM SIDE CASES",1],["2S001857","ALUMINIUM TOP BOX",1],["607772M","TOP BOX INNER BAG",1],["2S002409","Aprilia roll bag",1],["2S001169","FOLDABLE MIRROR",1],["2S001858","REAR RACK KIT FOR TOP ALU CASE",1],["2S002416","FLYSCREEN XL SIZE",1],["2S002403","Standard Comfort Seat Heated",1],["2S002404","High Comfort Seat Heated",1],["2S002405","Low Comfort Seat Heated",1],["2S002411","CENTRAL STAND KIT",1],["1D001770","ELECTRONIC ANTITHEFT",1],["2S002266","INSTALLATION KIT ELECTRONIC ANTITHEFT",1],["2S002406","INDOR BIKE COVER",1]],"stelvio":[["2S002252","NATIVE SIDES BAG",1],["CM339701","52 L TOP BOX",1],["CM333803","37 L TOP BOX",1],["2S002220","TOP BOX ADAPTER PLATE",1],["2S002386","TANK BAG",1],["2S002360","TANK BAG BRACKET",1],["2S002370","TAIL BAG",1],["2S002228","ROLL BAG",1],["2S002211","TOURING WINDSCREEN",1],["2S002150","CENTRAL STAND",1],["2S002221","HEATED COMFORT SEAT - STD",1],["2S002223","HEATED COMFORT SEAT - HIGH",1],["2S002224","HEATED COMFORT SEAT - LOW",1],["2S002222","PASSENGER'S HEATED COMFORT SEAT",1],["2S002291","INDOOR BIKE COVER",1],["2S002138","UP/DOWN QUICKSHIFTER",1],["2S002527","ANTITHEFT INSTALLATION EQUIPMENT",1],["1D001770","ELECTRONIC ANTITHEFT",1],["2S0025514","MOTO GUZZI MIA",1],["2S001871","MOTO GUZZI MIA INSTALLATION EQUIPMENT",1],["2S002029","HEATED GRIPS",1],["2S002028","COMPL. ENGINE PROTECTION TUBE",1],["2S002005","ALUMINUM CYLINDER HEAD PROTECTION - CNC",1],["2S002470","RADIATOR GRILLE",1],["2S002400","CARDAN SHAFT PROTECTION",1],["2S002059","LED FOG LIGHTS COUPLE",1],["2S001999","INSTALLATION LED FOG LIGHTS",1],["2S002002","COMPL. TYRE PRESSURE MONITORING SYSTEMS",1],["2S002027","USB SOCKET",1]],"v100":[["2S002003","COMPL. QUICK SHIFT MOTO GUZZI V100",1],["2S002252","KIT SIDE CASES MOTO GUZZI V100",1],["CM333802","TOP BOX 37 LT GREY WITH BLACK BACKREST",1],["2S001997","COMPL. REAR RACK MOTO GUZZI V100",1],["2S002386","TANK BAG",1],["2S002360","TANK BAG BRACKET",1],["2S002370","TAIL BAG",1],["2S002228","ROLL BAG",1],["2S001998","COMPLETE CENTRAL STAND MG V100",1],["2S002028","COMPL. ENGINE PROTECTION TUBE V100",1],["2S002005","ALUMINUM CYLINDER HEAD PROTECTION - CNC",1],["2S002470","RADIATOR GRILLE",1],["2S002400","CARDAN SHAFT PROTECTION",1],["2S002059","LED FOG LIGHTS COUPLE",1],["2S001999","INSTALLATION LED FOG LIGHTS",1],["2S002000","TOURING WINDSHIELD KIT",1],["2S002469","TOURING WINDSHIELD KIT FOR S VERSION",1],["2S002034","COMFORT & HEATED RIDER SEAT V100 - STD",1],["2S002033","COMFORT & HEATED RIDER SEAT V100 - HIGH",1],["2S002032","COMFORT & HEATED RIDER SEAT V100 - LOW",1],["2S002031","COMFORT PASSENGER SEAT V100",1],["2S002027","COMPLETE USB SOCKET",1],["1D001770","ELECTR. ALARM",1],["2S002527","INSTALLATION ELECTR. ALARM GUZZI V100",1],["2S0025514","MOTO GUZZI MIA",1],["2S001871","MOTO GUZZI MIA INSTALLATION EQUIPMENT",1],["2S002029","COMPLETE HEATED GRIPS V100",1],["2S002002","COMPL. TYRE PRESSURE MONITORING SYSTEMS",1],["2S002155","INDOOR VEHICLE COVER",1]],"v100s":[["2S002003","COMPL. QUICK SHIFT MOTO GUZZI V100",1],["2S002252","KIT SIDE CASES MOTO GUZZI V100",1],["CM333802","TOP BOX 37 LT GREY WITH BLACK BACKREST",1],["2S001997","COMPL. REAR RACK MOTO GUZZI V100",1],["2S002386","TANK BAG",1],["2S002360","TANK BAG BRACKET",1],["2S002370","TAIL BAG",1],["2S002228","ROLL BAG",1],["2S001998","COMPLETE CENTRAL STAND MG V100",1],["2S002028","COMPL. ENGINE PROTECTION TUBE V100",1],["2S002005","ALUMINUM CYLINDER HEAD PROTECTION - CNC",1],["2S002470","RADIATOR GRILLE",1],["2S002400","CARDAN SHAFT PROTECTION",1],["2S002059","LED FOG LIGHTS COUPLE",1],["2S001999","INSTALLATION LED FOG LIGHTS",1],["2S002000","TOURING WINDSHIELD KIT",1],["2S002469","TOURING WINDSHIELD KIT FOR S VERSION",1],["2S002034","COMFORT & HEATED RIDER SEAT V100 - STD",1],["2S002033","COMFORT & HEATED RIDER SEAT V100 - HIGH",1],["2S002032","COMFORT & HEATED RIDER SEAT V100 - LOW",1],["2S002031","COMFORT PASSENGER SEAT V100",1],["2S002027","COMPLETE USB SOCKET",1],["1D001770","ELECTR. ALARM",1],["2S002527","INSTALLATION ELECTR. ALARM GUZZI V100",1],["2S0025514","MOTO GUZZI MIA",1],["2S001871","MOTO GUZZI MIA INSTALLATION EQUIPMENT",1],["2S002029","COMPLETE HEATED GRIPS V100",1],["2S002002","COMPL. TYRE PRESSURE MONITORING SYSTEMS",1],["2S002155","INDOOR VEHICLE COVER",1]],"v7":[["CM322701","UNPAINTED HEADLIGHT FAIRING",1],["CM322801","UNPAINTEDSINGLE SEAT COVER",1],["2S002376","CENTRAL STAND KIT",1],["2S001439","V7 STONE and SPECIAL WINDSHIELD (DOT COMPLIANT)",1],["2S002457","V7 SPORT WINDSHIELD (DOT COMPLIANT)",1],["2S001524","CHROMED REAR RACK",1],["2S001454","BLACK REAR RACK",1],["2S002368","SIDE BAGS BRACKET KIT - FOR USA MARKET",1],["2S002366","THERMOFORMED PANNIERS",1],["2S002367","SOFT PANNIERS",1],["2S001594","INSTALLATION EQUIPMENT FOR PANNIER RAILS",1],["2S002369","TANK BAG",1],["2S002370","TAIL BAG",1],["2S002228","ROLL BAG",1],["2S002374","COMFORT SEAT",1],["2S002372","COMFORT SEAT \u2013 LOW",1],["2S002373","COMFORT SEAT \u2013 HIGH",1],["2S002381","SOLO SEAT",1],["2S002371","STYLISH SEAT",1],["2S002378","HEATED GRIPS",1],["2S002377","BIKE COVER \u2013 INDOOR USE",1],["1D001770","ELECTRONIC ANTI-THEFT USA",1],["2S002527","ANTI-THEFT INSTALLATION EQUIPMENT",1],["606522M","MOTO GUZZI MIA",1],["2S001871","MOTO GUZZI MIA INSTALLATION EQUIPMENT",1],["2S002491","USB SOCKET",1],["2S002002","TPMS TYRE PRESSURE MONITORING SYSTEM",1],["2S002523","FUEL TANK CAP - SILVER",1],["606800M","FUEL TANK CAP - BLACK",1],["2S002375","TANK PROTECTION",1],["2S002379","ALUMINUM INJECTOR COVERS",1],["2S002380","HANDLEBAR TOP CLAMP",1],["2S000258","HIGH GRIP FOOTPEGS",1],["2S000167","FOOTPEGS RUBBER",1],["607555M","BAR-END MIRRORS",1],["2S000926","MIRROR HOLE PLUGS",1],["2S001587","BLACK ENGINE GUARD",1],["2S001586","CHROME ENGINE GUARD",1]],"v7sport":[["CM322701","UNPAINTED HEADLIGHT FAIRING",1],["CM322801","UNPAINTEDSINGLE SEAT COVER",1],["2S002376","CENTRAL STAND KIT",1],["2S001439","V7 STONE and SPECIAL WINDSHIELD (DOT COMPLIANT)",1],["2S002457","V7 SPORT WINDSHIELD (DOT COMPLIANT)",1],["2S001524","CHROMED REAR RACK",1],["2S001454","BLACK REAR RACK",1],["2S002368","SIDE BAGS BRACKET KIT - FOR USA MARKET",1],["2S002366","THERMOFORMED PANNIERS",1],["2S002367","SOFT PANNIERS",1],["2S001594","INSTALLATION EQUIPMENT FOR PANNIER RAILS",1],["2S002369","TANK BAG",1],["2S002370","TAIL BAG",1],["2S002228","ROLL BAG",1],["2S002374","COMFORT SEAT",1],["2S002372","COMFORT SEAT \u2013 LOW",1],["2S002373","COMFORT SEAT \u2013 HIGH",1],["2S002381","SOLO SEAT",1],["2S002371","STYLISH SEAT",1],["2S002378","HEATED GRIPS",1],["2S002377","BIKE COVER \u2013 INDOOR USE",1],["1D001770","ELECTRONIC ANTI-THEFT USA",1],["2S002527","ANTI-THEFT INSTALLATION EQUIPMENT",1],["606522M","MOTO GUZZI MIA",1],["2S001871","MOTO GUZZI MIA INSTALLATION EQUIPMENT",1],["2S002491","USB SOCKET",1],["2S002002","TPMS TYRE PRESSURE MONITORING SYSTEM",1],["2S002523","FUEL TANK CAP - SILVER",1],["606800M","FUEL TANK CAP - BLACK",1],["2S002375","TANK PROTECTION",1],["2S002379","ALUMINUM INJECTOR COVERS",1],["2S002380","HANDLEBAR TOP CLAMP",1],["2S000258","HIGH GRIP FOOTPEGS",1],["2S000167","FOOTPEGS RUBBER",1],["607555M","BAR-END MIRRORS",1],["2S000926","MIRROR HOLE PLUGS",1],["2S001587","BLACK ENGINE GUARD",1],["2S001586","CHROME ENGINE GUARD",1]],"v85":[["2S0022724","TOURING WINDSCREEN",1],["2S002255","URBAN CASES SET",1],["2S002226","URBAN CASES BRACKETS",1],["2S002439","URBAN TOP BOX",1],["2S002324","TOP BOX ASSEMBLY BRACKET",1],["2S002240","PASSENGER GRAB HANDLES - RACK",1],["2S002481","LH ALUMINIUM PANNIERS 36LT",1],["2S002482","RH ALUMINIUM PANNIERS 47LT",1],["2S002305","SIDE SUPPORTS KIT FOR ALUMINIUM SIDE CASES SET",1],["2S002306","ALUMINUM TOP BOX",1],["2S002307","ALUMINUM TOP BOX RACK",1],["2S002228","MOTO GUZZI ROLL BAG",1],["2S002227","TANK BAG",1],["2S002313","TANK BAG BRACKET",1],["2S002291","INDOOR VEHICLE COVER",1],["607113M","LED FOG LIGHTS",1],["2S002234","INSTALLATION KIT FOR LED FOG LIGHTS",1],["2S0012834","ENGINE GUARD",1],["2S001231","CARDAN SHAFT PROTECTION",1],["2S002231","COMFORT SADDLE - HIGH",1],["2S002232","COMFORT SADDLE - LOW",1],["2S002233","COMFORT SADDLE - MEDIUM",1],["2S001325","HEATED GRIPS",1],["CM335200A","MIA DEVICE (PMP3.0)",1],["607060M","INSTALLATION KIT FOR MOTO GUZZI MIA",1],["2S002238","CORNERING ABS",1],["2S002002","TPMS",1],["2S001322","CENTRAL STAND",1],["1D001770","ELECTRONIC ANTITHEFT",1],["2S002527","KIT INSTALATION ELECTRONIC ANTITHEFT",1],["2S001391","HIGH GRIP BRAKE PEDAL",1],["2S001396","OHLINS ADJUSTABLE SHOCK ABSORBER",1],["2S002235","ALUMINUM SKID PLATE",1],["2S002379","ALUMINUM INJECTOR COVERS",1],["2S002318","HAND GUARDS FOR STRADA",1],["2S002236","FRONT WHEEL LOW MUDGUARD",1],["2S002230","DEFLECTORS (PAIR)",1],["2S001324","REAR MUDGUARD EXTENSION KIT",1],["2S002317","FUEL TANK PROTECTION STICKERS - MG V85 TT",1],["2S002319","FUEL TANK PROTECTION STICKERS - MG V85 TT",1],["606453M","PERFORMANCE BRAKE LEVER ALLUMINIUM",1],["606440M","PERFORMANCE BRAKE LEVER BLACK",1],["606452M","PERFORMANCE CLUTCH LEVER ALUMINUM",1],["606441M","PERFORMACE CLUTCH LEVER BLACK",1],["2S001169","FOLDABLE MIRROR",1]],"v85tt":[["2S0022724","TOURING WINDSCREEN",1],["2S002255","URBAN CASES SET",1],["2S002226","URBAN CASES BRACKETS",1],["2S002439","URBAN TOP BOX",1],["2S002324","TOP BOX ASSEMBLY BRACKET",1],["2S002240","PASSENGER GRAB HANDLES - RACK",1],["2S002481","LH ALUMINIUM PANNIERS 36LT",1],["2S002482","RH ALUMINIUM PANNIERS 47LT",1],["2S002305","SIDE SUPPORTS KIT FOR ALUMINIUM SIDE CASES SET",1],["2S002306","ALUMINUM TOP BOX",1],["2S002307","ALUMINUM TOP BOX RACK",1],["2S002228","MOTO GUZZI ROLL BAG",1],["2S002227","TANK BAG",1],["2S002313","TANK BAG BRACKET",1],["2S002291","INDOOR VEHICLE COVER",1],["607113M","LED FOG LIGHTS",1],["2S002234","INSTALLATION KIT FOR LED FOG LIGHTS",1],["2S0012834","ENGINE GUARD",1],["2S001231","CARDAN SHAFT PROTECTION",1],["2S002231","COMFORT SADDLE - HIGH",1],["2S002232","COMFORT SADDLE - LOW",1],["2S002233","COMFORT SADDLE - MEDIUM",1],["2S001325","HEATED GRIPS",1],["CM335200A","MIA DEVICE (PMP3.0)",1],["607060M","INSTALLATION KIT FOR MOTO GUZZI MIA",1],["2S002238","CORNERING ABS",1],["2S002002","TPMS",1],["2S001322","CENTRAL STAND",1],["1D001770","ELECTRONIC ANTITHEFT",1],["2S002527","KIT INSTALATION ELECTRONIC ANTITHEFT",1],["2S001391","HIGH GRIP BRAKE PEDAL",1],["2S001396","OHLINS ADJUSTABLE SHOCK ABSORBER",1],["2S002235","ALUMINUM SKID PLATE",1],["2S002379","ALUMINUM INJECTOR COVERS",1],["2S002318","HAND GUARDS FOR STRADA",1],["2S002236","FRONT WHEEL LOW MUDGUARD",1],["2S002230","DEFLECTORS (PAIR)",1],["2S001324","REAR MUDGUARD EXTENSION KIT",1],["2S002317","FUEL TANK PROTECTION STICKERS - MG V85 TT",1],["2S002319","FUEL TANK PROTECTION STICKERS - MG V85 TT",1],["606453M","PERFORMANCE BRAKE LEVER ALLUMINIUM",1],["606440M","PERFORMANCE BRAKE LEVER BLACK",1],["606452M","PERFORMANCE CLUTCH LEVER ALUMINUM",1],["606441M","PERFORMACE CLUTCH LEVER BLACK",1],["2S001169","FOLDABLE MIRROR",1]],"v85travel":[["2S0022724","TOURING WINDSCREEN",1],["2S002255","URBAN CASES SET",1],["2S002226","URBAN CASES BRACKETS",1],["2S002439","URBAN TOP BOX",1],["2S002324","TOP BOX ASSEMBLY BRACKET",1],["2S002240","PASSENGER GRAB HANDLES - RACK",1],["2S002481","LH ALUMINIUM PANNIERS 36LT",1],["2S002482","RH ALUMINIUM PANNIERS 47LT",1],["2S002305","SIDE SUPPORTS KIT FOR ALUMINIUM SIDE CASES SET",1],["2S002306","ALUMINUM TOP BOX",1],["2S002307","ALUMINUM TOP BOX RACK",1],["2S002228","MOTO GUZZI ROLL BAG",1],["2S002227","TANK BAG",1],["2S002313","TANK BAG BRACKET",1],["2S002291","INDOOR VEHICLE COVER",1],["607113M","LED FOG LIGHTS",1],["2S002234","INSTALLATION KIT FOR LED FOG LIGHTS",1],["2S0012834","ENGINE GUARD",1],["2S001231","CARDAN SHAFT PROTECTION",1],["2S002231","COMFORT SADDLE - HIGH",1],["2S002232","COMFORT SADDLE - LOW",1],["2S002233","COMFORT SADDLE - MEDIUM",1],["2S001325","HEATED GRIPS",1],["CM335200A","MIA DEVICE (PMP3.0)",1],["607060M","INSTALLATION KIT FOR MOTO GUZZI MIA",1],["2S002238","CORNERING ABS",1],["2S002002","TPMS",1],["2S001322","CENTRAL STAND",1],["1D001770","ELECTRONIC ANTITHEFT",1],["2S002527","KIT INSTALATION ELECTRONIC ANTITHEFT",1],["2S001391","HIGH GRIP BRAKE PEDAL",1],["2S001396","OHLINS ADJUSTABLE SHOCK ABSORBER",1],["2S002235","ALUMINUM SKID PLATE",1],["2S002379","ALUMINUM INJECTOR COVERS",1],["2S002318","HAND GUARDS FOR STRADA",1],["2S002236","FRONT WHEEL LOW MUDGUARD",1],["2S002230","DEFLECTORS (PAIR)",1],["2S001324","REAR MUDGUARD EXTENSION KIT",1],["2S002317","FUEL TANK PROTECTION STICKERS - MG V85 TT",1],["2S002319","FUEL TANK PROTECTION STICKERS - MG V85 TT",1],["606453M","PERFORMANCE BRAKE LEVER ALLUMINIUM",1],["606440M","PERFORMANCE BRAKE LEVER BLACK",1],["606452M","PERFORMANCE CLUTCH LEVER ALUMINUM",1],["606441M","PERFORMACE CLUTCH LEVER BLACK",1],["2S001169","FOLDABLE MIRROR",1]],"bv":[["CM323317","TOP BOX PAINTED 36LT VERDE JUNGLE",1],["CM323319","TOP BOX PAINTED 36LT BLU ZAFFIRO",1],["CM323316","TOP BOX PAINTED 36LT NERO METEORA",1],["CM323318","TOP BOX PAINTED 36LT GRIGIO MERCURIO",1],["1B008655","Top Boxes Embossed 52 LT - Mechanical",1],["1B007659","Top Boxes Embossed 52 LT - Keyless",1],["CM319714","PAINTED COVER - VERDE JUNGLE XV7",1],["CM319715","PAINTED COVER - BLU ZAFFIRO D03",1],["CM319707","PAINTED COVER - NERO METEORA",1],["CM319717","PAINTED COVER - GREY G18",1],["CM324708","BACKRESTS TOP BOX 52LT BLACK",1],["1B010088","WINDSCREEN DOT",1],["607582M","LEG COVER COMFORT+",1],["1D003812","LEG COVER HEATING MODULE",1],["605690M","HAND COVERS",1],["1B008848","HEATING SADDLE COMFORT+",1],["1C006052","HEATING GRIPS",1],["1D004429","CONTROL MODULE",1],["1D003776","KIT MOUNTING ECU",1],["607633M","VEHICLE COVERS",1],["CM335200A","PIAGGIO MIA",1],["607680M","MIA DEVICE INSTALLATION KIT",1],["1D003777","ANTITHEFT INSTALLATION EQUIPMENT",1],["1D001770","ELECTRONIC ANTITHEFT",1]],"liberty":[["1B012325","DOT APPROVED FLYSCREEN",1],["1B012324","DOT APPROVED WINDSCREEN",1],["1B012232","STANDARD EMBOSSED TOP BOX - NO INSTALLATION KIT NEEDED",1],["1B003435","FOOT MATS",1],["CM346202","TOP BOX PAINTED COVER - GLOSSY WHITE (BR)",1],["CM346204","TOP BOX PAINTED COVER - GRIGIO MATERIA (HY)",1],["CM346205","TOP BOX PAINTED COVER \u2013 BLU MATT RETRO D27",1],["CM346203","TOP BOX PAINTED COVER - NERO METEORA (NS)",1],["CM346201","TOP BOX PAINTED COVER - NERO ABISSO (ND)",1],["CM260420","BACKRESTS (LIBERTY)",1],["606248M","VEHICLE COVER OUTDOOR",1],["1B012372","LEG COVERS",1],["1C007830","SIDE STANDS",1],["CM335200A","MULTIMEDIA DEVICES MIA",1],["1D004959","MIA SUPPORTS INSTALLATION KIT",1]],"mp3":[["CM335200A","MIA CONTROL UNIT",1],["1D004358","MIA INSTALLATION KIT",1],["1B009551","KEYLESS TOP BOX 52LT",1],["1B010249","STANDARD TOP BOX 52LT - INSTALLATION KIT INCLUDED",1],["CM319707","PAINTED COVER TOP BOX 52LT NO NERO METEORA",1],["CM319709","PAINTED COVER TOP BOX 52LT EZ GRIGIO TITANIO",1],["CM319711","PAINTED COVER TOP BOX 52LT D12 BLU OXYGEN MATT",1],["CM319717","PAINTED COVER GRIGIO MERCURIO G18 for 52LT TOPBOX",1],["CM324705","BACKREST TOP BOX 52LT LT 530 EXCLUSIVE",1],["CM277547","PAINTED TOP BOX 37LT NO MP3 530 EXCLUSIVE NERO METEORA",1],["CM277548","PAINTED TOP BOX 37LT EZ MP3 GRIGIO TITANIO",1],["CM277549","PAINTED TOP BOX 37LT D12 MP3BLU OXYGEN MATT",1],["1B010284","KIT SUPPORT TOP BOX 37LT",1],["607080M","INNER BAG FOR TOP BOX 37 LT",1],["1C007087","HEATED GRIPS",1],["1B010984","HEATING SADDLE",1],["607838M","LEG COVER COMFORT+",1],["1D004449","HEATING LEG COVER INSERT",1],["1D004429","HEATING ACCESSORIES CONTROL UNIT",1],["1D004361","KIT MOUNTING HEATING ACCESSORIES",1],["1D001770","ELECTRONIC ALARM - FOR USA MARKET",1],["1D004370","ELECTRONIC ANTITHEFT INSTALLATION KIT",1]],"gtv":[["CM328305","TOP BOX - BEIGE AVVOLGENTE Q03",1],["1B000681","REAR TOP BOX SUPPORT BLACK",1],["1B007202","BLACK FRONT RACK",1],["1B001909","BLACK REAR TOPBOX SUPPORT",1],["1B008819","SPORT REAR RACK - BLACK",1],["1D001770","ELECTRONIC ANTHITHEFT",1],["1D004367","ELECTRONIC ANTHITHEFT INSTALLATION KIT",1],["1B011138","TRASPARENT FLYSCREEN",1],["1B010971000A17","ORANGE FLYSCREEN",1],["1B010552","BLACK FRONT PERIMETRAL BARS",1],["1B010561","BLACK REAR PERIMETRAL BARS",1],["1B010550","BLACK FRONT MUDGUARD PROTECTION",1],["1B011529000Q03","SADDLE COVER GTV BEIGE AVVOLGENTE Q03",1],["1B011529000HQ","SADDLE COVER GTV GRIGIO TRAVOLGENTE MATT HQ",1],["1B010590","RUBBER FLOORMAT",1],["1B011969","LEG COVER",1],["605291M001","OUTDOOR VEHICLE COVER",1]],"primavera":[["CM272962","TOP BOX PAINTED 80TH Anniversary",1],["CM272943","TOP BOX PAINTED 32LT ARANCIO IMPULSIVO A11",1],["CM272948","TOP BOX PAINTED 32LT NERO CONVINTO XN2",1],["CM272947","TOP BOX PAINTED 32LT VERDE AMABILE VK",1],["CM272949","TOP BOX PAINTED 32LT BLU ENERGICO DK",1],["CM272926","TOP BOX PAINTED 32LT BLU ENERGICO 289 A",1],["CM272942","TOP BOX PAINTED 32LT GRIGIO DELICATO",1],["CM272946","TOP BOX PAINTED 32LT BIANCO INNOCENTE B04",1],["CM272940","TOP BOX PAINTED 32LT GRIGIO DELICATO OPACO(S)",1],["CM272941","TOP BOX PAINTED 32LT NERO CONVINTO MATT NV",1],["CM272952","TOP BOX PAINTED 32LT BLU ENERGICO MATT DY",1],["1B00001600DQ","TOP BOX PAINTED 32LT GRIGIO ENTUSIASTA G41",1],["CM272953","TOP BOX PAINTED 32LT BLU VIVACE GLOSSY",1],["CM272955","TOP BOXES PAINTED 32LT - ROSSO CORAGGIOSO R7",1],["1B0000160XN2","TOP BOXES PAINTED 32LT - ROSSO CORAGGIOSO (S)",1],["CM272950","TOP BOXES PAINTED 32LT - BEIGE AVVOLGENTE Q01",1],["CM272916","TOP BOXES PAINTED 32LT - GRIGIO TRAVOLGENTE OPACO (S)",1],["CM272951","TOP BOXES PAINTED 32LT - GIALLO L08",1],["CM272954","TOP BOXES PAINTED 32LT - VERDE AMBIZIOSO MATT V03",1],["CM272956","TOP BOX PAINTED 32LT BLU ECLETTICO A19",1],["CM272939","TOP BOX PAINTED 32LT BLU VIVACE MATTE",1],["CM272944","TOP BOXES PAINTED 32LT - GRIGIO TRAVOLGENTE GLOSSY",1],["1B0000160090","TOP BOXES PAINTED 32LT - NERO DECISO",1],["CM273153","Backrest Primavera 80th Anniversary",1],["CM273136","BACKREST PRIMAVERA",1],["CM273137","BACKREST PRIMAVERA TECH / ELETTRICA",1],["CM273135","BACKREST SPRINT",1],["1B000815","TOP BOX SUPPORTS CHROME",1],["606002M","TOP BOX SUPPORTS BLACK",1],["1B011526","FOOTREST CENTRAL RACK CHROME",1],["1B011542","FOOTREST CENTRAL RACK BLACK",1],["1B007669","SPORT REAR RACK CHROME",1],["1B010218","SPORT REAR RACK BLACK",1],["1B011216","FRONT RACK CHROMED",1],["1B011868","FRONT RACK BLACK",1],["1B000789","FOLDABLE REAR RACK CHROME",1],["606001M","FOLDABLE REAR RACK BLACK",1],["CM339202","HEADLAMP FRAME COVER CHROMED",1],["1B001215","PRIMAVERA TALL WINDSCREEN",1],["1B001213","PRIMAVERA FLYSCREEN",1],["1B011402","RUBBER FOOTMAT",1],["605880M001","TOP BOX INNER BAG",1],["5A001512","LOW SEAT FOR PRIMAVERA AND SPIRNT 150cc",1],["605888M00PM","BROWN LEATHER SEAT & SADDLES",1],["1B005513","LUXURY HANDGRIPS",1],["605576M010","LEG COVERS",1],["1B001079","FOOTMATS",1],["605860M","HAND COVERS",1],["1B001282","MUDGUARD PROTECTION BLACK",1],["1B001121","MUDGUARD PROTECTION CHROME",1],["1B001279","REAR SIDE PROTECTION BLACK",1],["1B000928","REAR SIDE PROTECTION CHROME",1],["1B001271","FRONT SIDE PROTECTION BLACK",1],["1B000927","FRONT SIDE PROTECTION CHROME",1],["CM335200A","VESPA MIA DEVICE",1],["1D004514","VESPA MIA INSTALLATION KIT",1],["1C003206","SIDE STAND",1],["605291M002","OUTDOOR VEHICLE COVER",1],["606333M","INDOOR VEHICLE COVER",1],["607000M","INDOOR VEHICLE COVERS VESPA ELETTRICA",1],["606140M","VESPA U-LOCK",1],["605060M","DISC BRAKE LOCK WITH ALARM",1],["606143M","VESPA DISC BRAKE LOCK",1],["606146M001","VESPA CHAIN 110CM",1],["606146M002","VESPA CHAIN 140CM",1],["1D001770","ELECTRONIC ALARM",1],["1D004644","ELECTRONIC ANTITHEFT INSTALLATION KIT",1],["606077M0003","STICKERS ELEGANCE DARK GREY-BLACK",1],["606078M0002","STICKERS \u00abSPORT\u00bb DARK GREY-ORANGE",1],["606078M0003","STICKERS \u00abSPORT\u00bb DARK GREY-SILVER",1],["606078M0001","STICKERS \u00abSPORT\u00bb DARK BLACK-RED",1],["605944M00A","STICKERS \u00abSPINT\u00bb SILVER",1]],"sprint":[["CM272943","TOP BOX PAINTED 32LT ARANCIO IMPULSIVO A11",1],["CM272948","TOP BOX PAINTED 32LT NERO CONVINTO XN2",1],["CM272947","TOP BOX PAINTED 32LT VERDE AMABILE VK",1],["CM272949","TOP BOX PAINTED 32LT BLU ENERGICO DK",1],["CM272926","TOP BOX PAINTED 32LT BLU ENERGICO 289 A",1],["CM272942","TOP BOX PAINTED 32LT GRIGIO DELICATO",1],["CM272946","TOP BOX PAINTED 32LT BIANCO INNOCENTE B04",1],["CM272940","TOP BOX PAINTED 32LT GRIGIO DELICATO OPACO(S)",1],["CM272941","TOP BOX PAINTED 32LT NERO CONVINTO MATT NV",1],["CM272952","TOP BOX PAINTED 32LT BLU ENERGICO MATT DY",1],["1B00001600DQ","TOP BOX PAINTED 32LT GRIGIO ENTUSIASTA G41",1],["CM272953","TOP BOX PAINTED 32LT BLU VIVACE GLOSSY",1],["CM272955","TOP BOXES PAINTED 32LT - ROSSO CORAGGIOSO R7",1],["1B0000160XN2","TOP BOXES PAINTED 32LT - ROSSO CORAGGIOSO (S)",1],["CM272950","TOP BOXES PAINTED 32LT - BEIGE AVVOLGENTE Q01",1],["CM272916","TOP BOXES PAINTED 32LT - GRIGIO TRAVOLGENTE OPACO (S)",1],["CM272951","TOP BOXES PAINTED 32LT - GIALLO L08",1],["CM272954","TOP BOXES PAINTED 32LT - VERDE AMBIZIOSO MATT V03",1],["CM272956","TOP BOX PAINTED 32LT BLU ECLETTICO A19",1],["CM272939","TOP BOX PAINTED 32LT BLU VIVACE MATTE",1],["CM272944","TOP BOXES PAINTED 32LT - GRIGIO TRAVOLGENTE GLOSSY",1],["1B0000160090","TOP BOXES PAINTED 32LT - NERO DECISO",1],["CM273136","BACKREST PRIMAVERA",1],["CM273137","BACKREST PRIMAVERA TECH / ELETTRICA",1],["CM273135","BACKREST SPRINT",1],["1B000815","TOP BOX SUPPORTS CHROME",1],["606002M","TOP BOX SUPPORTS BLACK",1],["1B011526","FOOTREST CENTRAL RACK CHROME",1],["1B011542","FOOTREST CENTRAL RACK BLACK",1],["1B007669","SPORT REAR RACK CHROME",1],["1B010218","SPORT REAR RACK BLACK",1],["1B011216","FRONT RACK CHROMED",1],["1B011868","FRONT RACK BLACK",1],["1B000789","FOLDABLE REAR RACK CHROME",1],["606001M","FOLDABLE REAR RACK BLACK",1],["1B011180","SPRINT TALL WINDSCREEN",1],["1B001245","SPRINT FLYSCREEN",1],["1B011402","RUBBER FOOTMAT",1],["605880M001","TOP BOX INNER BAG",1],["5A001512","LOW SEAT FOR PRIMAVERA AND SPIRNT 150cc",1],["605888M00PM","BROWN LEATHER SEAT & SADDLES",1],["1B005513","LUXURY HANDGRIPS",1],["605576M010","LEG COVERS",1],["1B001079","FOOTMATS",1],["605860M","HAND COVERS",1],["1B001282","MUDGUARD PROTECTION BLACK",1],["1B001121","MUDGUARD PROTECTION CHROME",1],["1B001279","REAR SIDE PROTECTION BLACK",1],["1B000928","REAR SIDE PROTECTION CHROME",1],["1B001271","FRONT SIDE PROTECTION BLACK",1],["1B000927","FRONT SIDE PROTECTION CHROME",1],["CM335200A","VESPA MIA DEVICE",1],["1D004514","VESPA MIA INSTALLATION KIT",1],["1C003206","SIDE STAND",1],["605291M002","OUTDOOR VEHICLE COVER",1],["606333M","INDOOR VEHICLE COVER",1],["607000M","INDOOR VEHICLE COVERS VESPA ELETTRICA",1],["606140M","VESPA U-LOCK",1],["605060M","DISC BRAKE LOCK WITH ALARM",1],["606143M","VESPA DISC BRAKE LOCK",1],["606146M001","VESPA CHAIN 110CM",1],["606146M002","VESPA CHAIN 140CM",1],["1D001770","ELECTRONIC ALARM",1],["1D004644","ELECTRONIC ANTITHEFT INSTALLATION KIT",1],["606077M0003","STICKERS ELEGANCE DARK GREY-BLACK",1],["606078M0002","STICKERS \u00abSPORT\u00bb DARK GREY-ORANGE",1],["606078M0003","STICKERS \u00abSPORT\u00bb DARK GREY-SILVER",1],["606078M0001","STICKERS \u00abSPORT\u00bb DARK BLACK-RED",1],["605944M00A","STICKERS \u00abSPINT\u00bb SILVER",1]],"gts":[["CM328305","TOP BOX - BEIGE AVVOLGENTE Q03",1],["CM328322","TOP BOX - GTS 80TH ANNIVERSARY",1],["CM328309","TOP BOX - VERDE AMBIZIOSO MATTV03",1],["CM328317","TOP BOX - NERO CONVINTO XN2",1],["CM328313","TOP BOX - VERDE AMABILE VK",1],["CM328302","TOP BOX - BIANCO INNOCENTE B04",1],["CM328301","TOP BOX - BLU ELETTRICO A19",1],["CM328314","TOP BOX - ROSSO CORRAGGIOSO R7",1],["CM328310","TOP BOX - GRIGO TRAVOLGENTE MATT HQ",1],["CM328315","TOP BOX - NERO CONVINTO MATT NV",1],["CM328311","TOP BOX - GRIGIO OTTIMISTA MATT G22",1],["CM328304","TOP BOX - BLU ENERGICO MATT DY",1],["CM347101","GTS BACKREST",1],["CM347109","GTS 80th Anniversary backrest",1],["CM347106","GTS SUPER TECH BACKREST",1],["CM347107","GTS SUPER SPORT BACKREST",1],["CM347102","GTS SUPER BACKREST",1],["607581M","TOPBOX INNER MAT",1],["606525M","REAR TOP BOX SUPPORT CHROMED",1],["1B000681","REAR TOP BOX SUPPORT BLACK",1],["1B003754","FRONT RACK CHROMED",1],["1B007202","BLACK FRONT RACK",1],["657081","REAR RACK",1],["1B001909","BLACK REAR TOPBOX SUPPORT",1],["1B008819","SPORT REAR RACK - BLACK",1],["CM335200A","MIA DEVICE (PMP3.0)",1],["1D004440","MIA INSTALLATION KIT",1],["1D001770","ELECTRONIC ANTHITHEFT",1],["1D004367","ELECTRONIC ANTHITHEFT INSTALLATION KIT",1],["1B010657","REAR LEATHER BAG",1],["1D004429","HEATING SYSTEM CONTROL UNIT",1],["1D004443","HEATING SYSTEM CONTROL UNIT SUPPORT",1],["1C007079","HEATED GRIPS",1],["1B011696","HEATED SADDLE COMFORT+",1],["1B010566","WINDSCREEN",1],["1B010570","TRASPARENT FLYSCREEN",1],["1B010255","FRONT PERIMETRAL BARS CHROMED",1],["1B010094","REAR PERIMETRAL BARS CHROMED",1],["1B010164","FRONT MUDGUARD PROTECTION CHROMED",1],["1B010552","BLACK FRONT PERIMETRAL BARS",1],["1B010561","BLACK REAR PERIMETRAL BARS",1],["1B010550","BLACK FRONT MUDGUARD PROTECTION",1],["1B010658","SPORT SADDLE (NOT HEATED)",1],["1B010590","RUBBER FLOORMAT",1],["1B011969","LEG COVER",1],["605291M001","OUTDOOR VEHICLE COVER",1]]};
+const AMSRP={"CM328323":388.95,"CM328325":388.95,"1B012680":299.95,"1B012926":201.02,"1B013666":25.0,"1B013122":162.48,"1B013106":172.73,"1B013422":199.95,"CM335200A":130.01,"1D005299":29.95,"2S002298":162.32,"CM343001":169.95,"2S002193":215.0,"2S002180":169.95,"2S002181":169.95,"2S002182":189.95,"2S002183":189.95,"2S001550":228.56,"2S002184":279.95,"2S002321":149.95,"2S002320":189.95,"2S002273":99.95,"2S002202":199.95,"SKIT2S0021904":129.95,"2S002185":599.95,"SKIT2S002186":119.95,"2S002187":249.95,"2S002360":79.95,"2S001555":269.95,"2S002198":229.95,"2S002199":229.95,"SKIT2S002200":89.95,"2S002196":189.95,"2S002547":195.51,"1D001770":119.95,"2S002527":99.95,"2S002027":34.95,"2S002191":89.95,"2S002204":49.95,"2S002194":149.95,"2S002203":64.95,"2S002459":199.95,"SKIT2S002463":89.95,"2S002461":149.95,"2S002534":47.83,"2S002531":99.95,"2S002424":189.95,"2S002548":197.85,"2S002492":149.95,"2S002475":249.95,"2S002476":24.95,"2S001789":54.95,"2S002387":199.95,"2S001639":34.95,"2S001638":44.95,"2S001632":64.95,"2S000077":189.95,"2S001684":384.95,"2S001552":344.95,"CM347501":199.95,"2S002389":195.95,"2S002388":8.15,"2S002490":229.95,"2S001841":26.95,"2S001842":26.95,"2S001785":159.95,"2S001840":24.95,"897795":119.95,"2S001643":189.95,"2S002468":229.95,"2S002467":229.95,"2S001844":209.95,"2S002390":199.95,"2S002391":199.95,"2S002425":299.95,"2S001630":54.95,"2S002256":549.95,"2S001579":1959.95,"2S001622":159.95,"2S002407":289.95,"2S0025514":249.95,"2S001871":29.95,"2S002408":949.95,"2S001867":599.95,"607113M":344.0,"2S001862":149.95,"2S001983":234.95,"2S002410":199.95,"2S002417":89.95,"2S002412":269.95,"2S002510":279.95,"2S002414":799.95,"2S002286":529.95,"2S001948":523.95,"2S001855":1399.95,"607771M":99.95,"2S002418":349.95,"2S001857":808.45,"607772M":69.95,"2S002409":249.95,"2S001169":31.88,"2S001858":577.45,"2S002416":306.95,"2S002403":324.98,"2S002404":324.98,"2S002405":324.98,"2S002411":229.95,"2S002266":86.33,"2S002406":159.95,"2S002339":249.95,"2S002340":229.95,"2S002342":249.95,"2S001379":265.5,"895321":124.95,"895410":1653.75,"895409":1653.75,"895318":157.5,"2S002453":13.1,"2S001805":1159.95,"2S001040":367.5,"2S002343":93.34,"2S002347":341.94,"2S002348":599.95,"2S002349":338.87,"2S002350":39.2,"2S002351":95.99,"2S002519":218.24,"2S002352":667.32,"2S001846":449.63,"2S002354":240.93,"2S002454":24.95,"2S002337":153.15,"2S002333":212.18,"2S001802":189.95,"2S002355":91.86,"2S001762":54.95,"2S002346":86.78,"2S0022724":259.95,"2S002255":899.95,"2S002226":109.95,"2S002439":599.95,"2S002324":119.95,"2S002240":129.95,"2S002481":499.95,"2S002482":499.95,"2S002305":299.95,"2S002306":899.95,"2S002307":49.95,"2S002228":229.95,"2S002227":329.95,"2S002313":34.95,"2S002291":289.95,"2S002234":54.0,"2S0012834":210.0,"2S001231":71.35,"2S002231":349.95,"2S002232":349.95,"2S002233":349.95,"2S001325":265.0,"607060M":5.0,"2S002238":399.95,"2S002002":199.95,"2S001322":147.0,"2S001391":45.0,"2S001396":1119.0,"2S002235":389.95,"2S002379":143.73,"2S002318":89.95,"2S002236":84.95,"2S002230":169.95,"2S001324":199.95,"2S002317":39.95,"2S002319":39.95,"606453M":185.0,"606440M":185.0,"606452M":185.0,"606441M":185.0,"CM322701":538.7,"CM322801":186.35,"2S002376":331.49,"2S001439":319.95,"2S002457":319.95,"2S001524":464.95,"2S001454":369.95,"2S002368":599.95,"2S002366":651.37,"2S002367":910.83,"2S001594":99.95,"2S002369":299.96,"2S002370":257.14,"2S002374":229.95,"2S002372":229.95,"2S002373":229.95,"2S002381":229.95,"2S002371":249.95,"2S002378":273.22,"2S002377":385.03,"606522M":231.0,"2S002491":44.95,"2S002523":103.95,"606800M":103.95,"2S002375":56.42,"2S002380":178.7,"2S000258":63.0,"2S000167":32.55,"607555M":189.95,"2S000926":94.5,"2S001587":189.95,"2S001586":209.95,"2S002003":249.95,"2S002252":849.95,"CM333802":414.95,"2S001997":599.95,"2S002386":99.95,"2S001998":249.95,"2S002028":179.95,"2S002005":189.95,"2S002470":149.95,"2S002400":109.95,"2S002059":449.95,"2S001999":149.95,"2S002000":314.95,"2S002469":319.95,"2S002034":314.95,"2S002033":314.95,"2S002032":314.95,"2S002031":199.95,"2S002029":329.95,"2S002155":219.95,"CM339701":599.95,"CM333803":414.95,"2S002220":49.95,"2S002211":299.95,"2S002150":229.95,"2S002221":314.95,"2S002223":314.95,"2S002224":314.95,"2S002222":299.95,"2S002138":249.95,"1D004358":39.95,"1B009551":679.95,"1B010249":399.95,"CM319707":99.95,"CM319709":99.95,"CM319711":99.95,"CM319717":99.95,"CM324705":84.95,"CM277547":419.95,"CM277548":419.95,"CM277549":419.95,"1B010284":119.95,"607080M":56.57,"1C007087":279.95,"1B010984":509.95,"607838M":368.52,"1D004449":145.98,"1D004429":189.95,"1D004361":189.95,"1D004370":29.95,"1B012325":169.95,"1B012324":199.95,"1B012232":259.77,"1B003435":52.5,"CM346202":64.29,"CM346204":64.29,"CM346205":64.29,"CM346203":64.29,"CM346201":64.29,"CM260420":112.54,"606248M":144.9,"1B012372":139.95,"1C007830":112.95,"1D004959":80.25,"CM323317":388.95,"CM323319":350.22,"CM323316":388.95,"CM323318":361.71,"1B008655":386.95,"1B007659":619.95,"CM319714":99.95,"CM319715":99.95,"CM324708":99.95,"1B010088":299.95,"607582M":187.95,"1D003812":124.95,"605690M":52.5,"1B008848":449.95,"1C006052":109.95,"1D003776":174.95,"607633M":89.35,"607680M":5.59,"1D003777":113.47,"CM328305":388.95,"CM328322":388.95,"CM328309":388.95,"CM328317":388.95,"CM328313":388.95,"CM328302":388.95,"CM328301":388.95,"CM328314":388.95,"CM328310":388.95,"CM328315":388.95,"CM328311":388.95,"CM328304":388.95,"CM347101":88.69,"CM347109":88.96,"CM347106":88.96,"CM347107":88.69,"CM347102":88.69,"607581M":9.95,"606525M":346.5,"1B000681":346.5,"1B003754":304.5,"1B007202":335.0,"657081":178.5,"1B001909":173.25,"1B008819":195.95,"1D004440":14.95,"1D004367":149.95,"1B010657":359.95,"1D004443":24.95,"1C007079":149.95,"1B011696":159.95,"1B010566":324.95,"1B010570":234.95,"1B011138":324.95,"1B010971000A17":46.41,"1B010255":229.95,"1B010094":339.95,"1B010164":119.95,"1B010552":229.95,"1B010561":339.95,"1B010550":119.95,"1B010658":249.95,"1B011529000Q03":136.66,"1B011529000HQ":136.66,"1B010590":45.95,"1B011969":179.32,"605291M001":187.95,"CM272962":330.75,"CM272943":330.75,"CM272948":330.75,"CM272947":330.75,"CM272949":330.75,"CM272926":330.75,"CM272942":330.75,"CM272946":330.75,"CM272940":330.75,"CM272941":330.75,"CM272952":330.75,"1B00001600DQ":330.75,"CM272953":330.75,"CM272955":330.75,"1B0000160XN2":330.75,"CM272950":330.75,"CM272916":330.75,"CM272951":330.75,"CM272954":330.75,"CM272956":330.75,"CM272939":330.75,"CM272944":330.75,"1B0000160090":330.75,"CM273153":330.75,"CM273136":84.0,"CM273137":84.0,"CM273135":84.0,"1B000815":187.43,"606002M":170.89,"1B011526":189.95,"1B011542":189.95,"1B007669":209.95,"1B010218":209.95,"1B011216":274.95,"1B011868":274.95,"1B000789":346.5,"606001M":346.5,"CM339202":64.95,"1B001215":325.5,"1B001213":219.45,"1B011180":354.95,"1B001245":219.45,"1B011402":69.95,"605880M001":121.28,"5A001512":199.95,"605888M00PM":826.35,"1B005513":239.4,"605576M010":173.25,"1B001079":68.25,"605860M":75.6,"1B001282":68.25,"1B001121":68.25,"1B001279":168.0,"1B000928":178.5,"1B001271":168.0,"1B000927":178.5,"1D004514":7.29,"1C003206":42.0,"605291M002":187.95,"606333M":306.6,"607000M":298.0,"606140M":119.7,"605060M":65.28,"606143M":100.8,"606146M001":88.2,"606146M002":88.2,"1D004644":34.95,"606077M0003":110.25,"606078M0002":66.15,"606078M0003":66.15,"606078M0001":66.15,"605944M00A":69.3,"CM272958":330.75,"CM272959":330.75,"CM272960":330.75};
+const TB={"gts":{"beige avvolgente":{"p":[["CM328305","Top case"],["CM347101","Backrest (GTS)"],["606525M","Top case support, chrome"],["1B000681","Top case support, black"],["607581M","Top case inner mat"]],"n":"Holds 2 jet helmets or 1 flip-up helmet. Pick one support (chrome or black)."},"blu energico":{"p":[["CM328325","Top case"],["CM347101","Backrest (GTS)"],["606525M","Top case support, chrome"],["1B000681","Top case support, black"],["607581M","Top case inner mat"]],"n":"Holds 2 jet helmets or 1 flip-up helmet. Pick one support (chrome or black)."},"verde amabile":{"p":[["CM328313","Top case"],["CM347101","Backrest (GTS)"],["606525M","Top case support, chrome"],["1B000681","Top case support, black"],["607581M","Top case inner mat"]],"n":"Holds 2 jet helmets or 1 flip-up helmet. Pick one support (chrome or black)."},"bianco innocente":{"p":[["CM328302","Top case"],["CM347102","Backrest (GTS Super)"],["CM347107","Backrest (GTS SuperSport)"],["CM347106","Backrest (GTS SuperTech)"],["606525M","Top case support, chrome"],["1B000681","Top case support, black"],["607581M","Top case inner mat"]],"n":"Holds 2 jet helmets or 1 flip-up helmet. Pick one support (chrome or black)."},"rosso coraggioso":{"p":[["CM328314","Top case"],["CM347102","Backrest (GTS Super)"],["606525M","Top case support, chrome"],["1B000681","Top case support, black"],["607581M","Top case inner mat"]],"n":"Holds 2 jet helmets or 1 flip-up helmet. Pick one support (chrome or black)."},"nero convinto":{"p":[["CM328317","Top case"],["CM347102","Backrest (GTS Super)"],["606525M","Top case support, chrome"],["1B000681","Top case support, black"],["607581M","Top case inner mat"]],"n":"Holds 2 jet helmets or 1 flip-up helmet. Pick one support (chrome or black)."},"blu eclettico":{"p":[["CM328301","Top case"],["CM347107","Backrest (GTS SuperSport)"],["606525M","Top case support, chrome"],["1B000681","Top case support, black"],["607581M","Top case inner mat"]],"n":"Holds 2 jet helmets or 1 flip-up helmet. Pick one support (chrome or black)."},"verde ribelle":{"p":[["CM328323","Top case"],["CM347107","Backrest (GTS SuperSport)"],["606525M","Top case support, chrome"],["1B000681","Top case support, black"],["607581M","Top case inner mat"]],"n":"Holds 2 jet helmets or 1 flip-up helmet. Pick one support (chrome or black)."},"grigio travolgente matt":{"p":[["CM328310","Top case"],["CM347107","Backrest (GTS SuperSport)"],["606525M","Top case support, chrome"],["1B000681","Top case support, black"],["607581M","Top case inner mat"]],"n":"Holds 2 jet helmets or 1 flip-up helmet. Pick one support (chrome or black)."},"nero convinto matt":{"p":[["CM328315","Top case"],["CM347107","Backrest (GTS SuperSport)"],["606525M","Top case support, chrome"],["1B000681","Top case support, black"],["607581M","Top case inner mat"]],"n":"Holds 2 jet helmets or 1 flip-up helmet. Pick one support (chrome or black)."},"grigio ottimista matt":{"p":[["CM328311","Top case"],["CM347106","Backrest (GTS SuperTech)"],["606525M","Top case support, chrome"],["1B000681","Top case support, black"],["607581M","Top case inner mat"]],"n":"Holds 2 jet helmets or 1 flip-up helmet. Pick one support (chrome or black)."},"blu energico matt":{"p":[["CM328304","Top case"],["CM347106","Backrest (GTS SuperTech)"],["606525M","Top case support, chrome"],["1B000681","Top case support, black"],["607581M","Top case inner mat"]],"n":"Holds 2 jet helmets or 1 flip-up helmet. Pick one support (chrome or black)."},"verde 80th":{"p":[["CM328322","Top case"],["CM347109","Backrest (GTS 80th)"],["606525M","Top case support, chrome"],["1B000681","Top case support, black"],["607581M","Top case inner mat"]],"n":"Holds 2 jet helmets or 1 flip-up helmet. Pick one support (chrome or black)."}},"primavera":{"beige avvolgente":{"p":[["CM272950","Top case"],["CM273136","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."},"bianco innocente":{"p":[["CM272946","Top case"],["CM273136","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."},"nero convinto":{"p":[["CM272948","Top case"],["CM273136","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."},"verde amabile":{"p":[["CM272947","Top case"],["CM273136","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."},"blu energico":{"p":[["CM272949","Top case"],["CM273136","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."},"giallo disinvolto":{"p":[["CM272958","Top case"],["CM273136","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."},"blu energico matt":{"p":[["CM272952","Top case"],["CM273136","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."},"grigio ottimista matt":{"p":[["CM272960","Top case"],["CM273136","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."},"verde 80th":{"p":[["CM272962","Top case"],["CM273153","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."}},"sprint":{"verde ribelle":{"p":[["CM272959","Top case"],["CM273135","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."},"bianco innocente":{"p":[["CM272946","Top case"],["CM273135","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."},"nero convinto matt":{"p":[["CM272941","Top case"],["CM273135","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."},"blu eclettico":{"p":[["CM272956","Top case"],["CM273135","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."},"rosso coraggioso":{"p":[["CM272955","Top case"],["CM273135","Backrest"],["1B000815","Top case support, chrome"],["606002M","Top case support, black"],["605880M001","Top case inner bag"]],"n":"Holds 1 jet helmet. Pick one support (chrome or black)."}},"bv":{"grigio mercurio":{"p":[["CM323318","Painted 36 L top case"],["1B008655","OR: 52 L top case"],["CM319717","52 L color-matched cover"],["CM324708","52 L backrest"]],"n":"Choose the painted 36 L case, or the 52 L case with its matching cover and backrest."},"nero meteora":{"p":[["CM323316","Painted 36 L top case"],["1B008655","OR: 52 L top case"],["CM319707","52 L color-matched cover"],["CM324708","52 L backrest"]],"n":"Choose the painted 36 L case, or the 52 L case with its matching cover and backrest."},"verde jungle":{"p":[["CM323317","Painted 36 L top case"],["1B008655","OR: 52 L top case"],["CM319714","52 L color-matched cover"],["CM324708","52 L backrest"]],"n":"Choose the painted 36 L case, or the 52 L case with its matching cover and backrest."}},"liberty":{"nero abisso":{"p":[["1B012232","Standard top case (no install kit needed)"],["CM346201","Color-matched cover"],["CM260420","Backrest"]],"n":"The painted cover fits the standard top case."},"bianco luna":{"p":[["1B012232","Standard top case (no install kit needed)"],["CM346202","Color-matched cover"],["CM260420","Backrest"]],"n":"The painted cover fits the standard top case."},"nero meteora":{"p":[["1B012232","Standard top case (no install kit needed)"],["CM346203","Color-matched cover"],["CM260420","Backrest"]],"n":"The painted cover fits the standard top case."},"grigio materia":{"p":[["1B012232","Standard top case (no install kit needed)"],["CM346204","Color-matched cover"],["CM260420","Backrest"]],"n":"The painted cover fits the standard top case."}},"mp3":{"nero meteora":{"p":[["CM277547","Painted 37 L top case"],["1B010284","37 L top case support kit"],["607080M","37 L inner bag"]],"n":""},"blu oxygen matt":{"p":[["CM277549","Painted 37 L top case"],["1B010284","37 L top case support kit"],["607080M","37 L inner bag"]],"n":""},"grigio titanio":{"p":[["CM277548","Painted 37 L top case"],["1B010284","37 L top case support kit"],["607080M","37 L inner bag"]],"n":""}}};
+const TDESC={"CM272941":"TOP BOX PAINTED 32LT NERO CONVINTO MATT NV","CM272946":"TOP BOX PAINTED 32LT BIANCO INNOCENTE B04","CM272947":"TOP BOX PAINTED 32LT VERDE AMABILE VK","CM272948":"TOP BOX PAINTED 32LT NERO CONVINTO XN2","CM272949":"TOP BOX PAINTED 32LT BLU ENERGICO DK","CM272950":"TOP BOXES PAINTED 32LT - BEIGE AVVOLGENTE Q01","CM272952":"TOP BOX PAINTED 32LT BLU ENERGICO MATT DY","CM272955":"TOP BOXES PAINTED 32LT - ROSSO CORAGGIOSO R7","CM272956":"TOP BOX PAINTED 32LT BLU ECLETTICO A19","CM272958":"TOP BOX PAINTED 32LT - GIALLO DISINVOLTO","CM272959":"TOP BOX PAINTED 32LT - VERDE RIBELLE","CM272960":"TOP BOX PAINTED 32LT - GRIGIO OTTIMISTA MATT","CM328301":"TOP BOX - BLU ELETTRICO A19","CM328302":"TOP BOX - BIANCO INNOCENTE B04","CM328304":"TOP BOX - BLU ENERGICO MATT DY","CM328305":"TOP BOX - BEIGE AVVOLGENTE Q03","CM328310":"TOP BOX - GRIGO TRAVOLGENTE MATT HQ","CM328311":"TOP BOX - GRIGIO OTTIMISTA MATT G22","CM328313":"TOP BOX - VERDE AMABILE VK","CM328314":"TOP BOX - ROSSO CORRAGGIOSO R7","CM328317":"TOP BOX - NERO CONVINTO XN2","CM328323":"TOP BOX - VERDE RIBELLE","CM328325":"TOP BOX - BLU ENERGICO","1B000681":"REAR TOP BOX SUPPORT BLACK","1B000815":"TOP BOX SUPPORTS CHROME","606002M":"TOP BOX SUPPORTS BLACK","606525M":"REAR TOP BOX SUPPORT CHROMED","CM273135":"BACKREST SPRINT","CM273137":"BACKREST PRIMAVERA TECH / ELETTRICA","CM273152":"","CM347102":"GTS SUPER BACKREST","CM347106":"GTS SUPER TECH BACKREST","CM347111":"","1B008655":"Top Boxes Embossed 52 LT - Mechanical","1B012232":"STANDARD EMBOSSED TOP BOX - NO INSTALLATION KIT NEEDED","CM260420":"Backrest (Liberty)","CM319707":"PAINTED COVER - NERO METEORA","CM319714":"PAINTED COVER - VERDE JUNGLE XV7","CM319717":"PAINTED COVER - GREY G18","CM319718":"","CM319720":"","CM323316":"Top box painted 36 L, Nero Meteora","CM323317":"Top box painted 36 L, Verde Jungle","CM323318":"Top box painted 36 L, Grigio Mercurio","CM323321":"","CM324708":"BACKRESTS TOP BOX 52LT BLACK","CM324711":"","CM346201":"TOP BOX PAINTED COVER - NERO ABISSO (ND)","CM346202":"TOP BOX PAINTED COVER - GLOSSY WHITE (BR)","CM346203":"TOP BOX PAINTED COVER - NERO METEORA (NS)","CM346204":"TOP BOX PAINTED COVER - GRIGIO MATERIA (HY)","CM346205":"TOP BOX PAINTED COVER \u2013 BLU MATT RETRO D27","605880M001":"TOP BOX INNER BAG","607581M":"TOPBOX INNER MAT","CM272962":"TOP BOX PAINTED 80TH Anniversary","CM273136":"BACKREST PRIMAVERA","CM347107":"GTS SUPER SPORT BACKREST","CM328315":"TOP BOX - NERO CONVINTO MATT NV","CM347101":"GTS BACKREST","CM347109":"GTS 80th Anniversary backrest","CM277548":"PAINTED TOP BOX 37LT EZ MP3 GRIGIO TITANIO","CM277549":"PAINTED TOP BOX 37LT D12 MP3BLU OXYGEN MATT","607080M":"INNER BAG FOR TOP BOX 37 LT","CM273153":"Backrest Primavera 80th Anniversary","CM328322":"TOP BOX - GTS 80TH ANNIVERSARY","1B010284":"KIT SUPPORT TOP BOX 37LT","CM277547":"PAINTED TOP BOX 37LT NO MP3 530 EXCLUSIVE NERO METEORA"};
+const TIMG=new Set(["1B000681","1B000815","1B008655","1B012232","606002M","606525M","CM260420","CM272941","CM272946","CM272947","CM272948","CM272949","CM272950","CM272952","CM272955","CM272956","CM272958","CM272959","CM272960","CM273135","CM273137","CM273152","CM319707","CM319714","CM319717","CM319718","CM319720","CM323316","CM323317","CM323318","CM323321","CM324708","CM324711","CM328301","CM328302","CM328304","CM328305","CM328310","CM328311","CM328313","CM328314","CM328317","CM328323","CM328325","CM346201","CM346202","CM346203","CM346204","CM346205","CM347102","CM347106","CM347111"]);
+const SPEC={
+rsv4:[['Engine','1,099cc liquid-cooled 65° V4, DOHC'],['Power','217 hp'],['Torque','92 lb-ft'],['Transmission','6-speed, quickshifter up/down'],['Seat height','33.1 in'],['Weight','450 lb wet'],['Fuel capacity','4.8 gal']],
+rsv4f:[['Engine','1,099cc liquid-cooled 65° V4, DOHC'],['Power','220 hp'],['Torque','92 lb-ft'],['Transmission','6-speed, quickshifter up/down'],['Seat height','33.1 in'],['Weight','445 lb wet (forged wheels)'],['Fuel capacity','4.8 gal']],
+tuonov4:[['Engine','1,099cc liquid-cooled 65° V4, DOHC'],['Power','180 hp'],['Torque','89 lb-ft @ 9,600 rpm'],['Transmission','6-speed, quickshifter up/down'],['Seat height','32.5 in'],['Weight','465 lb wet'],['Fuel capacity','4.8 gal']],
+tuonov4f:[['Engine','1,099cc liquid-cooled 65° V4, DOHC'],['Power','180 hp'],['Torque','89 lb-ft @ 9,600 rpm'],['Transmission','6-speed, quickshifter up/down'],['Seat height','32.5 in'],['Weight','460 lb wet (semi-active Öhlins)'],['Fuel capacity','4.8 gal']],
+rs660:[['Engine','659cc liquid-cooled parallel twin, 270° crank'],['Power','105 hp'],['Torque','52 lb-ft'],['Transmission','6-speed'],['Seat height','32.3 in'],['Weight','403 lb wet'],['Fuel capacity','4.0 gal']],
+rs660pi:[['Engine','659cc liquid-cooled parallel twin, 270° crank'],['Power','105 hp'],['Torque','52 lb-ft'],['Transmission','6-speed, quickshifter up/down'],['Seat height','32.3 in'],['Weight','403 lb wet'],['Fuel capacity','4.0 gal']],
+rs660f:[['Engine','659cc liquid-cooled parallel twin, 270° crank'],['Power','105 hp'],['Torque','52 lb-ft'],['Transmission','6-speed, quickshifter up/down'],['Seat height','32.3 in'],['Weight','399 lb wet'],['Fuel capacity','4.0 gal']],
+tuono660:[['Engine','659cc liquid-cooled parallel twin, 270° crank'],['Power','105 hp'],['Torque','49 lb-ft'],['Transmission','6-speed, quickshifter up/down'],['Seat height','32.3 in'],['Weight','399 lb wet'],['Fuel capacity','4.0 gal']],
+tuareg:[['Engine','659cc liquid-cooled parallel twin, 270° crank'],['Power','80 hp'],['Torque','52 lb-ft'],['Transmission','6-speed'],['Seat height','33.9 in (Rally 35.9 in)'],['Weight','450 lb wet (Rally 439 lb)'],['Fuel capacity','4.75 gal']],
+rs457:[['Engine','457cc liquid-cooled parallel twin, DOHC'],['Power','48 hp @ 9,400 rpm'],['Torque','32 lb-ft @ 6,700 rpm'],['Transmission','6-speed, assist/slipper clutch'],['Seat height','31.5 in'],['Weight','385 lb curb'],['Fuel capacity','3.4 gal']],
+tuono457:[['Engine','457cc liquid-cooled parallel twin, DOHC'],['Power','48 hp @ 9,400 rpm'],['Torque','32 lb-ft @ 6,700 rpm'],['Transmission','6-speed, assist/slipper clutch'],['Seat height','31.5 in'],['Weight','386 lb wet'],['Fuel capacity','3.4 gal']],
+srgt:[['Engine','399cc liquid-cooled single'],['Power','36 hp @ 7,500 rpm'],['Transmission','CVT automatic'],['Weight','410 lb'],['Fuel capacity','3.2 gal'],['Fuel economy','~62 mpg'],['Ground clearance','7.5 in'],['Top speed','~87 mph']],
+stelvio:[['Engine','1,042cc liquid-cooled 90° transverse V-twin'],['Power','115 hp @ 8,700 rpm'],['Torque','77 lb-ft @ 6,750 rpm'],['Transmission','6-speed, shaft drive (quickshifter optional)'],['Seat height','32.7 in'],['Weight','542 lb curb'],['Fuel capacity','5.5 gal']],
+v100:[['Engine','1,042cc liquid-cooled 90° transverse V-twin'],['Power','115 hp @ 8,700 rpm'],['Torque','77 lb-ft @ 6,750 rpm'],['Transmission','6-speed, shaft drive'],['Seat height','32.1 in'],['Weight','513 lb wet'],['Fuel capacity','4.5 gal']],
+v100s:[['Engine','1,042cc liquid-cooled 90° transverse V-twin'],['Power','115 hp @ 8,700 rpm'],['Torque','77 lb-ft @ 6,750 rpm'],['Transmission','6-speed, shaft drive, quickshifter'],['Seat height','32.1 in'],['Weight','513 lb wet'],['Fuel capacity','4.5 gal']],
+v85:[['Engine','853cc air-cooled 90° transverse V-twin'],['Power','80 hp @ 7,750 rpm'],['Torque','61 lb-ft @ 5,100 rpm'],['Transmission','6-speed, shaft drive'],['Seat height','32.7 in'],['Weight','498 lb curb'],['Fuel capacity','6.1 gal']],
+v85tt:[['Engine','853cc air-cooled 90° transverse V-twin'],['Power','80 hp @ 7,750 rpm'],['Torque','61 lb-ft @ 5,100 rpm'],['Transmission','6-speed, shaft drive'],['Seat height','32.7 in'],['Weight','507 lb curb'],['Fuel capacity','6.1 gal']],
+v85travel:[['Engine','853cc air-cooled 90° transverse V-twin'],['Power','80 hp @ 7,750 rpm'],['Torque','61 lb-ft @ 5,100 rpm'],['Transmission','6-speed, shaft drive'],['Seat height','32.7 in'],['Weight','536 lb curb'],['Fuel capacity','6.1 gal']],
+trip:[['Engine','457cc liquid-cooled parallel twin, 270° crank'],['Power','48 hp @ 9,400 rpm'],['Torque','32 lb-ft @ 6,700 rpm'],['Seat height','31.1 in (30.3 / 32.3 in optional)'],['Weight','397 lb curb'],['Fuel capacity','4.0 gal'],['Arrives','Early 2027; US specs to be confirmed']],
+v7:[['Engine','853cc air-cooled 90° transverse V-twin'],['Power','67 hp @ 6,900 rpm'],['Torque','58 lb-ft @ 4,400 rpm'],['Transmission','6-speed, shaft drive'],['Seat height','30.7 in'],['Weight','481 lb wet (Special 492 lb)'],['Fuel capacity','5.5 gal']],
+v7sport:[['Engine','853cc air-cooled 90° transverse V-twin'],['Power','67 hp @ 6,900 rpm'],['Torque','58 lb-ft @ 4,400 rpm'],['Transmission','6-speed, shaft drive'],['Seat height','30.7 in'],['Weight','485 lb wet'],['Fuel capacity','5.5 gal']],
+gts:[['Engine','310cc liquid-cooled single, 4 valves'],['Power','25 hp @ 6,500 rpm'],['Torque','21 lb-ft @ 5,250 rpm'],['Transmission','CVT automatic'],['Seat height','31.1 in'],['Weight','359 lb wet'],['Fuel capacity','2.2 gal'],['Top speed','~79 mph']],
+gtv:[['Engine','310cc liquid-cooled single, 4 valves'],['Power','25 hp @ 6,500 rpm'],['Torque','21 lb-ft @ 5,250 rpm'],['Transmission','CVT automatic'],['Seat height','31.1 in'],['Fuel capacity','2.2 gal'],['Top speed','~79 mph']],
+sprint:[['Engine','150: 155cc air-cooled single, 3 valves'],['Power','150: 12.5 hp · 50: ~3 hp'],['Transmission','CVT automatic'],['Seat height','31.1 in'],['Weight','260 lb dry (150)'],['Fuel capacity','2.1 gal'],['Fuel economy','~87 mpg (150)'],['Top speed','150: ~59 mph · 50: ~40 mph']],
+primavera:[['Engine','150: 155cc air-cooled single, 3 valves'],['Power','150: 12.5 hp · 50: ~3 hp'],['Transmission','CVT automatic'],['Seat height','31.1 in'],['Weight','258 lb dry (150)'],['Fuel capacity','2.1 gal'],['Fuel economy','~87 mpg (150)'],['Top speed','150: ~59 mph · 50: ~40 mph']],
+bv:[['Engine','399cc liquid-cooled single, 4 valves'],['Power','35 hp @ 7,500 rpm'],['Torque','28 lb-ft @ 5,500 rpm'],['Transmission','CVT automatic'],['Seat height','31.1 in'],['Weight','430 lb curb'],['Fuel capacity','3.2 gal'],['Top speed','~90 mph']],
+liberty:[['Engine','150: 155cc air-cooled single, 3 valves'],['Power','150: 12.9 hp · 50: ~3 hp'],['Transmission','CVT automatic'],['Seat height','31.1 in'],['Weight','255 lb dry (150)'],['Fuel capacity','1.6 gal'],['Wheels','16-inch front / 14-inch rear'],['Top speed','150: ~61 mph']],
+p1:[['Motor','Electric hub motor, 2 kW (3 kW peak)'],['Battery','Removable 2.3 kWh lithium-ion'],['Range','~53 miles Eco (claimed)'],['Seat height','30.3 in'],['Weight','207 lb'],['Top speed','37 mph']],
+mp3:[['Engine','530cc liquid-cooled single, 4 valves'],['Power','44 hp @ 7,250 rpm'],['Torque','~37 lb-ft @ 5,250 rpm'],['Transmission','CVT automatic, reverse gear'],['Seat height','31.1 in'],['Weight','617 lb wet'],['Fuel capacity','3.6 gal'],['Top speed','~90 mph']]
+};
+const SPIN={"gts": {"c": "Rosso Coraggioso", "f": ["img/gts__Rosso_Coraggioso.jpg", "img/spin/gts_FR.jpg", "img/spin/gts_F.jpg", "img/spin/gts_FL.jpg", "img/spin/gts_L.jpg", "img/spin/gts_BL.jpg", "img/spin/gts_B.jpg", "img/spin/gts_BR.jpg"]}, "tuareg": {"c": "Rally", "f": ["img/tuareg__Rally.jpg", "img/spin/tuareg_FR.jpg", "img/spin/tuareg_F.jpg", "img/spin/tuareg_FL.jpg", "img/spin/tuareg_L.jpg", "img/spin/tuareg_BL.jpg", "img/spin/tuareg_BR.jpg"]}, "v7": {"c": "Bianco 1969", "f": ["img/v7__Bianco_1969.jpg", "img/spin/v7_FR.jpg", "img/spin/v7_F.jpg", "img/spin/v7_FL.jpg", "img/spin/v7_L.jpg", "img/spin/v7_BR.jpg"]}, "v100": {"c": "Blu Oceano", "f": ["img/v100__Blu_Oceano.jpg", "img/spin/v100_FR.jpg", "img/spin/v100_F.jpg", "img/spin/v100_FL.jpg", "img/spin/v100_L.jpg", "img/spin/v100_BR.jpg"]}, "tuonov4": {"c": "Scorpion Yellow", "f": ["img/tuonov4__Scorpion_Yellow.jpg", "img/spin/tuonov4_FR.jpg", "img/spin/tuonov4_F.jpg", "img/spin/tuonov4_FL.jpg", "img/spin/tuonov4_L.jpg", "img/spin/tuonov4_BR.jpg"]}, "rs457": {"c": "Replica", "f": ["img/rs457__Replica.jpg", "img/spin/rs457_FR.jpg", "img/spin/rs457_F.jpg", "img/spin/rs457_FL.jpg", "img/spin/rs457_BR.jpg"]}, "srgt": {"c": "Rally Replica", "f": ["img/srgt__Rally_Replica.jpg", "img/spin/srgt_FR.jpg", "img/spin/srgt_F.jpg", "img/spin/srgt_FL.jpg", "img/spin/srgt_BR.jpg"]}, "rs660": {"c": "Blue Marlin", "f": ["img/rs660__Blue_Marlin.jpg", "img/spin/rs660_FR.jpg", "img/spin/rs660_F.jpg", "img/spin/rs660_FL.jpg", "img/spin/rs660_BR.jpg"]}, "v100s": {"c": "Verde Ghiaccio", "f": ["img/v100s__Verde_Ghiaccio.jpg", "img/spin/v100s_FR.jpg", "img/spin/v100s_F.jpg", "img/spin/v100s_FL.jpg", "img/spin/v100s_L.jpg", "img/spin/v100s_B.jpg", "img/spin/v100s_BR.jpg"]}, "v7sport": {"c": "Verde Legnano", "f": ["img/v7sport__Verde_Legnano.jpg?v=2", "img/spin/v7sport_FR.jpg?v=2", "img/spin/v7sport_F.jpg?v=2", "img/spin/v7sport_FL.jpg?v=2", "img/spin/v7sport_L.jpg?v=2", "img/spin/v7sport_BL.jpg?v=2", "img/spin/v7sport_B.jpg?v=2", "img/spin/v7sport_BR.jpg?v=2"]}, "rsv4f": {"c": "Shakedown Indigo", "f": ["img/rsv4f__Shakedown_Indigo.jpg", "img/spin/rsv4f_FR.jpg?v=3", "img/spin/rsv4f_F.jpg?v=3", "img/spin/rsv4f_FL.jpg?v=3", "img/spin/rsv4f_L.jpg?v=3", "img/spin/rsv4f_BR.jpg?v=3"]}, "tuonov4f": {"c": "Shakedown Indigo", "f": ["img/tuonov4f__Shakedown_Indigo.jpg", "img/spin/tuonov4f_FR.jpg?v=3", "img/spin/tuonov4f_F.jpg?v=3", "img/spin/tuonov4f_FL.jpg?v=3", "img/spin/tuonov4f_BR.jpg?v=3"]}, "rs660f": {"c": "Shakedown Yellow", "f": ["img/rs660f__Shakedown_Yellow.jpg", "img/spin/rs660f_FR.jpg?v=3", "img/spin/rs660f_F.jpg?v=3", "img/spin/rs660f_FL.jpg?v=3", "img/spin/rs660f_BR.jpg?v=3"]}, "tuono660": {"c": "Shakedown Yellow", "f": ["img/tuono660__Shakedown_Yellow.jpg", "img/spin/tuono660_FR.jpg?v=3", "img/spin/tuono660_F.jpg?v=3", "img/spin/tuono660_FL.jpg?v=3", "img/spin/tuono660_BR.jpg?v=3"]}, "sprint": {"c": "Verde Ribelle", "f": ["img/sprint__Verde_Ribelle.jpg", "img/spin/sprint_FR.jpg?v=3", "img/spin/sprint_F.jpg?v=3", "img/spin/sprint_FL.jpg?v=3", "img/spin/sprint_L.jpg?v=3"]}, "primavera": {"c": "Giallo Disinvolto", "f": ["img/primavera__Giallo_Disinvolto.jpg", "img/spin/primavera_FR.jpg", "img/spin/primavera_F.jpg", "img/spin/primavera_FL.jpg", "img/spin/primavera_L.jpg"]}, "v85tt": {"c": "Giallo Wadi", "f": ["img/v85tt__Giallo_Wadi.jpg", "img/spin/v85tt_FR.jpg?v=3", "img/spin/v85tt_F.jpg?v=3", "img/spin/v85tt_FL.jpg?v=3"]}, "v85": {"c": "Verde Legnano", "f": ["img/v85__Verde_Legnano.jpg", "img/spin/v85_FR.jpg", "img/spin/v85_FL.jpg", "img/spin/v85_BL.jpg"]}, "v85travel": {"c": "Blu Zefiro", "f": ["img/v85travel__Blu_Zefiro.jpg", "img/spin/v85travel_FR.jpg", "img/spin/v85travel_FL.jpg", "img/spin/v85travel_BL.jpg"]}, "stelvio": {"c": "Grigio Climbing", "f": ["img/stelvio__Grigio_Climbing.jpg", "img/spin/stelvio_FR.jpg", "img/spin/stelvio_FL.jpg", "img/spin/stelvio_BL.jpg"]}, "rsv4": {"c": "Stingray Blue", "f": ["img/rsv4__Stingray_Blue.jpg", "img/spin/rsv4_FR.jpg", "img/spin/rsv4_F.jpg", "img/spin/rsv4_FL.jpg"]}, "liberty": {"c": "Bianco Luna", "f": ["img/liberty__Bianco_Luna.jpg", "img/spin/liberty_FR.jpg?v=3", "img/spin/liberty_F.jpg?v=3", "img/spin/liberty_FL.jpg?v=3"]}, "mp3": {"c": "Blu Oxygen Matt", "f": ["img/mp3__Blu_Oxygen_Matt.jpg", "img/spin/mp3_FR.jpg", "img/spin/mp3_BR.jpg"]}, "bv": {"c": "Blu Zaffiro", "f": ["img/bv__Blu_Zaffiro.jpg", "img/spin/bv_FR.jpg", "img/spin/bv_FL.jpg"]}};</script>
+<script>
+{
+const P={
+ gucciardi:{n:'Andrea Gucciardi',t:'CEO',d:'Leadership',r:['Oversees Piaggio Group Americas']},
+ pugliese:{n:'Enrico Maria Pugliese',t:'CFO',d:'Leadership'},
+ nurcellari:{n:'Enea Nurcellari',t:'Head of Human Resources & General Affairs Manager',d:'HR & Legal',e:'enea.nurcellari@us.piaggio.com',p:'917-803-7469',r:['Human resources','General affairs','Legal & MAP violations']},
+ angeli:{n:'Michael Angeli',t:'Vice President of Sales North America',d:'Vehicle Sales',e:'michael.angeli@us.piaggio.com',r:['Sales operations']},
+ marsh:{n:'Joshua Marsh',t:'Director of Sales North America & RSM (Northeast)',d:'Vehicle Sales',e:'joshua.marsh@us.piaggio.com',p:'917-326-9163',r:['National sales operations','Vehicle sales & support'],rsm:'Northeast'},
+ coleman:{n:'Brendon Coleman',t:'Country Manager (Canada)',d:'Vehicle Sales',e:'brendon.coleman@us.piaggio.com',p:'917-803-5788',r:['Vehicle sales & support for Canada'],rsm:'Canada'},
+ chaney:{n:'David Chaney',t:'Regional Sales Manager (West Coast)',d:'Vehicle Sales',e:'david.chaney@us.piaggio.com',p:'646-315-2411',r:['Vehicle sales & support'],rsm:'West Coast'},
+ gerbino:{n:'Michael Gerbino',t:'Regional Sales Manager (South Central)',d:'Vehicle Sales',e:'michael.gerbino@us.piaggio.com',p:'917-459-1567',r:['Vehicle sales & support'],rsm:'South Central'},
+ cassidy:{n:'Ryan Cassidy',t:'Regional Sales Manager (Southeast)',d:'Vehicle Sales',e:'ryan.cassidy@us.piaggio.com',p:'917-443-9972',r:['Vehicle sales & support'],rsm:'Southeast'},
+ julliard:{n:'Thierry Julliard',t:'New Dealer Onboarding Sales Manager · Director of Network Development',d:'Vehicle Sales',rsm:'New dealer onboarding',e:'thierry.julliard@us.piaggio.com',p:'917-803-0925',r:['Dealer onboarding','Network strategy','New dealer training & portal training','Program compliance','Dealer license, DMV & state paperwork']},
+ fassina:{n:'Cecilia Fassina',t:'Brand & Trade Manager',d:'Marketing',e:'cecilia.fassina@us.piaggio.com',p:'917-494-8682',r:['Brand guidelines & brand image','Partnerships & sponsorships','Event organization','Dealer communication & activities']},
+ ryan:{n:'Edward Ryan',t:'Digital Marketing Manager',d:'Marketing',e:'edward.ryan@us.piaggio.com',p:'917-459-0240',r:['Website administrator','Advertising manager','Marketing materials & training','Email marketing']},
+ davis:{n:'Scott Davis',t:'Product & Digital Specialist',d:'Marketing',e:'scott.davis@us.piaggio.com',p:'917-803-1215',r:['Website issues or concerns','Hangtags, brochures, promotional creatives','Social media']},
+ pivarnik:{n:'Anika Pivarnik',t:'Vespa Brand Manager',d:'Marketing',e:'anika.pivarnik@us.piaggio.com',p:'646-315-0639',r:['Vespa brand']},
+ aramayo:{n:'Guillermo “Willy” Aramayo',t:'Customer Care',d:'Customer Care',e:'guillermo.aramayo@us.piaggio.com',p:'917-459-0715',only:'Dealers only — not for customer use',r:['Oversees Customer Care US & Canada','Ecommerce assistance','MAP policy']},
+ espinoza:{n:'Steven Espinoza',t:'Customer Care Specialist',d:'Customer Care',e:'steven.espinoza@us.piaggio.com',p:'212-380-4400',r:['Ecommerce / online order assistance','Promotional crediting assistance','Event assistance']},
+ todescato:{n:'Alessandro Todescato',t:'Head of Aftersales & Parts & Accessories',d:'Aftersales, Parts & Accessories',e:'alessandro.todescato@us.piaggio.com',p:'917-803-7229',r:['Oversees Aftersales, Parts & Accessories']},
+ larson:{n:'Erik Larson',t:'Director After Sales & Warranty Admin',d:'Aftersales, Parts & Accessories',e:'erik.larson@us.piaggio.com',p:'917-459-1463',r:['Oversees the Technical Department','Warranty claim approvals','DIT claims support & document submissions']},
+ needham:{n:'Sean Needham',t:'Technical Trainer & Rep (West Coast USA, Western Canada, LATAM)',d:'Aftersales, Parts & Accessories',e:'sean.needham@us.piaggio.com',p:'917-803-7431',r:['Technical dealer support','Technical training certification & enrollment']},
+ friedman:{n:'Bradley Friedman',t:'Technical Service Manager (Southeast USA & Puerto Rico)',d:'Aftersales, Parts & Accessories',e:'bradley.friedman@us.piaggio.com',p:'917-803-6077',r:['Technical dealer support']},
+ corcoran:{n:'Mark Corcoran',t:'Technical Rep (Northeast USA & Eastern Canada)',d:'Aftersales, Parts & Accessories',e:'mark.corcoran@us.piaggio.com',p:'917-803-0290',r:['Technical dealer support']},
+ liu:{n:'Tony Liu',t:'Technical Rep (North & South Central USA, Central Canada)',d:'Aftersales, Parts & Accessories',e:'tony.liu@us.piaggio.com',p:'917-696-1514',r:['Technical dealer support','Technical dealer & sales training','Help submitting claims']},
+ arellano:{n:'Victor Arellano',t:'Technical Rep (Latin America)',d:'Aftersales, Parts & Accessories',e:'victor.arellano@us.piaggio.com',p:'347-899-1101',r:['Technical dealer support']},
+ digregoli:{n:'Emanuele Di Gregoli',t:'Spare Parts & Accessories Manager',d:'Aftersales, Parts & Accessories',e:'emanuele.digregoli@us.piaggio.com',p:'917-494-7302',r:['Parts & accessories support & inquiries']},
+ culliver:{n:'William Culliver',t:'Spare Parts & Accessories Specialist',d:'Aftersales, Parts & Accessories',e:'william.culliver@us.piaggio.com',p:'917-319-1452',r:['Parts & accessories support & inquiries']},
+ ronco:{n:'Andrea Ronco',t:'Spare Parts & Accessories Specialist',d:'Aftersales, Parts & Accessories',e:'andrea.ronco@us.piaggio.com',p:'',r:['Parts & accessories support & inquiries']},
+ johnston:{n:'Kevin Johnston',t:'Director of Dealer Development US & Canada',d:'Dealer Development',e:'kevin.johnston@us.piaggio.com',p:'917-242-9670',r:['Network expansion','Territory analysis','Franchise compliance']},
+ bible:{n:'John Bible',t:'Dealer Development Recruiter',d:'Dealer Development',e:'john.bible@us.piaggio.com',p:'618-697-1938',r:['Prospecting & recruiting new dealers','New dealer applications','Dealer onboarding']},
+ fouchek:{n:'Shea Fouchek',t:'Dealer Development Manager',d:'Dealer Development',e:'shea.fousheck@us.piaggio.com',p:'917-242-9670',r:['Prospecting & recruiting new dealers']},
+ woods:{n:'Tasha Woods',t:'Logistics Manager',d:'Vehicle Logistics',e:'tasha.woods@us.piaggio.com',p:'917-403-2951',r:['Vehicle shipments','Missing vehicle shipments']},
+ braaten:{n:'Catherine Braaten',t:'Logistics Coordinator',d:'Vehicle Logistics',e:'catherine.braaten@us.piaggio.com',p:'917-494-9793',r:['Vehicle shipments','Missing vehicle shipments']},
+ 
+ rosa:{n:'Emanuele Rosa',t:'Financial Controller',d:'Accounting',e:'emanuele.rosa@us.piaggio.com'},
+ rosato:{n:'Sofia Rosato',t:'Senior Accountant',d:'Accounting',e:'sofia.rosato@us.piaggio.com',p:'917-696-1808',r:['Dealer statements & invoices (with your RSM)','Credit payouts','Accounting assistance']},
+ hameli:{n:'Migena Hameli',t:'Accounts Payable',d:'Accounting',e:'migena.hameli@us.piaggio.com'},
+ mkt:{n:'Marketing inbox',t:'All promotional credits, first responder & military credits, general marketing questions',d:'Inbox',e:'marketing@us.piaggio.com'},
+ cc:{n:'Customer Care',t:'Customer warranty issues, Lemon Law, complaints & general inquiries — give this to customers',d:'Inbox',e:'customercare@us.piaggio.com',p:'212-380-4400'},
+ pegasus:{n:'Pegasus Logistics',t:'BOL requests — include the VIN in question',d:'Inbox',e:'piaggio@pegasuslogistics.com'},
+ mso:{n:'MSO requests',t:'Missing, duplicate or demo MSO/MCO requests (not for missing vehicle shipments)',d:'Inbox',e:'mso@us.piaggio.com'}
+};
+
+const L={
+ msotopic:['How to request an MSO for a sold demo','#mso'],
+ ecu:['ECU unlock videos & PDFs','https://drive.google.com/drive/folders/1JXcxAi_fhqLYd1AqgFVICip2qmxsw9vn'],
+ portal:['Dealer Portal','https://dealerportal.piaggiogroup.com/'],
+ regvid:['Video: How to register a motorcycle','https://youtu.be/rmtPDSta69w'],
+ ewvid:['Video: Selling an extended warranty','https://youtu.be/JcxeGozS_AQ'],
+ ewdocs:['Extended warranty required documents','https://drive.google.com/drive/folders/18iJOEgHGWJz8hib1tYlKChoCo2krGEQ1?usp=drive_link'],
+ acct:['Video: Accounting in the Dealer Portal','https://share.vidyard.com/watch/iUs3ifyjg3cX8yM5qVczU?'],
+ promo:['Monthly promo marketing portal','https://drive.google.com/drive/u/1/folders/1vj0zeaJL6Nz1LxcBetOU-nVFncQDEVM4'],
+ mktportal:['Marketing portal: photos, logos, co-op, hangtags','https://drive.google.com/drive/folders/1exmft5Yhljytzd6Q78lru6TVXTCJRmZT?usp=drive_link'],
+ pads:['Video: Tech PADS reports','https://youtu.be/AV-ATPSQYBs?si=BgfhyqlPu9LSZUU8'],
+ techtrain:['Video: Enroll in tech training','https://youtu.be/BfQBc-3o86g'],
+ pegasus:['Pegasus tracking portal','https://partners.pegasuslogistics.com'],
+ wproc:['Video: Warranty procedures','https://youtu.be/ZhnWhsNBHRo'],
+ recall:['Video: Recall review','https://youtu.be/jusNMdRk1pc'],
+ order:['Video: Order parts & accessories','https://youtu.be/tTk_WwPlHS0'],
+ ret:['Video: Return parts & accessories','https://www.youtube.com/watch?v=0LwaSPbRYnA'],
+ aprilia:['Aprilia.com (US)','https://www.aprilia.com/'],
+ guzzi:['Motoguzzi.com (US)','https://www.motoguzzi.com/'],
+ vespa:['Vespa.com (US)','https://www.vespa.com/'],
+ piaggio:['Piaggio.com (US)','https://www.piaggio.com/']
+};
+
+const T=[
+ {id:'online-orders',t:'Online ordering',s:'Placing and confirming online orders, flooring terms and order ETAs.',
+  b:[{q:'I want to place an online order and confirm it.',steps:['Place the order online.','Watch for the confirmation email sent to the dealership.','Reply to that email to confirm. If you don’t receive and reply to the confirmation, the order has not been placed.'],
+   pts:['Allocations and all other orders go through your RSM.','Online order ETAs: check with Steven Espinoza. For all other orders, contact your RSM or check the Pegasus portal.'],
+   notes:[['Flooring','Online orders only come with 60 days flooring.']]}],
+  links:['pegasus'],c:['espinoza'],rsm:1},
+ {id:'customer-issues',t:'Customer issues & complaints',s:'Warranty problems, Lemon Law and complaints that need corporate.',
+  b:[{q:'A customer has an issue that corporate needs to handle.',steps:['For warranty issues, Lemon Law or any other complaint about their product, have the customer contact Customer Care directly.','Give them the phone number 212-380-4400 or the email customercare@us.piaggio.com.','If you need to talk to Customer Care yourself as a dealer, contact Willy Aramayo.'],
+   notes:[['Dealers only','Willy’s direct line is for dealers. Don’t give it to customers.']]}],
+  c:['cc','aramayo']},
+ {id:'promo-credits',t:'Promotional credits',s:'Demo, first responder and military credits — where to send them.',
+  b:[{q:'How do I submit Demo or First Responder credits?',steps:['Gather the bill of sale and supporting documents (for example a military or police ID).','Email everything to marketing@us.piaggio.com. All promotional credits go to this inbox only.','Customer Care reviews and approves or denies the credit.','For follow-up, contact Steven Espinoza.'],
+   pts:['Wholesale, retail and performance credit issues: speak with your RSM.']}],
+  c:['mkt','espinoza'],rsm:1},
+ {id:'ecu-unlock',t:'Unlocking an ECU',s:'Why a unit won’t unlock and how to do it in PADS.',
+  b:[{q:'How do I unlock an ECU?',steps:['Warranty register the unit first. A unit can’t be unlocked until it’s registered.','Open your PADS tool and unlock the ECU.','Use the videos and PDFs in the ECU folder for step-by-step help.'],
+   notes:[['Still stuck?','Contact your regional Technical Rep.']]}],
+  links:['ecu','portal'],c:['needham','friedman','corcoran','liu','arellano'],ch:'Contact your regional Technical Rep'},
+ {id:'demo-units',t:'Registering a demo unit',s:'Demo registration, unlocking for test rides and selling the demo.',
+  b:[{q:'I just received a demo unit. How do I register it as a demo?',steps:['In the Dealer Portal, open the regular warranty registration drop-down.','Choose option #43, “Dealer Demonstrators”. The bike is registered to the dealership.','Unlock the ECU in PADS so customers can ride it.','When you sell it, register it again using option #73, “Dealer Sale/Used Test Ride”. This moves it into the customer’s name and counts as that month’s warranty registration.'],
+   notes:[['Warranty starts right away','Registering as a demo starts the two-year warranty immediately.'],['Doesn’t count yet','A demo registration does NOT count as a warranty registration. It only counts once it’s registered to a customer.']]},
+  {q:'What if I don’t register it as a demo?',pts:['You get 20 starts per unit, and you can reset to 20 as often as you need.','Upside: you don’t burn any warranty on the bike.','Not best practice: if a customer is on start #20 and stalls or stops for a break, start #21 won’t turn the bike over and they’re stuck on the road.']},
+  {q:'Demo MSOs and pricing',pts:['Demo units don’t ship with an MSO. You get it when the bike is sold — see the MSO topic.','Demo units are invoiced at a 7% discount.','To see which demo units you have in stock, contact your RSM.']}],
+  links:['msotopic','portal','ecu'],c:['julliard','mso'],rsm:1},
+ {id:'dealer-portal',t:'Dealer Portal & registration',s:'Registering, invoices, credits, claims and portal training.',
+  b:[{q:'Where can I register or transfer bikes, see invoices and credits, or process claims?',pts:['Use the Dealer Portal for all of these.','Watch the registration video for a walk-through.','Need help or one-on-one training? Contact your RSM or Thierry Julliard.']}],
+  links:['portal','regvid','acct'],c:['julliard'],rsm:1},
+ {id:'dealer-transfers',t:'Dealer transfers & floorplan',s:'Moving a unit between dealers and paying for it.',
+  b:[{q:'How do I process a dealer transfer?',steps:['Start the same way you register a motorcycle in the Dealer Portal.','In the drop-down, choose “Dealer Sale to another Dealer” if you’re selling, or “Dealer Purchase from another Dealer” if you’re buying.','Enter the other dealer’s code. Ask the dealer or your RSM if you don’t have it.','Make sure the other dealer completes their side too.'],
+   notes:[['Both sides required','The transfer only processes when both dealers complete it.']]},
+  {q:'How do I pay for a unit or move it onto my floorplan?',pts:['Option 1: cut a check to the other dealer for the amount due.','Option 2: if both dealers use the same flooring company (for example Wells Fargo), transfer it on the banking portal using each dealer’s account numbers.','Different floorplan companies? Ask your RSM for a return and re-invoice, or use option 1.']}],
+  links:['portal','regvid'],c:[],rsm:1},
+ {id:'extended-warranty',t:'Selling extended warranty',s:'How to sell OEM extended warranty and set pricing.',
+  b:[{q:'How do I properly sell an extended OEM warranty?',steps:['Watch the how-to video.','Download the required documents from the Google Drive folder.','Set your price. Extended warranty pricing is set at the dealer level; documents show suggested MSRP only.'],
+   notes:[['Pricing isn’t public','Piaggio Group extended warranty MSRPs are not shown to consumers.']]}],
+  links:['ewvid','ewdocs'],c:[],rsm:1},
+ {id:'dit-claims',t:'Damaged or incomplete shipments (DIT)',s:'A bike arrived damaged or missing parts.',
+  b:[{q:'A bike arrived damaged or with missing parts. What now?',steps:['Photograph both the outside and the inside of the crate.','Submit the claim through warranty.','For help submitting the claim, contact Erik Larson.'],
+   pts:['For help with a BOL (bill of lading), contact the Logistics team: Tasha Woods or Catherine Braaten.'],
+   notes:[['Extreme damage','Call your RSM immediately, before the delivery driver leaves. If you can’t reach your RSM, contact Logistics.']]}],
+  links:['wproc'],c:['woods','braaten','larson'],rsm:1},
+ {id:'missing-credits',t:'Missing credits & accounting',s:'Credit timing, military credits and payout questions.',
+  b:[{q:'I think I’m missing a credit.',steps:['Contact your RSM to confirm the process.','For military credits, make sure you emailed marketing@us.piaggio.com and got a response. No response? Follow up with Steven Espinoza.','For payouts or other accounting help, contact Sofia Rosato.'],
+   notes:[['When credits pay','All credits are paid between the 15th and 30th of the following month.']],
+   pts:['Questions about statements and invoices go to your RSM and Sofia Rosato.']}],
+  links:['acct'],c:['rosato','espinoza','mkt'],rsm:1},
+ {id:'promotions',t:'Monthly promotions',s:'Where to find current promos and downloadable material.',
+  b:[{q:'Where do I find the current promotions?',pts:['All active promotions are live on Aprilia.com, Motoguzzi.com, Vespa.com and Piaggio.com.','Additional promotional material is on Google Drive 24/7 to download.'],
+   notes:[['Use the US site','Always confirm you’re on the US version. The EU sites show different promotions and models we don’t offer.']]}],
+  links:['aprilia','guzzi','vespa','piaggio','promo','mktportal'],c:['mkt'],rsm:1},
+ {id:'tech-warranty',t:'Technical & warranty support',s:'Find your technical rep, PADS reports and tech training.',
+  b:[{q:'Who is my technical rep?',pts:['West Coast USA, Western Canada, LATAM: Sean Needham','Southeast USA & Puerto Rico: Bradley Friedman','Northeast USA, Eastern Canada: Mark Corcoran','North & South Central USA, Central Canada: Tony Liu','Latin America: Victor Arellano','Warranty claim approvals: Erik Larson']},
+  {q:'Reports and training',pts:['Watch the PADS reports video to pull tech reports.','Watch the enrollment video to sign up for tech training.']}],
+  links:['pads','techtrain','wproc','recall'],c:['needham','friedman','corcoran','liu','arellano','larson']},
+ {id:'mso',t:'MSO / MCO issues',s:'Lost, duplicate and demo MSOs.',
+  b:[{q:'My MSO/MCO is missing or lost.',steps:['Email mso@us.piaggio.com with the VIN and ask for a duplicate.','CC your RSM.'],notes:[['Fee','Duplicate MSOs cost $50.']]},
+  {q:'I didn’t receive an MSO.',pts:['It may be a demo unit. Demo units only get an MSO once they’re sold to a customer.']},
+  {q:'How do I get the MSO for a sold demo?',steps:['Email mso@us.piaggio.com with the bill of sale and the odometer statement.','The MSO is then shipped to you.'],notes:[['150-mile rule','The odometer must show 150+ miles. Below 150 miles, the 7% demo discount is charged back.']]},
+  {q:'A whole vehicle shipment is missing.',pts:['Don’t use the MSO inbox. Email Tasha Woods and Catherine Braaten in Logistics.','Always CC your RSM.']}],
+  c:['mso','woods','braaten'],rsm:1},
+ {id:'tracking',t:'Shipment tracking',s:'Where are my units? Track them in Pegasus.',
+  b:[{q:'Where are my units?',steps:['Open the Pegasus portal and click Tracking.','Select Reference #.','Enter your dealer number (for example USXXXX). If your ship-to ID is different from your dealer number, enter the ship-to ID.','Click Track.','Scroll to the bottom to see your latest shipments.']},
+  {q:'Need a BOL?',steps:['Email Pegasus at piaggio@pegasuslogistics.com.','Include the VIN in question and request the BOL.']}],
+  links:['pegasus'],c:['pegasus','woods','braaten'],rsm:1},
+ {id:'parts',t:'Parts & accessories',s:'Ordering, returns, ETAs, warranty and recalls.',
+  b:[{q:'I need help ordering, returning or checking an ETA on parts or accessories.',pts:['Start with the videos — they cover ordering, returns, warranty procedures and recalls.','For ETAs or anything else, contact the P&A team.']}],
+  links:['order','ret','wproc','recall'],c:['digregoli','culliver','ronco','todescato']},
+ {id:'dealer-dev',t:'Signage, new brands & locations',s:'New signs, adding a brand or opening a location.',
+  b:[{q:'I need a new sign, or want to add a brand or open a new location.',steps:['Contact the Dealer Development team.','CC your RSM.']}],
+  c:['bible','fouchek','johnston'],rsm:1},
+ {id:'network',t:'Training, licensing & DMV',s:'One-on-one portal training, dealer license and state paperwork.',
+  b:[{q:'I need help with the Dealer Portal or more one-on-one training.',pts:['Contact Thierry Julliard, New Dealer Onboarding Sales Manager.']},
+  {q:'I need help with my dealer license, the DMV or state paperwork.',pts:['Contact Thierry Julliard to get you on the right track.']}],
+  c:['julliard'],rsm:1},
+ {id:'marketing',t:'Marketing & events',s:'Hangtags, price sheets, assets, website issues, events, advertising.',
+  b:[{q:'I need marketing help.',pts:['Hangtags, brochures, website issues, social: Scott Davis','Advertising, email marketing, marketing materials: Edward Ryan','Events, partnerships, sponsorships, brand image: Cecilia Fassina','Vespa brand: Anika Pivarnik','Not sure who? Email marketing@us.piaggio.com.'],
+   notes:[['CC your RSM','Copy your RSM on marketing requests.']]}],
+  links:['mktportal','promo'],c:['davis','ryan','fassina','pivarnik','mkt'],rsm:1}
+];
+
+const $=i=>document.getElementById(i);
+const card=k=>{const x=P[k];return `<div class="card"><b>${x.n}</b><div class="t">${x.t}</div>${x.only?`<div class="only">${x.only}</div>`:''}${x.e?`<a href="mailto:${x.e}">${x.e}</a>`:''}${x.p?`<a href="tel:+1${x.p.replace(/\D/g,'')}">${x.p}</a>`:''}</div>`};
+const rsmBox=()=>`<div class="rsm"><b>Your RSM</b><p style="margin:4px 0 10px">Allocations, orders, credit issues and anything not covered here.</p>${Object.values(P).filter(x=>x.rsm).map(x=>`<div style="margin-bottom:6px">${x.rsm}: <a href="mailto:${x.e}">${x.n}</a> · ${x.p}</div>`).join('')}</div>`;
+
+const sel=$('topic');
+sel.insertAdjacentHTML('beforeend',T.map(t=>`<option value="${t.id}">${t.t}</option>`).join(''));
+$('tiles').innerHTML=T.map(t=>`<button class="tile" data-id="${t.id}"><b>${t.t}</b><span>${t.s}</span></button>`).join('');
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)location.hash=b.dataset.id});
+sel.addEventListener('change',()=>{location.hash=sel.value||'guides'});
+
+function showTopic(t){
+ const body=t.b.map(s=>`<div class="q">${s.q}</div>${s.steps?`<ol class="steps">${s.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${s.pts?`<ul class="pts">${s.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${(s.notes||[]).map(n=>`<div class="note"><b>${n[0]}</b>${n[1]}</div>`).join('')}`).join('');
+ const links=(t.links||[]).map(k=>L[k][1][0]==='#'?`<a href="${L[k][1]}">${L[k][0]}</a>`:`<a href="${L[k][1]}" target="_blank" rel="noopener">${L[k][0]}</a>`).join('');
+ $('detail').innerHTML=`<button class="back" id="back">← All topics</button><div class="guide"><div><h2>${t.t}</h2><p class="lede">${t.s}</p>${body}</div><aside class="side">${links?`<section><h3>Resources</h3><div class="res">${links}</div></section>`:''}${t.c.length?`<section><h3>${t.ch||'Who to contact'}</h3>${t.c.map(card).join('')}</section>`:''}${t.rsm?`<section>${rsmBox()}</section>`:''}</aside></div>`;
+ $('back').onclick=()=>{location.hash='guides'};
+}
+
+const depts=['Inbox','Leadership','HR & Legal','Vehicle Sales','Marketing','Customer Care','Aftersales, Parts & Accessories','Dealer Development','Vehicle Logistics','Accounting'];
+$('dept').insertAdjacentHTML('beforeend',depts.slice(1).map(d=>`<option>${d}</option>`).join(''));
+$('inbox').innerHTML=['mkt','cc','mso'].map(card).join('');
+const fullCard=k=>{const x=P[k];return card(k).replace(/<\/div>$/,`${x.r?`<ul>${x.r.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}</div>`)};
+function drawDir(){
+ const q=$('q').value.trim().toLowerCase(),d=$('dept').value;
+ const keys=Object.keys(P).filter(k=>P[k].d!=='Inbox'&&(!d||P[k].d===d)&&(!q||[P[k].n,P[k].t,P[k].d,P[k].e,...(P[k].r||[])].join(' ').toLowerCase().includes(q)));
+ const html=depts.slice(1).map(dp=>{const ks=keys.filter(k=>P[k].d===dp);return ks.length?`<div class="dgroup"><h2>${dp}</h2><div class="dgrid">${ks.map(fullCard).join('')}</div></div>`:''}).join('');
+ $('dlist').innerHTML=html||'<p class="empty">No one matches that search. Try another word, or contact your RSM.</p>';
+}
+$('q').addEventListener('input',drawDir);$('dept').addEventListener('change',drawDir);
+
+function route(){
+ const h=location.hash.slice(1),dir=h==='directory',pr=h==='products',t=T.find(x=>x.id===h),g=!dir&&!pr;
+ $('pgGuides').hidden=!g;$('pgDirectory').hidden=!dir;$('pgProducts').hidden=!pr;$('heroGuides').hidden=!g;$('heroDir').hidden=!dir;$('heroProd').hidden=!pr;
+ for(const n of ['navGuides','navDir','navProd'])$(n).removeAttribute('aria-current');
+ $(dir?'navDir':pr?'navProd':'navGuides').setAttribute('aria-current','page');
+ if(dir){drawDir();return}
+ if(pr){drawProd();return}
+ sel.value=t?t.id:'';
+ $('home').hidden=!!t;$('detail').hidden=!t;
+ if(t){showTopic(t);$('detail').scrollIntoView({block:'start'})}
+}
+const PROMO={'Aprilia':'https://www.aprilia.com/us_EN/promotions/','Moto Guzzi':'https://www.motoguzzi.com/us_EN/promotions/','Vespa':'https://www.vespa.com/us_EN/promotions/','Piaggio':'https://www.piaggio.com/us_EN/promotions/'};
+const PROD=[
+ {id:'rsv4',b:'Aprilia',n:'RSV4',cat:'Superbike',hp:'220 hp',url:'https://www.aprilia.com/us_EN/models/rsv4/',
+  who:'Experienced riders and track-day customers who want Aprilia’s flagship superbike.',
+  pts:['220 hp V4 built on Aprilia Racing and MotoGP know-how','a-PRC electronics: traction, wheelie, engine-map and engine-brake control, some with predictive and adaptive logic','Six-axis IMU, AQS quickshifter and Cornering ABS with three levels','Wind-tunnel aero appendages for stability at speed and precision in corners','Upsell: Race, Track, Comfort and Suspension packs, plus the Throttle gear collection'],
+  v:[['RSV4 1100',19699,'Stingray Blue, Poison Yellow']]},
+ {id:'rsv4f',b:'Aprilia',n:'RSV4 Factory',cat:'Superbike · Top Spec',hp:'220 hp',url:'https://www.aprilia.com/us_EN/models/rsv4/',
+  who:'The buyer who wants the best version of the best Aprilia, for the track or the collection.',
+  pts:['Everything on the RSV4 with the top-spec Factory chassis and finish','Öhlins suspension','Aprilia MIA multimedia platform standard','Full a-PRC suite, six-axis IMU, AQS and Cornering ABS','Step-up price over RSV4: $7,050'],
+  v:[['RSV4 Factory 1100',26749,'Shakedown Indigo']]},
+ {id:'tuonov4',b:'Aprilia',n:'Tuono V4',cat:'Hypernaked',hp:'180 hp',url:'https://www.aprilia.com/us_EN/models/tuono-v4/',
+  who:'Riders who want superbike performance with an upright, street-friendly riding position.',
+  pts:['Euro 5+ V4 engine with 180 hp','Aerodynamic wings for stability at speed','a-PRC electronics with predictive logic that reads your riding style','Aggressive design that is at home on the road and on track'],
+  v:[['Tuono V4 1100',16699,'Shark Grey, Scorpion Yellow']]},
+ {id:'tuonov4f',b:'Aprilia',n:'Tuono V4 Factory',cat:'Hypernaked · Top Spec',hp:'180 hp',url:'https://www.aprilia.com/us_EN/models/tuono-v4/',
+  who:'Riders who want the top-spec Tuono with premium suspension and finish.',
+  pts:['Everything on the Tuono V4 with the Factory chassis and finish','Öhlins suspension','180 hp Euro 5+ V4 with aero wings and predictive a-PRC','Step-up price over Tuono V4: $3,300'],
+  v:[['Tuono V4 Factory 1100',19999,'Shakedown Indigo']]},
+ {id:'rs660',b:'Aprilia',n:'RS 660',cat:'Sport',hp:'105 hp',url:'https://www.aprilia.com/us_EN/models/rs-660/',
+  who:'Sport riders stepping up from a 300–500cc bike, or experienced riders who want light, usable performance.',
+  pts:['Created the lightweight high-performance segment it now leads','Euro 5+ parallel twin with racing-inspired aero and MotoGP-style winglets','Full a-PRC electronics package','Triple full-LED headlight; room for a passenger','Proven on track: RS 660 crowned 2026 MotoAmerica champion'],
+  v:[['RS 660',11849,'Blue Marlin, Venom Yellow']]},
+ {id:'rs660pi',b:'Aprilia',n:'RS 660 Phillip Island Tribute',cat:'Sport · Special Edition',hp:'105 hp',url:'https://www.aprilia.com/us_EN/models/rs-660/',
+  who:'Collectors and RS 660 buyers who want something rarer than the standard colors.',
+  pts:['Numbered special edition celebrating the Phillip Island circuit','Exclusive white, green and red livery with red wheels','Same 105 hp Euro 5+ twin, aero and full a-PRC electronics as the RS 660','Step-up price over RS 660: $150'],
+  v:[['RS 660 Phillip Island Tribute',11999,'Phillip Island Tribute livery']]},
+ {id:'rs660f',b:'Aprilia',n:'RS 660 Factory',cat:'Sport · Top Spec',hp:'105 hp',url:'https://www.aprilia.com/us_EN/models/rs-660/',
+  who:'Track-day riders and enthusiasts who want the most exclusive RS 660.',
+  pts:['Öhlins suspension with a distinctive gold finish','Premium components and a true 240 km/h (149 mph) top speed','Dedicated Factory graphics','Full a-PRC electronics'],
+  v:[['RS 660 Factory',14149,'Shakedown Yellow']]},
+ {id:'tuono660',b:'Aprilia',n:'Tuono 660 Factory',cat:'Naked Sport',hp:'105 hp',url:'https://www.aprilia.com/us_EN/models/tuono-660/',
+  who:'Riders who want RS 660 performance in a more upright, everyday naked bike.',
+  pts:['Inspired by the Tuono V4, built on RS 660 technology','Euro 5+ 105 hp twin in an ultra-light chassis for a class-topping power-to-weight ratio','Fully adjustable Öhlins suspension and Brembo brakes','a-PRC electronics suite','Refined aero for stability and wind protection'],
+  v:[['Tuono 660 Factory',11599,'Shakedown Yellow']]},
+ {id:'tuareg',b:'Aprilia',n:'Tuareg',cat:'Adventure',hp:'80 hp',url:'https://www.aprilia.com/us_EN/models/tuareg/',
+  who:'Adventure riders who will actually go off-road, from weekend dirt roads to rally-style riding.',
+  pts:['Authentic enduro dynamics: agile, lightweight and performance-driven','The most powerful engine in its category','Benchmark twin-cylinder bike for rally competition, with a long list of race wins','Premium technology for asphalt and dirt','Tuareg Rally: built for the most extreme off-road riding'],
+  v:[['Tuareg 660',12499,'Tornado Green, Hailstorm White'],['Tuareg Rally 660',13999,'Rally']]},
+ {id:'rs457',b:'Aprilia',n:'RS 457',cat:'Sport · Entry',hp:'48 hp',url:'https://www.aprilia.com/us_EN/models/rs-457/',
+  who:'New and returning riders who want a real Aprilia sportbike they can ride every day.',
+  pts:['Lightweight, easy to handle and packed with technology','Shares the grit of the RS range on road and track','Named Best Lightweight Streetbike by Cycle World','GP Replica wears the MotoGP team livery'],
+  v:[['RS 457',6849,'Coral Snake Blue, Arsenic Yellow'],['RS 457 GP Replica',7499,'Replica']]},
+ {id:'tuono457',b:'Aprilia',n:'Tuono 457',cat:'Naked · Entry',hp:'48 hp',url:'https://www.aprilia.com/us_EN/models/tuono-457/',
+  who:'Younger and newer riders who want a fun, affordable naked bike with Aprilia character.',
+  pts:['True naked bike with the key Tuono traits','Improved power-to-weight ratio','Designed for a new wave of passionate young riders','Lowest entry price in the Aprilia motorcycle range'],
+  dc:['Piranha Red','Puma Grey'],v:[['Tuono 457',6599,'Piranha Red, Puma Grey, Mantis Purple']]},
+ {id:'srgt',ts:"~87 mph",sp:[["Top speed", "~87 mph"], ["Horsepower", "36 hp"]],b:'Aprilia',n:'SR GT 400',cat:'GT Scooter',url:'https://www.aprilia.com/us_EN/models/sr-gt-400/',
+  who:'Commuters and scooter riders who want sporty performance for city streets and open roads.',
+  pts:['Aprilia’s sporty soul in a mid-size GT scooter','Developed and produced in Noale','One of the best power-to-weight ratios in its category','Responsive, connected and versatile, from city to back roads','Rally Replica livery available'],
+  v:[['SR GT 400',7249,'Rugged Black, Dusty Grey'],['SR GT 400 Rally Replica',7449,'Rally Replica']]},
+ {id:'stelvio',b:'Moto Guzzi',n:'Stelvio',cat:'Adventure Tourer',hp:'115 hp',url:'https://www.motoguzzi.com/us_EN/models/stelvio/',
+  who:'Touring and adventure riders who want comfort, technology and Italian character for long days.',
+  pts:['Modern adventure tourer with eye-catching style','1,042cc transverse V-twin with shaft drive','Named for the Stelvio Pass, Italy’s highest, with 48 bends','PFF Rider Assistance Solution versions add radar-based rider aids','Built at the new factory in Mandello del Lario','Special editions: 105th Anniversary and Duecento Tributo'],
+  v:[['Stelvio',16990,'Verde Hiking, Grigio Climbing'],['Stelvio 105th Anniversary',17190,'105th Anniversary'],['Stelvio PFF Rider Assistance Solution',17590,'Verde Hiking, Grigio Climbing'],['Stelvio PFF RAS 105th Anniversary',17790,'105th Anniversary'],['Stelvio Duecento Tributo',18490,'Duecento Tributo']]},
+ {id:'v100',b:'Moto Guzzi',n:'V100 Mandello',cat:'Sport Tourer',hp:'115 hp',url:'https://www.motoguzzi.com/us_EN/models/v100/',
+  who:'Riders who want a premium sport tourer that stands apart from the usual choices.',
+  pts:['Roadster character with touring kit','Adaptive aerodynamics, six-axis IMU and the Euro 5+ compact block engine','1,042cc transverse V-twin with shaft drive','Built at the new factory in Mandello del Lario','105th Anniversary edition with exclusive livery'],
+  v:[['V100 Mandello',15990,'Grigio Titanio, Blu Oceano'],['V100 Mandello 105th Anniversary',16190,'105th Anniversary']]},
+ {id:'v100s',b:'Moto Guzzi',n:'V100 Mandello S',cat:'Sport Tourer · Top Spec',hp:'115 hp',url:'https://www.motoguzzi.com/us_EN/models/v100/',
+  who:'Touring riders who want the most technology Moto Guzzi offers.',
+  pts:['Everything on the V100 Mandello, plus the exclusive PFF Rider Assistance Solution','Öhlins semi-active suspension','Adaptive aerodynamics and six-axis IMU','Step-up price over V100 Mandello: $1,700'],
+  v:[['V100 Mandello S',17690,'Rosso Lava, Verde Ghiaccio']]},
+ {id:'v85',b:'Moto Guzzi',n:'V85 Strada',cat:'Road-Focused Adventure',hp:'80 hp',url:'https://www.motoguzzi.com/us_EN/models/v85/',
+  who:'Riders who want V85 character for the street and light touring.',
+  pts:['The understated, road-focused V85','Cast wheels and road tires for lighter, sharper handling','853cc air-cooled V-twin with shaft drive: no chain to lube or adjust','Low front fender for a clean urban look','105th Anniversary edition available'],
+  v:[['V85 Strada',12390,'Verde Legnano'],['V85 Strada 105th Anniversary',12590,'105th Anniversary']]},
+ {id:'v85tt',b:'Moto Guzzi',n:'V85 TT',cat:'Classic Adventure',hp:'80 hp',url:'https://www.motoguzzi.com/us_EN/models/v85/',
+  who:'Adventure riders who like classic enduro style and want to ride dirt roads too.',
+  pts:['The original “All-Terrain” V85','Wire-spoke wheels and adventure tires','853cc air-cooled V-twin with shaft drive','Eagle-shaped LED running lights'],
+  v:[['V85 TT',12790,'Giallo Wadi, Grigio Yanar Dag']]},
+ {id:'v85travel',b:'Moto Guzzi',n:'V85 TT Travel',cat:'Adventure Touring',hp:'80 hp',url:'https://www.motoguzzi.com/us_EN/models/v85/',
+  who:'Long-distance riders who want a V85 that is ready to tour off the showroom floor.',
+  pts:['The V85 with the soul of a true explorer','Touring package with side cases and extra wind protection','Wire-spoke wheels and adventure tires','853cc air-cooled V-twin with shaft drive'],
+  v:[['V85 TT Travel',14390,'Blu Zefiro']]},
+ {id:'trip',b:'Moto Guzzi',n:'The Trip 500',cat:'Roadster · Entry',hp:'48 hp',isnew:1,url:'https://www.motoguzzi.com/us_EN/',
+  sp:[['Engine','457cc liquid-cooled parallel twin, 270° crank'],['Power','48 hp @ 9,400 rpm'],['Torque','32 lb-ft @ 6,700 rpm (82% from 3,000 rpm)'],['Weight','397 lb curb, 4 gal tank full'],['Seat height','31.1 in (optional seats 30.3 or 32.3 in)'],['Brakes','320mm front disc, 4-piston radial caliper; dual-channel ABS'],['Wheels','17-inch cast; 110/70 front, 150/60 rear'],['Arrives','Early 2027; US price TBD']],
+  who:'New and returning riders, and younger buyers, who want Moto Guzzi style in a light, easy, affordable roadster.',
+  pts:['First model of a new generation of Moto Guzzi, revealed at EICMA 2026','Light, easy and fun 500 roadster on a tubular steel trellis frame','48 hp parallel twin with strong low-end pull for city riding','Ride-by-wire, three riding modes (Sport, Road, Rain) and traction control','Round 3.6-inch TFT with smartphone connectivity; full-LED lighting','Accessories: quickshifter, pictogram navigation, lower and taller seats','Launch special edition “The Opening” still to be announced'],
+  v:[['The Trip 500',null,'Red Beat, Green Groove, Black Metropolis']]},
+ {id:'v7',b:'Moto Guzzi',n:'V7 Stone & Special',cat:'Classic Roadster',hp:'67 hp',url:'https://www.motoguzzi.com/us_EN/models/v7/',
+  who:'New riders and style-led buyers who want an authentic Italian classic at an accessible price.',
+  pts:['More than 50 years of the V7 name','853cc air-cooled transverse V-twin with shaft drive','Stone: pared-back and modern; Special: classic styling','Entry point to the Moto Guzzi range','Built at the new factory in Mandello del Lario'],
+  v:[['V7 Stone',9990,'Blu Profondo, Nero Ruvido, Sabbia Camo'],['V7 Stone 105th Anniversary',10190,'105th Anniversary'],['V7 Special',10490,'Bianco 1969, Nero Smeraldo']]},
+ {id:'v7sport',b:'Moto Guzzi',n:'V7 Sport',cat:'Sport Roadster',hp:'67 hp',url:'https://www.motoguzzi.com/us_EN/models/v7/',
+  who:'Riders who want V7 style with sharper handling and more equipment.',
+  pts:['The most technologically advanced V7','41mm upside-down fork and preload-adjustable twin shocks','Lighter alloy wheels than the V7 Stone','Extra Sport riding mode','Step-up price over V7 Stone: $1,000'],
+  v:[['V7 Sport',10990,'Grigio Lario, Verde Legnano, Rosso Manzo']]},
+ {id:'gts',ts:"~79 mph",sp:[["Top speed", "~79 mph"], ["Horsepower", "25 hp"]],b:'Vespa',n:'GTS 310',cat:'Grand Tourer Scooter',tag:'Travel in style',url:'https://www.vespa.com/us_EN/models/gts/',
+  who:'Riders who want the iconic Vespa look with the power and comfort for longer trips.',
+  pts:['Vespa’s Grand Tourer: Italian icon with a rugged, sporty side','310cc engine for city and open-road riding','Comfort and technology for longer rides','Six versions, from the classic GTS to SuperTech and the limited Edizione Ottantesimo'],
+  v:[['GTS 310',7999,'Beige Avvolgente, Blu Energico, Verde Amabile'],['GTS 310 Super',8199,'Nero Convinto, Rosso Coraggioso, Bianco Innocente'],['GTS 310 SuperSport',8299,'Verde Ribelle, Bianco Innocente, Grigio Travolgente Matt, Blu Eclettico, Nero Convinto Matt'],['GTS 310 SuperTech',8699,'Blu Energico Matt, Bianco Innocente, Grigio Ottimista Matt'],['GTS 310 80th',8699,'Verde 80th',' (discontinued)'],['GTS 310 Edizione Ottantesimo',11999,'Edizione Ottantesimo']]},
+ {id:'gtv',ts:"~79 mph",sp:[["Top speed", "~79 mph"], ["Horsepower", "25 hp"]],b:'Vespa',n:'GTV 310',cat:'Heritage Scooter',tag:'Timeless icon, modern soul',url:'https://www.vespa.com/us_EN/models/gtv/',
+  who:'Style-led buyers who want the “Big Vespa” with a distinctive, retro attitude.',
+  pts:['The legendary “Big Vespa”, updated','Unique details and innovative solutions','310cc Euro 5+ engine: agile, efficient and sporty','Officina 8 edition available'],
+  v:[['GTV 310',8699,'Verde Ribelle Matt, Beige Avvolgente Matt'],['GTV 310 Officina 8',8799,'Officina 8']]},
+ {id:'sprint',ts:"up to ~60 mph",sp:[["Top speed", "150: ~59 mph \u00b7 50: ~40 mph"], ["Horsepower", "150: 13 hp \u00b7 50: 3 hp"]],b:'Vespa',n:'Sprint S',cat:'Sporty Scooter',tag:'Sporty spirit',url:'https://www.vespa.com/us_EN/models/sprint/',
+  who:'City riders who want a sportier, more modern-looking Vespa.',
+  pts:['Turns everyday trips into fun rides','Advanced features with first-class stability and handling','Modern grit and character','Available as 50cc or 150cc'],
+  v:[['Sprint 50 S',4649,'Verde Ribelle, Bianco Innocente, Rosso Coraggioso, Blu Eclettico, Nero Convinto'],['Sprint 150 S',5999,'Verde Ribelle, Bianco Innocente, Rosso Coraggioso, Blu Eclettico, Nero Convinto']]},
+ {id:'primavera',ts:"up to ~60 mph",sp:[["Top speed", "150: ~59 mph \u00b7 50: ~40 mph"], ["Horsepower", "150: 13 hp \u00b7 50: 3 hp"]],b:'Vespa',n:'Primavera',cat:'Classic Scooter',tag:'A timeless classic',url:'https://www.vespa.com/us_EN/models/primavera/',
+  who:'First-time scooter buyers and city riders who want the classic Vespa.',
+  pts:['Young, technologically advanced and environmentally friendly','The original Vespa agility for today’s streets','The widest choice of versions in the range, 50cc and 150cc','Special editions: RED, Officina 8 and 80th anniversary'],
+  v:[['Primavera 50',4449,'Beige Avvolgente, Bianco Innocente, Verde Amabile, Blu Energico Glossy, Nero Convinto'],['Primavera 50 RED',4499,'(RED)'],['Primavera 50 S',4549,'Giallo Disinvolto, Bianco Innocente'],['Primavera 50 Officina 8',4649,'Officina 8'],['Primavera 150',5799,'Beige Avvolgente, Bianco Innocente, Verde Amabile, Blu Energico Glossy, Nero Convinto'],['Primavera 150 RED',5849,'(RED)'],['Primavera 150 S',5949,'Giallo Disinvolto, Bianco Innocente'],['Primavera 150 Officina 8',6049,'Officina 8'],['Primavera 150 80th',6149,'Verde 80th',' (discontinued)']]},
+ {id:'bv',ts:"~90 mph",sp:[["Top speed", "~90 mph"], ["Horsepower", "35 hp"]],b:'Piaggio',n:'BV400',cat:'Urban Crossover Scooter',tag:'The perfect balance',url:'https://www.piaggio.com/us_EN/models/bv/',
+  who:'Commuters who also want to tour, alone or two-up.',
+  pts:['Urban crossover: high-wheeler agility with GT comfort and performance','Handles daily commuting and out-of-town touring','Full-LED lighting and a honeycomb front grille','25th anniversary edition available'],
+  v:[['BV 400 S',7649,'Grigio Mercurio, Nero Meteora, Verde Jungle, Blu Zaffiro'],['BV 400 25th Anniversary',7849,'25th Anniversary']]},
+ {id:'liberty',ts:"up to ~61 mph",sp:[["Top speed", "150: ~61 mph \u00b7 50: ~30\u201340 mph"], ["Horsepower", "150: 13 hp \u00b7 50: 3 hp"]],b:'Piaggio',n:'Liberty',cat:'High-Wheel Scooter',tag:'Together since forever',url:'https://www.piaggio.com/us_EN/models/piaggio-liberty/',
+  who:'Price-conscious commuters and first-time riders.',
+  pts:['Elegant, agile high-wheel scooter','Keeps evolving in technology and style','Lowest entry price across the four brands','50cc and 150cc, each with an S version'],
+  v:[['Liberty 50',2749,'Nero Abisso, Bianco Luna'],['Liberty 50 S',2849,'Nero Meteora, Bianco Luna, Grigio Materia, Blu Ardesia'],['Liberty 150',3349,'Nero Abisso, Bianco Luna'],['Liberty 150 S',3449,'Nero Meteora, Bianco Luna, Grigio Materia, Blu Ardesia']]},
+ {id:'p1',ts:"37 mph",sp:[["Top speed", "37 mph (60 km/h)"], ["Power", "2 kW (3 hp), 3 kW peak"]],b:'Piaggio',n:'Piaggio 1',disc:'Discontinued',cat:'Electric Scooter',tag:'Electric city mobility',url:'https://www.piaggio.com/us_EN/models/piaggio-1/',
+  who:'City riders who want quiet, zero-emission short trips.',
+  pts:['Fully electric scooter','2 kW Active version','Light and easy for urban riding','Light, quiet and zero-emission'],
+  v:[['Piaggio 1 Active',4799,'']]},
+ {id:'mp3',ts:"90 mph",sp:[["Top speed", "90 mph"], ["Horsepower", "44 hp"]],b:'Piaggio',n:'MP3 530',cat:'Three-Wheel Scooter',tag:'Two front wheels, more confidence',url:'https://www.piaggio.com/us_EN/models/piaggio-mp3/',
+  who:'Riders who want extra grip and confidence, and premium scooter comfort.',
+  pts:['Tilting three-wheeler with two front wheels for grip and stability','530cc engine, the largest in the Piaggio scooter range','Exclusive trim with premium finishes'],
+  v:[['MP3 530 Exclusive',12099,'Nero Meteora, Blu Oxygen Matt, Grigio Titanio Matt']]}
+];
+const COL={'(RED)':'#c8102e','105th Anniversary':'linear-gradient(135deg,#6e7176 50%,#f2d21b 50%)','25th Anniversary':'linear-gradient(135deg,#1e1e20 50%,#e0a12a 50%)','Arsenic Yellow':'#e7e049','Beige Avvolgente':'#ababa3','Beige Avvolgente Matt':'#b3a69c','Bianco 1969':'#cfd0d1','Bianco Innocente':'#ddded9','Bianco Luna':'#dddedc','Black Metropolis':'#1c1c1c','Blu Ardesia':'#4a5d73','Blu Eclettico':'#3298c6','Blu Energico':'#2b2e3a','Blu Energico Glossy':'#2c3d61','Blu Energico Matt':'#2c2a2c','Blu Oceano':'#282c38','Blu Oxygen Matt':'#5d7f96','Blu Profondo':'#5785b7','Blu Zefiro':'#266687','Blue Marlin':'#286685','Coral Snake Blue':'#2663a2','Duecento Tributo':'linear-gradient(135deg,#f2f2f2 33%,#1f5fc4 33% 66%,#e0261f 66%)','Dusty Grey':'#8d8f8c','Edizione Ottantesimo':'linear-gradient(135deg,#abafb2 50%,#6a7a46 50%)','Giallo Disinvolto':'#f2c94c','Giallo Wadi':'#eac03b','Green Groove':'#5d604e','Grigio Climbing':'#81807e','Grigio Lario':'#59595c','Grigio Materia':'#4b4b4d','Grigio Mercurio':'#9a9ea2','Grigio Ottimista Matt':'#757273','Grigio Titanio':'#69696a','Grigio Titanio Matt':'#555658','Grigio Travolgente Matt':'#686b70','Grigio Yanar Dag':'#616164','Hailstorm White':'#c5c2c3','Mantis Purple':'#6b3fa0','Nero Abisso':'#353334','Nero Convinto':'#3e3d3e','Nero Convinto Matt':'#302e2f','Nero Meteora':'#333133','Nero Ruvido':'#3f3e40','Nero Smeraldo':'#1f3d2b','Officina 8':'#687683','Phillip Island Tribute livery':'linear-gradient(135deg,#151515 50%,#f2f2f2 50%)','Piranha Red':'#de3939','Poison Yellow':'#f5ee4f','Puma Grey':'#979797','Rally':'linear-gradient(135deg,#f2f2f2 33%,#1d4fa0 33% 66%,#d22 66%)','Rally Replica':'linear-gradient(135deg,#f2f2f2 33%,#1d4fa0 33% 66%,#d22 66%)','Red Beat':'#c9242c','Replica':'linear-gradient(135deg,#111 50%,#a8b4be 50%)','Rosso Coraggioso':'#b44442','Rosso Lava':'#b03233','Rosso Manzo':'#cd2f3a','Rugged Black':'#1b1b1b','Sabbia Camo':'#b3ab8f','Scorpion Yellow':'#dbad3b','Shakedown Indigo':'linear-gradient(135deg,#5a2fa0 50%,#151515 50%)','Shakedown Yellow':'linear-gradient(135deg,#f3ea17 50%,#1a1a1a 50%)','Shark Grey':'#8f9294','Stingray Blue':'#206d90','Tornado Green':'#5d6b3a','Venom Yellow':'#e9e632','Verde 80th':'#95a89f','Verde Amabile':'#abc2b7','Verde Ghiaccio':'#53595b','Verde Hiking':'#4a5a4d','Verde Jungle':'#4c6a3b','Blu Zaffiro':'#2c5fbf','Verde Legnano':'#b3b94c','Verde Ribelle':'#5b5e44','Verde Ribelle Matt':'#43802c'};
+const money=n=>n==null?'TBD':'$'+n.toLocaleString('en-US');
+const BR=['All','Aprilia','Moto Guzzi','Vespa','Piaggio'];let brand='All';
+$('brandChips').innerHTML=BR.map(b=>`<button type="button" data-b="${b}" aria-pressed="${b==='All'}">${b}</button>`).join('');
+$('brandChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;brand=b.dataset.b;for(const x of $('brandChips').children)x.setAttribute('aria-pressed',x===b);drawProd()});
+const lo=p=>{const a=p.v.map(v=>v[1]).filter(x=>x!=null);return a.length?Math.min(...a):null};const loS=p=>lo(p)??1e9;
+const bc=b=>'b-'+b.split(' ')[0];
+const cols=v=>(v[2]||'').split(',').map(x=>x.trim()).filter(Boolean);
+const ucols=p=>[...new Set(p.v.flatMap(cols))];
+const dot=c=>`<i style="background:${COL[c]||'#ccc'}"></i>`;
+function drawProd(){
+ const q=$('pq').value.trim().toLowerCase(),s='brand';
+ let list=PROD.filter(p=>(brand==='All'||p.b===brand)&&(!q||[p.b,p.n,p.cat,p.tag||'',p.hp||'',p.who,...p.pts,...p.v.map(v=>v[0])].join(' ').toLowerCase().includes(q)));
+ if(s==='lo')list=[...list].sort((a,b)=>loS(a)-loS(b));if(s==='hi')list=[...list].sort((a,b)=>(lo(b)??-1)-(lo(a)??-1));
+ $('pcount').textContent=`${list.length} model${list.length===1?'':'s'} · ${list.reduce((a,p)=>a+p.v.length,0)} versions`;
+ $('pgrid').innerHTML=list.map(p=>`<button class="pc" data-id="${p.id}"><div class="ph" style="background:${IMG[p.id].bg}"><img src="${IMG[p.id].src}" alt="${p.b} ${p.n}" loading="lazy"></div><div class="pb"><span class="br ${bc(p.b)}">${p.b}</span><h3>${p.n}</h3>${p.disc?`<span class="disc">${p.disc}</span>`:''}${p.isnew?'<span class="disc new">New for 2027</span>':''}${p.hp?`<span class="hpv">${p.hp}</span>`:p.ts?`<span class="hpv">Top speed ${p.ts}</span>`:''}<span class="ct">${p.cat}</span>${(u=>u.length?`<span class="cd" title="${u.join(', ')}">${u.slice(0,8).map(dot).join('')}${u.length>8?`<em>+${u.length-8}</em>`:''}<em>${u.length} color${u.length>1?'s':''}</em></span>`:'')(ucols(p))}<div class="pr"><span>${p.v.length>1?`${p.v.length} versions`:''}</span><span>${lo(p)==null?'Price <b>TBD</b>':`from <b>${money(lo(p))}</b>`}</span></div></div></button>`).join('')||'<p class="empty">No models match. Try another word or brand.</p>';
+}
+$('pq').addEventListener('input',drawProd);
+const pd=$('pd');
+$('pgrid').addEventListener('click',e=>{const c=e.target.closest('.pc');if(c)openProd(c.dataset.id)});
+function openProd(id){
+ const p=PROD.find(x=>x.id===id),hasC=p.v.some(v=>v[2]);
+ pd.innerHTML=`<button class="x" id="pdx" aria-label="Close">×</button><div class="pdw"><div class="pdh"><div class="ph" style="background:${IMG[p.id].bg}"><img src="${IMG[p.id].src}" alt="${p.b} ${p.n}"></div><div class="pdi"><span class="br ${bc(p.b)}">${p.b} · ${p.cat}</span><h2 id="pdTitle">${p.n}</h2>${p.disc?`<span class="disc">${p.disc}</span>`:''}${p.isnew?'<span class="disc new">New for 2027</span>':''}${p.hp?`<p class="hpm">${p.hp}</p>`:p.ts?`<p class="hpm">Top speed ${p.ts}</p>`:`<p class="tg">${p.tag}</p>`}<div class="from">${lo(p)==null?'<small>MSRP </small>TBD':`<small>MSRP from </small>${money(lo(p))}`}</div>${ucols(p).length?`<div class="swb"><p class="swn" id="swn">Colors: tap a swatch</p><div class="sw" role="group" aria-label="Colors">${ucols(p).map(c=>`<button class="sx" data-c="${c}" title="${c}${(p.dc||[]).includes(c)?' (discontinued)':''}" aria-label="${c}">${dot(c)}</button>`).join('')}</div></div>`:''}<div class="pda"><a href="${p.url}" target="_blank" rel="noopener">See on ${p.b} US site ↗</a><a class="pl" href="${PROMO[p.b]}" target="_blank" rel="noopener">Promotions &amp; Incentives ↗</a></div><div class="pdx2"><button type="button" class="acb">Add Accessories<span class="n" hidden></span></button><button type="button" class="ssb">Spec Sheet</button></div></div></div><div class="pdb">${p.sp?`<h3>Quick facts</h3><dl class="qf">${p.sp.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`:''}<h3>Who it’s for</h3><p class="who">${p.who}</p><h3>Selling points</h3><ul class="pts">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Versions and MSRP</h3><table class="vt"><thead><tr><th>Version</th><th>MSRP</th>${hasC?'<th>Colors</th>':''}</tr></thead><tbody>${p.v.map(v=>`<tr><td>${v[0]}${v[3]?`<span class="vd">${v[3]}</span>`:''}</td><td>${money(v[1])}</td>${hasC?`<td class="ccs">${cols(v).map(c=>`<button class="cc" data-c="${c}" title="${c}" aria-label="${c}">${dot(c)}<span class="cn">${c}${(p.dc||[]).includes(c)?' (discontinued)':''}</span></button>`).join('')}</td>`:''}</tr>`).join('')}</tbody></table><p class="fine">MSRP excludes options, tax, title, registration, freight, handling, dealer fees and potential tariffs. Actual price set by dealer.</p><h3>Compare models</h3><div id="cmp"></div></div></div>`;
+ $('pdx').onclick=()=>pd.close();
+ pd._fromHTML=pd.querySelector('.pdh .from').innerHTML;
+ setupSpin(p);
+ pd._p=p;pd._col=null;setupCmp(p);loadAccImg().then(()=>{if(pd._p===p)drawTray(p)});pd._p=p;setup2(p);
+
+ Object.keys(CIMG).filter(k=>k.startsWith(p.id+'__')).forEach(k=>{new Image().src=CIMG[k]});
+ pd.querySelectorAll('.sx,.cc').forEach(b=>b.onclick=()=>pickColor(p,b.dataset.c));
+ try{pd.showModal()}catch{pd.setAttribute('open','')}
+ pd.querySelector('.pdw').scrollTop=0;
+}
+function setupSpin(p){
+ const s=SPIN[p.id],dsh=DASH[p.id];if(!s&&!dsh)return;
+ const ph=pd.querySelector('.pdh .ph'),im=ph.querySelector('img');
+ ph.insertAdjacentHTML('beforeend',`<div class="pvb">${s?'<button class="s360" type="button" aria-pressed="false">&#8635; 360&deg; view</button>':''}${dsh?'<button class="sdash" type="button" aria-pressed="false">Dash</button>':''}</div>`);
+ const db=ph.querySelector('.sdash');
+ const dashOff=()=>{if(db)db.setAttribute('aria-pressed','false')};
+ if(db)db.onclick=e=>{e.stopPropagation();if(ph._spinStop)ph._spinStop();
+  if(db.getAttribute('aria-pressed')==='true'){dashOff();im.src=IMG[p.id].src;return}
+  db.setAttribute('aria-pressed','true');setPrice(p,null);ph.style.boxShadow='none';pd.querySelectorAll('.sx,.cc').forEach(b=>b.classList.remove('on'));im.src=dsh};
+ ph._dashOff=dashOff;
+ if(!s)return;
+ const n=s.f.length;
+ ph.insertAdjacentHTML('beforeend',`<div class="sbar" hidden><button type="button" class="sp" aria-label="Rotate left">&lsaquo;</button><span class="shint">Drag to rotate &middot; ${s.c}</span><div class="sdots">${s.f.map(()=>'<i></i>').join('')}</div><button type="button" class="sn" aria-label="Rotate right">&rsaquo;</button></div>`);
+ const btn=ph.querySelector('.s360'),bar=ph.querySelector('.sbar'),dots=[...bar.querySelectorAll('.sdots i')];
+ let i=0,on=false,sx=null,si=0;
+ const show=k=>{i=((k%n)+n)%n;im.src=s.f[i];dots.forEach((d,x)=>d.classList.toggle('on',x===i))};
+ const stop=()=>{on=false;btn.setAttribute('aria-pressed','false');bar.hidden=true;ph.classList.remove('spin')};
+ ph._spinStop=stop;
+ btn.onclick=e=>{e.stopPropagation();dashOff();if(on){stop();im.src=IMG[p.id].src;return}
+  on=true;setPrice(p,null);btn.setAttribute('aria-pressed','true');bar.hidden=false;ph.classList.add('spin');ph.style.boxShadow='none';
+  pd.querySelectorAll('.sx,.cc').forEach(b=>b.classList.remove('on'));
+  s.f.forEach(u=>{new Image().src=u});show(0)};
+ bar.querySelector('.sp').onclick=e=>{e.stopPropagation();show(i-1)};
+ bar.querySelector('.sn').onclick=e=>{e.stopPropagation();show(i+1)};
+ ph.addEventListener('pointerdown',e=>{if(!on||e.target.closest('button'))return;sx=e.clientX;si=i;ph.setPointerCapture(e.pointerId)});
+ ph.addEventListener('pointermove',e=>{if(sx==null)return;show(si-Math.round((e.clientX-sx)/55))});
+ const end=()=>{sx=null};ph.addEventListener('pointerup',end);ph.addEventListener('pointercancel',end);
+ ph.tabIndex=-1;pd.addEventListener('keydown',e=>{if(!on)return;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+}
+function setPrice(p,c){
+ const fr=pd.querySelector('.pdh .from');if(!fr)return;
+ if(c==null){pd.querySelector('.tbi')?.remove();pd._col=null}
+ if(c==null||['primavera','sprint','liberty'].includes(p.id)){fr.innerHTML=pd._fromHTML;return}
+ const vs=p.v.filter(v=>cols(v).includes(c)&&v[1]!=null);
+ if(!vs.length||vs.length===p.v.length){fr.innerHTML=pd._fromHTML;return}
+ const ps=[...new Set(vs.map(v=>v[1]))];
+ fr.innerHTML=`<small>MSRP${ps.length>1?' from':''} </small>${money(Math.min(...ps))}`;
+}
+function pickColor(p,c){
+ pd.querySelectorAll('.sx,.cc').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+ pd.querySelectorAll('.vt tbody tr').forEach((r,i)=>r.classList.toggle('has',cols(p.v[i]).includes(c)));
+ const on=p.v.filter(v=>cols(v).includes(c)).map(v=>v[0]);
+ $('swn').innerHTML=`<b>${c}</b>${(p.dc||[]).includes(c)?' <span class="vd">(discontinued)</span>':''} · ${on.length===p.v.length&&p.v.length>1?'all versions':on.join(', ')}`;
+ const ph=pd.querySelector('.pdh .ph'),im=ph.querySelector('img'),src=CIMG[p.id+'__'+c];if(ph._spinStop)ph._spinStop();if(ph._dashOff)ph._dashOff();setPrice(p,c);im.src=src||IMG[p.id].src;ph.style.boxShadow=src?'none':`inset 0 -10px 0 0 ${/gradient/.test(COL[c])?'#ccc':COL[c]}`;
+ pd._col=c;
+}
+pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
+const SCOOT=['srgt','gts','gtv','sprint','primavera','bv','liberty','p1','mp3'];
+const EQ={rsv4:'Fully adjustable suspension, cast wheels, full APRC electronics',rsv4f:'Öhlins semi-active suspension, forged wheels, full APRC electronics',
+tuonov4:'Fully adjustable suspension, cast wheels, cruise control',tuonov4f:'Öhlins semi-active suspension, cruise control',
+rs660:'Full fairing, clip-ons, cornering ABS, riding modes',rs660pi:'Phillip Island Tribute livery, quickshifter and cruise control',rs660f:'Öhlins suspension, quickshifter, lighter build',
+tuono660:'Naked with small fairing, Öhlins suspension, quickshifter',tuareg:'21/18-in spoked wheels, long-travel adjustable suspension',
+rs457:'Full fairing, ride-by-wire, traction control, TFT',tuono457:'Naked version of the RS 457, upright bars',srgt:'GT scooter, 14/13-in wheels',
+stelvio:'Adventure, shaft drive, 19-in front wheel, cornering ABS',v100:'Sport tourer, adaptive aero flaps, shaft drive',v100s:'Adds Öhlins semi-active, quickshifter, heated grips',
+v85:'Road-focused Strada, shaft drive',v85tt:'Spoked wheels, adventure styling, shaft drive',v85travel:'Adds luggage, heated grips and seat, touring screen',
+trip:'New 457 roadster, arrives early 2027',v7:'Classic roadster, twin shocks, shaft drive',v7sport:'USD adjustable fork, Brembo radial brakes, Sport riding mode'};
+const TRIM={
+prim50:{id:'primavera',n:'Primavera 50',m:4449,f:{Engine:'49cc air-cooled single',Power:'~3 hp','Top speed':'~40 mph','Seat height':'31.1 in','Fuel capacity':'2.1 gal'}},
+prim150:{id:'primavera',n:'Primavera 150',m:5799,f:{Engine:'155cc air-cooled single',Power:'12.5 hp','Top speed':'~59 mph','Seat height':'31.1 in',Weight:'258 lb dry','Fuel capacity':'2.1 gal'}},
+sprint50:{id:'sprint',n:'Sprint 50 S',m:4649,f:{Engine:'49cc air-cooled single',Power:'~3 hp','Top speed':'~40 mph','Seat height':'31.1 in','Fuel capacity':'2.1 gal'}},
+sprint150:{id:'sprint',n:'Sprint 150 S',m:5999,f:{Engine:'155cc air-cooled single',Power:'12.5 hp','Top speed':'~59 mph','Seat height':'31.1 in',Weight:'260 lb dry','Fuel capacity':'2.1 gal'}},
+lib50:{id:'liberty',n:'Liberty 50',m:2749,f:{Engine:'49cc air-cooled single',Power:'~3 hp','Top speed':'~30–40 mph','Seat height':'31.1 in','Fuel capacity':'1.6 gal'}},
+lib150:{id:'liberty',n:'Liberty 150',m:3349,f:{Engine:'155cc air-cooled single',Power:'12.9 hp','Top speed':'~61 mph','Seat height':'31.1 in',Weight:'255 lb dry','Fuel capacity':'1.6 gal'}}};
+const SPAIR={rsv4:[['rsv4f'],['tuonov4']],rsv4f:[['rsv4'],['tuonov4f']],tuonov4:[['tuonov4f'],['rsv4']],tuonov4f:[['tuonov4'],['rsv4f']],
+rs660:[['rs660f'],['tuono660'],['rs457']],rs660f:[['rs660'],['tuono660']],rs660pi:[['rs660'],['rs660f']],tuono660:[['rs660'],['tuono457']],
+tuareg:[['v85tt'],['stelvio']],rs457:[['tuono457'],['rs660']],tuono457:[['rs457'],['tuono660'],['trip']],stelvio:[['v85tt'],['tuareg'],['v100']],
+v100:[['v100s'],['stelvio']],v100s:[['v100'],['stelvio']],v85:[['v85tt','v85travel']],v85tt:[['v85','v85travel'],['tuareg']],v85travel:[['v85tt'],['stelvio']],
+trip:[['tuono457'],['v7']],v7:[['v7sport'],['trip']],v7sport:[['v7'],['trip']],
+primavera:[['prim50','prim150','gts'],['prim150','sprint150']],sprint:[['sprint50','sprint150','gts'],['sprint150','prim150']],liberty:[['lib50','lib150','bv'],['lib150','prim150']],
+gts:[['prim50','prim150','gts'],['gts','gtv']],gtv:[['gtv','gts'],['prim150','gtv']],bv:[['lib150','bv','srgt'],['bv','mp3']],srgt:[['srgt','bv','gts']],mp3:[['bv','mp3']],p1:[['lib50','p1']]};
+const CROWS=['MSRP from','Engine','Power','Torque','Top speed','Seat height','Weight','Fuel capacity','Key equipment'];
+function citem(k){
+ if(TRIM[k]){const t=TRIM[k];return{k,n:t.n,id:t.id,f:Object.assign({'MSRP from':money(t.m)},t.f)}}
+ const p=PROD.find(x=>x.id===k);if(!p)return null;const f={'MSRP from':money(lo(p))};
+ (SPEC[k]||[]).forEach(r=>{const l=r[0]==='Motor'?'Engine':r[0];if(CROWS.includes(l))f[l]=r[1]});
+ if(EQ[k])f['Key equipment']=EQ[k];return{k,n:p.n,id:k,f};
+}
+function cgroup(isS){const ks=[];PROD.forEach(p=>{const s=SCOOT.includes(p.id);if(s!==isS)return;
+ if(p.id==='primavera')ks.push('prim50','prim150');else if(p.id==='sprint')ks.push('sprint50','sprint150');else if(p.id==='liberty')ks.push('lib50','lib150');else ks.push(p.id)});return ks}
+function setupCmp(p){
+ const box=pd.querySelector('#cmp');if(!box)return;const isS=SCOOT.includes(p.id),ks=cgroup(isS);
+ const first=isS?(SPAIR[p.id]?.[0]||[p.id]):[p.id,...(SPAIR[p.id]?.[0]||[])];
+ let sel=[...first].slice(0,3);while(sel.length<3)sel.push('');
+ const nm=k=>citem(k)?.n||k;
+ const chips=(SPAIR[p.id]||[]).map(g=>isS?g:[p.id,...g]).map(g=>g.slice(0,3));
+ const opts=(v,i)=>`<option value="">${i===0?'Choose a model':'— none —'}</option>`+ks.map(k=>`<option value="${k}"${k===v?' selected':''}>${nm(k)}</option>`).join('');
+ const draw=()=>{
+  const it=sel.filter(Boolean).map(citem).filter(Boolean);
+  const diff=true;
+  const rows=CROWS.filter(r=>it.some(x=>x.f[r])).filter(r=>!diff||it.length<2||new Set(it.map(x=>x.f[r]||'—')).size>1);
+  const real=CROWS.filter(r=>r!=='MSRP from'&&r!=='Key equipment'&&it.every(x=>x.f[r])&&new Set(it.map(x=>x.f[r])).size>1).length;
+  box.querySelector('.ctw').innerHTML=it.length<2?'<p class="anote">Pick at least two models to compare.</p>':(real===0?'<p class="anote">Minimal differences between the compared models.</p>':'')+`<table class="ctb"><thead><tr><th></th>${it.map(x=>`<th><div class="cim" style="background:${IMG[x.id].bg}"><img src="${IMG[x.id].src}" alt=""></div>${x.n}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th>${r}</th>${it.map(x=>`<td>${x.f[r]||'—'}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${it.length+1}">Minimal differences between the compared models.</td></tr>`}</tbody></table>`;
+ };
+ box.innerHTML=`<div class="csel">${sel.map((v,i)=>`<select data-i="${i}" aria-label="Model ${i+1}">${opts(v,i)}</select>`).join('')}</div><div class="ctw"></div>`;
+ const syncSel=()=>box.querySelectorAll('.csel select').forEach((s,i)=>{s.value=sel[i]});
+ box.querySelectorAll('.csel select').forEach(s=>s.onchange=()=>{sel[+s.dataset.i]=s.value;draw()});
+ draw();
+}
+const SEL={};const ad=$('ad');
+let accP=null;const loadAccImg=()=>accP||(accP=new Promise(r=>{const s=document.createElement('script');s.src='img/acc.js';s.onload=r;s.onerror=r;document.head.appendChild(s)}));
+const aimg=c=>(window.ACCIMG||{})[c.replace(/[^A-Za-z0-9]/g,'_')]||'';
+const AIMG=new Set(Object.values(ACC).flat().filter(x=>x[2]).map(x=>x[0]));const ADESC={};Object.values(ACC).flat().forEach(x=>{ADESC[x[0]]=x[1]});
+const timg=c=>TIMG.has(c)?`img/top/${c}.jpg`:AIMG.has(c)?aimg(c):'';
+function tbFor(p,c){const t=TB[p.id];if(!t||!c)return null;const n=c.toLowerCase().replace(/ glossy$/,'').trim();
+ return t[n]||t[n+' matt']||t[n.replace(/ matt$/,'')]||null}
+function selOf(p){return SEL[p.id]||(SEL[p.id]=[])}
+function setup2(p){
+ const acb=pd.querySelector('.acb'),ssb=pd.querySelector('.ssb');
+ const hasA=(ACC[p.id]||[]).length||TB[p.id];
+ if(!hasA){acb.disabled=true;acb.style.opacity=.45;acb.title='No accessories listed for this model yet'}
+ else acb.onclick=()=>openAcc(p);
+ if(SPEC[p.id])ssb.onclick=()=>openSpec(p);else ssb.hidden=true;
+ drawTray(p);
+}
+function showTB(p,c){
+ const ph=pd.querySelector('.pdh .ph');ph.querySelector('.tbi')?.remove();
+ const r=tbFor(p,c);if(!r)return;const code=r[0];
+ ph.insertAdjacentHTML('beforeend',`<button type="button" class="tbi" title="Matching top case">${timg(code)?`<img src="${timg(code)}" alt="">`:''}<span><b>Matching top case</b>${code}</span></button>`);
+ ph.querySelector('.tbi').onclick=e=>{e.stopPropagation();openAcc(p,true)};
+}
+const PREMAIL='emanuele.digregoli@us.piaggio.com';
+function openPR(p){
+ const s=selOf(p);if(!s.length)return;
+ const tot=s.reduce((a,x)=>a+(AMSRP[x[0]]||0),0),np=s.filter(x=>AMSRP[x[0]]==null).length;
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let sv={};try{sv=JSON.parse(localStorage.getItem('prInfo')||'{}')}catch(e){}
+ ad.innerHTML=`<button class="x" id="adx" aria-label="Close">×</button><div class="pdw"><div class="adh"><h2>Purchase Request · ${esc(p.n)}</h2><p>Fill in all three fields and tap Submit to email your request to ${PREMAIL}. This is a request, not an order: nothing is placed until our P&amp;A department confirms, and stock may be limited.</p></div><div class="adb"><form id="prf" class="prf" novalidate>
+ <table class="prt"><thead><tr><th>Code</th><th>Description</th><th>MSRP</th></tr></thead><tbody>${s.map(x=>`<tr><td><code>${esc(x[0])}</code></td><td>${esc(x[1]||'')}</td><td>${AMSRP[x[0]]!=null?m2(AMSRP[x[0]]):'See catalog'}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Total MSRP${np?` (+${np} not priced)`:''}</td><td>${m2(tot)}</td></tr></tfoot></table>
+ <label>Name *<input name="nm" required autocomplete="name" value="${esc(sv.nm||'')}"></label>
+ <label>Email *<input name="em" type="email" required autocomplete="email" value="${esc(sv.em||'')}"></label>
+ <label>Dealer code *<input name="dc" required value="${esc(sv.dc||'')}"></label>
+ <p class="prerr" id="prerr" hidden></p>
+ <div class="prbtns"><button type="submit" class="prsub">Submit Purchase Request</button><button type="button" class="prback">Back to accessories</button></div>
+ <p class="prnote" id="prnote" hidden></p>
+ </form></div></div>`;
+ if(!ad.open)ad.showModal();
+ $('adx').onclick=()=>ad.close();
+ ad.querySelector('.prback').onclick=()=>openAcc(p);
+ const f=$('prf');
+ f.onsubmit=ev=>{
+  ev.preventDefault();
+  const nm=f.nm.value.trim(),em=f.em.value.trim(),dc=f.dc.value.trim(),er=$('prerr');
+  const miss=[!nm&&'name',!em&&'email',!dc&&'dealer code'].filter(Boolean);
+  [f.nm,f.em,f.dc].forEach(i=>i.classList.toggle('bad',!i.value.trim()));
+  if(miss.length){er.textContent='Please enter your '+miss.join(', ')+'.';er.hidden=false;return}
+  if(!f.em.checkValidity()){f.em.classList.add('bad');er.textContent='Please enter a valid email address.';er.hidden=false;return}
+  er.hidden=true;
+  try{localStorage.setItem('prInfo',JSON.stringify({nm,em,dc}))}catch(e){}
+  const lines=s.map(x=>`${x[0]} - ${x[1]||''} - ${AMSRP[x[0]]!=null?m2(AMSRP[x[0]]):'MSRP: see catalog'}`);
+  const body=`PARTS REQUEST\n\nName: ${nm}\nEmail: ${em}\nDealer code: ${dc}\n\nModel: ${p.n}${pd._col?`\nColor: ${pd._col}`:''}\n\nItems:\n${lines.join('\n')}\n\nTotal MSRP: ${m2(tot)}${np?` (+${np} item${np>1?'s':''} not priced)`:''}\nMSRP excludes installation and tax.`;
+  const url=`mailto:${PREMAIL}?subject=${encodeURIComponent('PARTS REQUEST ('+dc+')')}&body=${encodeURIComponent(body)}`;
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  const nt=$('prnote');nt.hidden=false;
+  nt.innerHTML=`Your email app should now be open with the request. Tap Send there to finish. If it didn't open, <a href="${url}" target="_blank" rel="noopener">tap here</a> or <button type="button" class="prcopy">copy the request</button> and email it to ${PREMAIL}.`;
+  nt.querySelector('.prcopy').onclick=()=>{navigator.clipboard?.writeText('To: '+PREMAIL+'\nSubject: PARTS REQUEST ('+dc+')\n\n'+body).then(()=>{nt.querySelector('.prcopy').textContent='Copied'})};
+ };
+}
+function drawTray(p){
+ const ph=pd.querySelector('.pdh .ph');pd.querySelectorAll('.atw').forEach(e=>e.remove());
+ const s=selOf(p),n=pd.querySelector('.acb .n');
+ if(n){n.hidden=!s.length;n.textContent=s.length}
+ if(!s.length)return;
+ const thumb=x=>x[2]?`<img src="${x[2]}" alt="${x[1]}" title="${x[0]} · ${x[1]}">`:`<span class="ni" title="${x[0]} · ${x[1]}">${x[0]}</span>`;
+ const tot=s.reduce((a,x)=>a+(AMSRP[x[0]]||0),0),np=s.filter(x=>AMSRP[x[0]]==null).length;
+ (matchMedia('(max-width:600px)').matches?pd.querySelector('.acb'):ph).insertAdjacentHTML(matchMedia('(max-width:600px)').matches?'afterend':'beforeend',`<div class="atw"><div class="atray" role="button" tabindex="0" aria-label="Selected accessories">${s.slice(0,4).map(thumb).join('')}${s.length>4?`<span class="mo">+${s.length-4}</span>`:''}</div><div class="atot"><small>Accessories MSRP</small><b>${m2(tot)}</b>${np?`<small>+${np} not priced</small>`:''}<button type="button" class="prb">Purchase Request</button></div></div>`);
+ pd.querySelector('.atray').onclick=e=>{e.stopPropagation();openAcc(p)};
+ pd.querySelector('.prb').onclick=e=>{e.stopPropagation();openPR(p)};
+}
+const m2=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function acard(p,code,desc,img,role){
+ const on=selOf(p).some(x=>x[0]===code);
+ return `<div class="ac${on?' on':''}" data-code="${code}" data-desc="${desc.replace(/"/g,'&quot;')}" data-img="${img||''}">${role?`<span class="ro">${role}</span>`:''}<div class="im">${img?`<img src="${img}" alt="" loading="lazy">`:'<span>No image</span>'}</div><code>${code}</code><div class="ds">${desc||'&nbsp;'}</div><div class="pr">${AMSRP[code]!=null?`MSRP <b>${m2(AMSRP[code])}</b>`:'MSRP: see catalog'}</div><button type="button">${on?'✓ On Preview':'Add to Preview'}</button></div>`;
+}
+async function openAcc(p,toTop){
+ await loadAccImg();
+ const c=pd._col,r=tbFor(p,c),list=ACC[p.id]||[];
+ let top='';
+ if(TB[p.id]){
+  if(r){top=`<div class="tsec"><h3>Matching top case for ${c}</h3>${r.n?`<p class="tnote">${r.n}</p>`:''}<div class="tset">${r.p.map(x=>acard(p,x[0],TDESC[x[0]]||ADESC[x[0]]||'',timg(x[0]),x[1])).join('')}</div></div>`}
+  else top=`<p class="anote">${c?`No color-matched top case is listed for ${c}.`:'Tap a color swatch on the model page to see its matching top case and the parts it needs.'}</p>`;
+ }
+ ad.innerHTML=`<button class="x" id="adx" aria-label="Close">×</button><div class="pdw"><div class="adh"><h2 id="adTitle">Accessories · ${p.n}</h2><p>MSRP shown excludes installation and tax. Tap “Add to Preview” to total them. Reminder: accessories may not be readily available; check with your Parts &amp; Accessories associate or RSM.</p>${list.length>8?'<input type="search" id="aq" placeholder="Search code or description" aria-label="Search accessories">':''}</div><div class="adb">${top}${list.length?`<h3>${list.length} accessories</h3><div class="agr" id="agr">${list.map(x=>acard(p,x[0],x[1],x[2]?aimg(x[0]):'')).join('')}</div>`:''}</div></div>`;
+ $('adx').onclick=()=>ad.close();
+ ad.querySelectorAll('.ac button').forEach(b=>b.onclick=()=>{
+  const el=b.closest('.ac'),code=el.dataset.code,s=selOf(p),k=s.findIndex(x=>x[0]===code);
+  if(k>=0)s.splice(k,1);else s.push([code,el.dataset.desc,el.dataset.img]);
+  ad.querySelectorAll(`.ac[data-code="${code}"]`).forEach(e=>{const on=k<0;e.classList.toggle('on',on);e.querySelector('button').textContent=on?'✓ On Preview':'Add to Preview'});
+  drawTray(p)});
+ const q=$('aq');if(q)q.oninput=()=>{const v=q.value.toLowerCase();ad.querySelectorAll('#agr .ac').forEach(e=>{e.hidden=v&&!(e.dataset.code+' '+e.dataset.desc).toLowerCase().includes(v)})};
+ try{ad.showModal()}catch{ad.setAttribute('open','')}
+ ad.querySelector('.pdw').scrollTop=0;
+}
+function openSpec(p){
+ ad.innerHTML=`<button class="x" id="adx" aria-label="Close">×</button><div class="pdw"><div class="adh"><h2 id="adTitle">Spec Sheet · ${p.b} ${p.n}</h2><p>Manufacturer-claimed figures in US units. Confirm against the current US spec sheet before quoting.</p></div><div class="adb"><table class="sst"><tbody>${SPEC[p.id].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}<tr><th>MSRP</th><td>${lo(p)==null?'TBD':'From '+money(lo(p))}</td></tr></tbody></table></div></div>`;
+ $('adx').onclick=()=>ad.close();
+ try{ad.showModal()}catch{ad.setAttribute('open','')}
+ ad.querySelector('.pdw').scrollTop=0;
+}
+ad.addEventListener('click',e=>{if(e.target===ad)ad.close()});
+matchMedia('(max-width:600px)').addEventListener('change',()=>{if(pd.open&&pd._p)drawTray(pd._p)});
+pd.addEventListener('close',()=>{Object.keys(SEL).forEach(k=>delete SEL[k]);if(ad.open)ad.close()});
+
+addEventListener('hashchange',route);route();
+}
+</script>
+<script>
+(function(){
+ let dp=null;
+ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+ const a=document.getElementById('a2hs'); if(!a)return;
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(standalone){a.hidden=true;return}
+ a.onclick=async e=>{
+  e.preventDefault();
+  if(dp){dp.prompt();try{await dp.userChoice}catch(_){}dp=null;return}
+  const ad=document.getElementById('ad');
+  ad.innerHTML=`<button class="x" id="adx" aria-label="Close">×</button><div class="pdw"><div class="adh"><h2>Add to home screen</h2><p>Opens like an app, full screen, and loads pages you’ve already viewed even with weak signal.</p></div><div class="adb a2s"><h3>iPhone (Safari)</h3><ol><li>Tap the <b>•••</b> menu button in the address bar (or the Share button, the square with an up arrow, on older layouts).</li><li>Tap <b>Share</b>, then scroll down and tap <b>Add to Home Screen</b> (tap <b>View More</b> if you don’t see it).</li><li>Tap <b>Add</b>.</li></ol><h3>Android (Chrome)</h3><ol><li>Tap the ⋮ menu.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li></ol></div></div>`;
+  document.getElementById('adx').onclick=()=>ad.close();
+  try{ad.showModal()}catch(_){ad.setAttribute('open','')}
+ };
+})();
+</script>
+</body>
+</html>

@@ -440,16 +440,8 @@
     </section>
     <section data-p="help" class="hide">
       <div class="panel" id="help-frame-wrap">
-        <div class="phead"><h3>How-to guides and training</h3><a class="meta" id="help-open" target="_blank" rel="noopener">Open full screen</a></div>
-        <iframe id="help-frame" title="Piaggio training and support" style="width:100%;height:72vh;border:0;display:block" allow="fullscreen"></iframe>
-      </div>
-      <div class="panel" id="help-fallback">
-        <div class="phead"><h3>Help</h3></div>
-        <div style="padding:16px 18px;font-size:13.5px;line-height:1.65;color:var(--ink2)">
-          <p style="margin-top:0"><b>How-to guides, product training and the support directory are coming to this tab.</b></p>
-          <p><b>Order a unit:</b> Inventory, Available to order, then Request. Your RSM gets it by email.<br><b>Promote a unit:</b> Inventory, In stock, then Boost.<br><b>Sign a document:</b> open Documents and hit Review and sign.<br><b>Price lists and assets:</b> Marketing, Price Lists and Assets.</p>
-          <p style="margin-bottom:0">Questions? Email <a href="mailto:support@us.piaggio.com">support@us.piaggio.com</a> or contact your RSM.</p>
-        </div>
+        <div class="phead"><h3 id="help-h">How-to guides</h3><a class="meta" id="help-open" href="help/#guides" target="_blank" rel="noopener">Open full screen</a></div>
+        <iframe id="help-frame" title="PGA Help Center" style="width:100%;height:calc(100vh - 230px);min-height:560px;border:0;display:block" allow="fullscreen"></iframe>
       </div>
       <div class="panel hide" id="chat-panel">
         <div class="phead"><h3>Support chat</h3><span class="meta" id="chat-head"></span></div>
@@ -2084,12 +2076,18 @@ document.addEventListener('mouseout', e => { if (e.target.tagName === 'IMG' && e
    ============================================================ */
 var HUB = { flags: {}, units: [], boostUnit: null, signDoc: null, chatCode: null, chatSub: null };
 GROUPS.marketing.children.push(['boost', 'Boost requests']);
+GROUPS.help = { children: [['guides','How-to guides'], ['products','Product training'], ['directory','Support directory']] };
+var HELP_T = { guides:'How-to guides', products:'Product training', directory:'Support directory' };
 async function hubFlags(){ try { const { data } = await sb.rpc('portal_flags'); HUB.flags = data || {}; } catch(e){ HUB.flags = {}; } }
 function hubWhen(t){ try { return new Date(t).toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }); } catch(e){ return ''; } }
 function hubDay(t){ try { return new Date(t + (String(t).length === 10 ? 'T12:00:00' : '')).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }); } catch(e){ return ''; } }
 function hubStoreName(code){ const d = (dealersList || []).find(x => x.code === code); return d ? (d.name || code) : (code === me.code ? (me.name || code) : code); }
 var _hubActivate = activateChild;
-activateChild = function(g, c){ _hubActivate(g, c); if (c === 'boost') renderBoosts(); };
+activateChild = function(g, c){
+  _hubActivate(g, c);
+  if (c === 'boost') renderBoosts();
+  if (g === 'help') { const u = 'help/index.html#' + c; const f = $('#help-frame'); if (f.getAttribute('src') !== u) f.setAttribute('src', u); $('#help-open').href = u; $('#help-h').textContent = HELP_T[c]; }
+};
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
   if (t.dataset.t === 'docs') renderDocs();
   if (t.dataset.t === 'help') renderHelp();
@@ -2263,10 +2261,7 @@ $('#docs-aud').addEventListener('change', () => { $('#docs-codes').classList.tog
 /* ---------- Help + support chat ---------- */
 async function renderHelp(){
   await hubFlags();
-  const url = HUB.flags.help_site_url, staff = me.role !== 'dealer';
-  $('#help-frame-wrap').classList.toggle('hide', !url);
-  $('#help-fallback').classList.toggle('hide', !!url);
-  if (url && $('#help-frame').getAttribute('src') !== url) { $('#help-frame').src = url; $('#help-open').href = url; }
+  const staff = me.role !== 'dealer';
   const chatOn = staff || HUB.flags.chat_enabled_for_dealers;
   $('#chat-panel').classList.toggle('hide', !chatOn);
   if (!chatOn) return;
