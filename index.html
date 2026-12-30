@@ -417,6 +417,27 @@
         <div id="assets-list" class="reqlist"></div>
       </div>
     </section>
+    <section data-p="programs" class="hide">
+      <div class="panel">
+        <div class="phead"><h3>Marketing programs</h3><span class="meta">Partner programs for PGA dealers</span></div>
+        <div style="padding:18px;display:flex;flex-wrap:wrap;gap:28px">
+          <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+            <div style="width:408px;max-width:100%;aspect-ratio:816/1056;overflow:hidden;border:1px solid var(--line2);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.06);position:relative">
+              <iframe src="programs/motohunt.html" title="MotoHunt flyer" loading="lazy" scrolling="no" class="flyer-frame" style="width:816px;height:1056px;border:0;transform-origin:0 0;position:absolute;top:0;left:0"></iframe>
+            </div>
+            <div><b>MotoHunt</b><div style="color:var(--muted);font-size:12.5px">Inventory listings, Trade Cycle, used inventory and Boost.</div></div>
+            <div style="display:flex;gap:8px"><a class="btn-ghost" style="text-decoration:none;padding:7px 14px;font-size:13px" href="programs/motohunt.html" target="_blank" rel="noopener">Open full size</a><button class="btn-ghost" style="padding:7px 14px;font-size:13px" data-flyerprint="programs/motohunt.html">Print or save PDF</button></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+            <div style="width:408px;max-width:100%;aspect-ratio:816/1056;overflow:hidden;border:1px solid var(--line2);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.06);position:relative">
+              <iframe src="programs/amp.html" title="AMP Digital flyer" loading="lazy" scrolling="no" class="flyer-frame" style="width:816px;height:1056px;border:0;transform-origin:0 0;position:absolute;top:0;left:0"></iframe>
+            </div>
+            <div><b>AMP Digital</b><div style="color:var(--muted);font-size:12.5px">Google and Meta ads built by OEM, co-op ready.</div></div>
+            <div style="display:flex;gap:8px"><a class="btn-ghost" style="text-decoration:none;padding:7px 14px;font-size:13px" href="programs/amp.html" target="_blank" rel="noopener">Open full size</a><button class="btn-ghost" style="padding:7px 14px;font-size:13px" data-flyerprint="programs/amp.html">Print or save PDF</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section data-p="boost" class="hide">
       <div class="panel">
         <div class="phead"><h3>Boost requests</h3><span class="meta" id="boost-meta"></span></div>
@@ -2075,7 +2096,10 @@ document.addEventListener('mouseout', e => { if (e.target.tagName === 'IMG' && e
    Phase 3: Boost requests, Documents to sign, Help + support chat
    ============================================================ */
 var HUB = { flags: {}, units: [], boostUnit: null, signDoc: null, chatCode: null, chatSub: null };
-GROUPS.marketing.children.push(['boost', 'Boost requests']);
+GROUPS.marketing.children.push(['programs', 'Marketing programs'], ['boost', 'Boost requests']);
+function fitFlyers(){ document.querySelectorAll('.flyer-frame').forEach(f => { const w = f.parentElement.clientWidth; if (w) f.style.transform = 'scale(' + (w / 816) + ')'; }); }
+window.addEventListener('resize', fitFlyers);
+document.addEventListener('click', e => { const b = e.target.closest('[data-flyerprint]'); if (!b) return; const w = window.open(b.dataset.flyerprint, '_blank'); if (w) w.addEventListener('load', () => setTimeout(() => w.print(), 600)); });
 GROUPS.help = { children: [['guides','How-to guides'], ['products','Product training'], ['directory','Support directory']] };
 var HELP_T = { guides:'How-to guides', products:'Product training', directory:'Support directory' };
 async function hubFlags(){ try { const { data } = await sb.rpc('portal_flags'); HUB.flags = data || {}; } catch(e){ HUB.flags = {}; } }
@@ -2086,6 +2110,7 @@ var _hubActivate = activateChild;
 activateChild = function(g, c){
   _hubActivate(g, c);
   if (c === 'boost') renderBoosts();
+  if (c === 'programs') setTimeout(fitFlyers, 0);
   if (g === 'help') { const u = 'help/index.html#' + c; const f = $('#help-frame'); if (f.getAttribute('src') !== u) f.setAttribute('src', u); $('#help-open').href = u; $('#help-h').textContent = HELP_T[c]; }
 };
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
