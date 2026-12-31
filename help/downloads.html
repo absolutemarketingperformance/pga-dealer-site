@@ -103,7 +103,7 @@ document.getElementById('out').addEventListener('click', e => {
   else if (cr) { e.preventDefault(); CUR = CUR.slice(0, +cr.dataset.depth); render(); }
 });
 fetch(BASE + 'manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status))
-  .then(m => { M = m; const g = new URLSearchParams(location.search).get('g'); const gg = g && m.groups.find(x => x.drive_id === g); if (gg) CUR = [gg.name]; render(); })
+  .then(m => { M = m; const g = new URLSearchParams(location.search).get('g'); const gg = g && m.groups.find(x => x.drive_id === g); if (gg) CUR = [gg.name]; else if (g === '1vj0zeaJL6Nz1LxcBetOU-nVFncQDEVM4') CUR = ['PGA Dealer Facing', 'PRODUCT CONTENT']; render(); })
   .catch(() => { document.getElementById('out').innerHTML = '<div class="panel"><div class="empty">Downloads are being saved. Check back shortly.</div></div>'; });
 let qt; document.getElementById('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(render, 200); });
 </script>
