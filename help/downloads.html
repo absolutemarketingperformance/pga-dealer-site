@@ -39,6 +39,14 @@ details[open]>summary::after{content:"\2212"}
 .fi small{color:#6b7a8c}
 .empty{padding:18px;color:#6b7a8c}
 .embed header .wrap{padding-top:18px}
+.crumbs{font:600 15px Inter,sans-serif;color:#6b7a8c}.crumbs a{color:#15689a;text-decoration:none}.crumbs a:hover{text-decoration:underline}.crumbs b{color:#0d2231}.crumbs span{margin:0 4px;color:#b7c3cf}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:14px 18px 4px}
+.fold{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 14px;border:1px solid #dde5ec;border-radius:10px;background:#f5f8fb;cursor:pointer;font:inherit;color:#1c3350}
+.fold:hover{border-color:#15689a;background:#fff;box-shadow:0 4px 14px rgba(21,104,154,.12)}
+.fold b{font-family:"Supermolot","Space Grotesk",Inter,sans-serif;font-size:15px;color:#0d2231;overflow-wrap:anywhere}
+.fold b::before{content:"";display:inline-block;width:14px;height:11px;margin-right:7px;border-radius:2px;background:#15689a;vertical-align:-1px}
+.fold small{color:#6b7a8c}
+.files{padding:14px 18px 16px}
 </style>
 <script>try{if(window.top!==window.self)document.documentElement.classList.add('embed')}catch(e){}</script>
 </head>
@@ -53,34 +61,51 @@ details[open]>summary::after{content:"\2212"}
 <script>
 const BASE = 'https://kyouqfockmziwvilbivb.supabase.co/storage/v1/object/public/help-downloads/';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]);
-const size = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : n > 1e3 ? Math.round(n / 1e3) + ' KB' : (n || 0) + ' B';
+const size = n => n > 1e9 ? (n / 1e9).toFixed(1) + ' GB' : n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : n > 1e3 ? Math.round(n / 1e3) + ' KB' : (n || 0) + ' B';
 const url = k => BASE + k.split('/').map(encodeURIComponent).join('/');
-let M = null;
-function render(){
-  const q = (document.getElementById('q').value || '').toLowerCase().trim();
-  const want = new URLSearchParams(location.search).get('g');
-  const out = document.getElementById('out');
-  if (!M) return;
-  const files = M.files.filter(f => (!q || (f.name + ' ' + f.path.join(' ') + ' ' + f.group).toLowerCase().includes(q)));
-  const groups = M.groups.filter(g => !want || g.drive_id === want);
-  out.innerHTML = groups.map(g => {
-    const fs = files.filter(f => f.group === g.name);
-    const bySub = {};
-    fs.forEach(f => { const k = f.path.join(' / ') || 'Main folder'; (bySub[k] = bySub[k] || []).push(f); });
-    const keys = Object.keys(bySub).sort();
-    return '<section class="panel" id="g-' + esc(g.drive_id) + '"><div class="phead"><h2>' + esc(g.name) + '</h2><span class="meta">' + fs.length + ' file' + (fs.length === 1 ? '' : 's') + '</span></div>' +
-      (keys.length ? keys.map((k, i) => '<details' + (q || keys.length < 4 || i === 0 ? ' open' : '') + '><summary>' + esc(k) + ' <span class="meta">' + bySub[k].length + '</span></summary><div class="files">' +
-        bySub[k].map(f => { const img = /^image\/(png|jpe?g|gif|webp|svg)/.test(f.type);
-          const ext = (f.name.split('.').pop() || '').toUpperCase().slice(0, 4);
-          const href = f.error ? 'https://drive.google.com/file/d/' + encodeURIComponent(f.drive_id) + '/view' : url(f.key);
-          return '<a class="f" href="' + href + '" target="_blank" rel="noopener"' + (f.error ? '' : ' download') + '><div class="th">' + (img && !f.error ? '<img loading="lazy" src="' + url(f.key) + '" alt="">' : '<span>' + esc(ext) + '</span>') + '</div><div class="fi"><b>' + esc(f.name) + '</b><small>' + size(f.size) + (f.error ? ' · opens in Google Drive' : '') + '</small></div></a>'; }).join('') +
-        '</div></details>').join('') : '<div class="empty">' + (q ? 'No files match.' : 'No files yet.') + '</div>') + '</section>';
-  }).join('') || '<div class="panel"><div class="empty">No files yet.</div></div>';
+let M = null, CUR = [];   // CUR = [group, sub, sub...]
+const isImg = f => /^image\/(png|jpe?g|gif|webp|svg)/.test(f.type);
+function card(f){
+  const ext = (f.name.split('.').pop() || '').toUpperCase().slice(0, 4);
+  const href = f.error ? 'https://drive.google.com/file/d/' + encodeURIComponent(f.drive_id) + '/view' : url(f.key);
+  return '<a class="f" href="' + href + '" target="_blank" rel="noopener"' + (f.error ? '' : ' download') + '><div class="th">' +
+    (isImg(f) && !f.error ? '<img loading="lazy" src="' + url(f.key) + '" alt="">' : '<span>' + esc(ext) + '</span>') +
+    '</div><div class="fi"><b>' + esc(f.name) + '</b><small>' + size(f.size) + (f.error ? ' · opens in Google Drive' : '') +
+    (CUR.length === 0 || document.getElementById('q').value ? '<br>' + esc([f.group].concat(f.path).join(' / ')) : '') + '</small></div></a>';
 }
+function crumbs(){
+  const parts = [['All downloads', 0]].concat(CUR.map((c, i) => [c, i + 1]));
+  return '<nav class="crumbs">' + parts.map(([n, d], i) => i === parts.length - 1 ? '<b>' + esc(n) + '</b>' :
+    '<a href="#" data-depth="' + d + '">' + esc(n) + '</a>').join(' <span>/</span> ') + '</nav>';
+}
+function render(){
+  const out = document.getElementById('out'); if (!M) return;
+  const q = (document.getElementById('q').value || '').toLowerCase().trim();
+  if (q) {
+    const hits = M.files.filter(f => (f.name + ' ' + f.path.join(' ') + ' ' + f.group).toLowerCase().includes(q));
+    out.innerHTML = '<section class="panel"><div class="phead"><h2>Search results</h2><span class="meta">' + hits.length + ' match' + (hits.length === 1 ? '' : 'es') +
+      (hits.length > 200 ? ', showing first 200' : '') + '</span></div>' + (hits.length ? '<div class="files">' + hits.slice(0, 200).map(card).join('') + '</div>' : '<div class="empty">No files match.</div>') + '</section>';
+    return;
+  }
+  // files and subfolders directly under CUR
+  const inCur = M.files.filter(f => { const p = [f.group].concat(f.path); return CUR.every((c, i) => p[i] === c); });
+  const here = [], sub = {};
+  inCur.forEach(f => { const p = [f.group].concat(f.path); if (p.length === CUR.length) here.push(f); else { const k = p[CUR.length]; (sub[k] = sub[k] || { n: 0, b: 0 }); sub[k].n++; sub[k].b += f.size || 0; } });
+  const names = CUR.length === 0 ? M.groups.map(g => g.name).filter(n => sub[n]) : Object.keys(sub).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  out.innerHTML = '<section class="panel"><div class="phead">' + crumbs() + '<span class="meta">' + inCur.length.toLocaleString() + ' files</span></div>' +
+    (names.length ? '<div class="folders">' + names.map(n => '<button class="fold" data-name="' + esc(n) + '"><b>' + esc(n) + '</b><small>' + sub[n].n.toLocaleString() + ' files · ' + size(sub[n].b) + '</small></button>').join('') + '</div>' : '') +
+    (here.length ? '<div class="files">' + here.slice(0, 400).map(card).join('') + '</div>' + (here.length > 400 ? '<div class="empty">Showing 400 of ' + here.length + '. Search to narrow it down.</div>' : '') : '') +
+    (!names.length && !here.length ? '<div class="empty">No files yet.</div>' : '') + '</section>';
+}
+document.getElementById('out').addEventListener('click', e => {
+  const fo = e.target.closest('.fold'), cr = e.target.closest('[data-depth]');
+  if (fo) { CUR.push(fo.dataset.name); render(); window.scrollTo(0, 0); }
+  else if (cr) { e.preventDefault(); CUR = CUR.slice(0, +cr.dataset.depth); render(); }
+});
 fetch(BASE + 'manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status))
-  .then(m => { M = m; render(); })
+  .then(m => { M = m; const g = new URLSearchParams(location.search).get('g'); const gg = g && m.groups.find(x => x.drive_id === g); if (gg) CUR = [gg.name]; render(); })
   .catch(() => { document.getElementById('out').innerHTML = '<div class="panel"><div class="empty">Downloads are being saved. Check back shortly.</div></div>'; });
-document.getElementById('q').addEventListener('input', render);
+let qt; document.getElementById('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(render, 200); });
 </script>
 </body>
 </html>
